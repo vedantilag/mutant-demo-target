@@ -56,4 +56,8 @@ describe("pricing", () => {
   it("applies exactly 10 percent discount when price is exactly 100 for non-VIP", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
+
+  it("applies 10 percent discount for non-VIP with price over 100 (kills discountRate > 0.2 mutant)", () => {
+    expect(calculateDiscount(200, false)).toBe(180);
+  });
 });
