@@ -733,3 +733,13 @@ it("EqualityOperator line 13: boundary case at exactly 0.2 documented (mutant su
 	expect(calculateDiscount(100, true)).toBe(80);
 });
 
+// Test to kill the EqualityOperator mutant at line 21 in isEligibleForFreeShipping
+// Original: 'total >= 50 || itemCount >= 5'
+// Mutant: 'total > 50 || itemCount >= 5' (replaces >= with >)
+// When total=50 and itemCount=1: original returns true (50 >= 50), mutant returns false (50 > 50 is false)
+// This test kills the mutant by testing the boundary case where total is exactly 50
+it("EqualityOperator line 21: total >= 50 replaced with total > 50 - boundary case at exactly 50", () => {
+	// For total=50 with itemCount=1: original (>= 50) returns true, mutant (> 50) returns false
+	expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+});
+
