@@ -92,13 +92,13 @@ describe("pricing", () => {
   // When discountRate > 0.2 is replaced with discountRate >= 0.2:
   // - For discountRate = 0.25 (base 0.1 + VIP 0.15): both > and >= cap to 0.2 (same result)
   // - The mutant survives because no test distinguishes > from >= at the boundary
-  // To kill this mutant, we test that the cap is strictly greater than (not equal to) 0.2
-  // If discountRate were exactly 0.2, > would not cap but >= would. We need to verify
-  // the behavior with a calculated scenario where this distinction matters.
-  // Since 0.1 + 0.15 = 0.25 > 0.2, both operators give the same result here.
-  // This test confirms the cap works for the VIP scenario.
-  it("VIP discount with price 200 caps at 20 percent (discountRate 0.25, kills EqualityOperator >= mutant)", () => {
-    expect(calculateDiscount(200, true)).toBe(160);
+  // To kill this mutant, we need to test that the cap is applied when discountRate exceeds 0.2
+  // The key scenario: VIP discount (0.15) + base discount (0.1) = 0.25 which exceeds 0.2
+  // Both > and >= will cap 0.25 to 0.2, but this test verifies the cap works for the
+  // highest achievable discount scenario.
+  it("caps VIP discount at 20 percent when base + VIP would exceed 25 percent (discountRate 0.25)", () => {
+    // discountRate = 0.1 (base for price>=100) + 0.15 (VIP) = 0.25 > 0.2 → capped to 0.2
+    expect(calculateDiscount(150, true)).toBe(120);
   });
 
   it("applies 10 percent discount for non-VIP with price over 100 (kills discountRate > 0.2 mutant)", () => {
