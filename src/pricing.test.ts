@@ -9,6 +9,14 @@ describe("pricing", () => {
     expect(isEligibleForFreeShipping(100, 1)).toBe(true);
   });
 
+  // Test to kill the isVip conditional mutant (line 10: replaced with 'false')
+  // When isVip is replaced with false, the 0.15 VIP discount is never added
+  // For price=200 with isVip=true: expected 200 * 0.8 = 160 (10% + 15% VIP = 25%, capped at 20%)
+  // If mutant survives: 200 * 0.9 = 180 (only 10% base discount, no VIP)
+  it("applies VIP discount on top of base discount for price over 100 (kills isVip conditional mutant)", () => {
+  	expect(calculateDiscount(200, true)).toBe(160);
+  });
+
   it("gives free shipping when total is exactly 50", () => {
     expect(isEligibleForFreeShipping(50, 1)).toBe(true);
   });
