@@ -17,6 +17,15 @@ describe("pricing", () => {
   	expect(calculateDiscount(200, true)).toBe(160);
   });
 
+  // Test to kill the discountRate > 0.2 conditional mutant (line 13: replaced with 'false')
+  // When discountRate > 0.2 is replaced with false, the cap is disabled
+  // For price=1000 with isVip=true: base discount = 0.1, VIP = 0.15, total = 0.25 (unlimited)
+  // With the cap: discountRate = 0.2, return = 1000 * 0.8 = 800
+  // If mutant survives (no cap): discountRate = 0.25, return = 1000 * 0.75 = 750
+  it("caps discount at exactly 20 percent when VIP discount would exceed cap (kills discountRate > 0.2 conditional mutant)", () => {
+  	expect(calculateDiscount(1000, true)).toBe(800);
+  });
+
   it("gives free shipping when total is exactly 50", () => {
     expect(isEligibleForFreeShipping(50, 1)).toBe(true);
   });
