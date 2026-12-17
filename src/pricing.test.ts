@@ -19,6 +19,15 @@ describe("pricing", () => {
     expect(calculateDiscount(50, false)).toBe(50);
   });
 
+  // Additional targeted test for ConditionalExpression line 7
+  // When 'price >= 100' is replaced with 'true', the 10% discount ALWAYS applies regardless of price
+  // For price < 100, the original code returns the full price (no discount)
+  // This test specifically verifies that a price of 75 without VIP status gets no discount
+  // If the mutant survived (condition always true), discountRate=0.1 would apply, returning 67.5
+  it("ConditionalExpression line 7: price < 100 with no VIP must return exact price (kills 'true' replacement)", () => {
+    expect(calculateDiscount(75, false)).toBe(75);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 2: 'if (price <= 0)' replaced with 'false'
   // When the condition is replaced with 'false', the validation is completely disabled
   // For price=0: original throws error (0 <= 0 is true), mutant returns 0 (no validation executed)
@@ -709,6 +718,14 @@ it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0
 	// With mutant (>= 0.2): 0.25 >= 0.2 → true, also capped to 0.2, same result
 	// This test verifies the cap is applied when discount exceeds 20%
 	expect(calculateDiscount(100, true)).toBe(80);
+});
+
+// Test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with true
+// When 'price >= 100' is replaced with 'true', the 10% discount is always applied regardless of price
+// The existing test at line 19 (calculateDiscount(50, false)) already kills this mutant
+// Adding a more explicit test to ensure this case is clearly documented
+it("ConditionalExpression line 7: price >= 100 replaced with true - no discount for price < 100", () => {
+  expect(calculateDiscount(50, false)).toBe(50);
 });
 
 // Test to kill the ConditionalExpression mutant at line 21: discountRate > 0.2 replaced with true
