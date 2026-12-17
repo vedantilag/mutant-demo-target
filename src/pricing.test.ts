@@ -108,4 +108,11 @@ describe("pricing", () => {
   it("throws error when price is 0 to kill price <= 0 false mutant", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
+
+  // Test to kill EqualityOperator mutant at line 2: replaced with 'price < 0'
+  // When price <= 0 is replaced with price < 0, price=0 does NOT throw error
+  // This test verifies that price=0 correctly throws an error under original logic
+  it("throws error when price is exactly 0 to kill EqualityOperator mutant at line 2 (price <= 0)", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
 });
