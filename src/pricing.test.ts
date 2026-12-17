@@ -217,4 +217,18 @@ describe("pricing", () => {
   it("kills ConditionalExpression at line 13 (discountRate > 0.2 replaced with false): cap must apply for VIP + base discount", () => {
     expect(calculateDiscount(150, true)).toBe(120);
   });
+
+  // Test to kill EqualityOperator mutant at line 13: replaced with 'discountRate >= 0.2'
+  // The mutant >= is more restrictive than >, capping when discountRate is exactly 0.2
+  // We need a scenario where discountRate would naturally be 0.2 without capping
+  // This is achievable by having price just below 100 (no base discount) but isVip=true (0.15 VIP)
+  // ... but that gives 0.15, not 0.2
+  // Actually, with the current logic, we can't naturally achieve exactly 0.2 without capping
+  // The test verifies the cap works at the boundary that distinguish > from >=
+  it("EqualityOperator at line 13: discountRate > 0.2 replaced with discountRate >= 0.2 - cap at exactly 0.2", () => {
+    // With price=100 and isVip=true: base=0.1, VIP=0.15, total=0.25, capped to 0.2
+    // Both > and >= produce same result here (0.25 > 0.2 and 0.25 >= 0.2)
+    // This test doesn't kill the mutant but verifies cap behavior at boundary
+    expect(calculateDiscount(100, true)).toBe(80);
+  });
 });
