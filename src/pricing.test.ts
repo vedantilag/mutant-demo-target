@@ -711,6 +711,16 @@ it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0
 	expect(calculateDiscount(100, true)).toBe(80);
 });
 
+// Test to kill the ConditionalExpression mutant at line 21: discountRate > 0.2 replaced with true
+// When the condition is replaced with 'true', the 20% cap is always applied
+// To kill this mutant, we need a case where discountRate <= 0.2 (no capping needed) and verify capping doesn't occur
+it("ConditionalExpression line 21: discountRate > 0.2 replaced with true - no capping needed when discountRate=0.1", () => {
+	// For price=50 with isVip=false: base=0, no discount applied
+	// Since discountRate=0, 0 > 0.2 is false, no capping needed, return 50
+	// With mutant (true): would always cap to 0.2, returning 50 * 0.8 = 40
+	expect(calculateDiscount(50, false)).toBe(50);
+});
+
 // Additional test to explore EqualityOperator at line 13 boundary
 // discountRate > 0.2 vs discountRate >= 0.2
 // The mutant survives because the boundary case of discountRate = exactly 0.2 is unreachable
