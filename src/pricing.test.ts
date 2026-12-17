@@ -171,4 +171,18 @@ describe("pricing", () => {
   it("throws error for negative price to kill ConditionalExpression at line 2 (price <= 0)", () => {
     expect(() => calculateDiscount(-5, false)).toThrow("Price must be positive");
   });
+
+  // Test to kill EqualityOperator mutant at line 2: replaced with 'price < 0'
+  // When price <= 0 is replaced with price < 0, price=0 does NOT throw error
+  // For price=0: original throws error, mutant does not (survives)
+  it("throws error when price is exactly 0 to kill EqualityOperator mutant at line 2 (price <= 0 replaced with price < 0)", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  // Targeted test to kill the EqualityOperator mutant at line 2: replaced with 'price < 0'
+  // When 'price <= 0' is replaced with 'price < 0', price=0 does not throw an error
+  // This test specifically verifies that price=0 MUST throw under the original logic
+  it("EqualityOperator mutant at line 2 killed: price=0 must throw error (price < 0 does not throw)", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
 });
