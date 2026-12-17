@@ -231,4 +231,12 @@ describe("pricing", () => {
     // This test doesn't kill the mutant but verifies cap behavior at boundary
     expect(calculateDiscount(100, true)).toBe(80);
   });
+
+  // Test to kill the ConditionalExpression mutant at line 21 in isEligibleForFreeShipping
+  // When 'return false;' is replaced with 'return true;', the function always returns true
+  // For total=49 and itemCount=4: neither condition is met, so should return false
+  // If mutant survives: returns true (always returns true)
+  it("isEligibleForFreeShipping must return false when total < 50 AND itemCount < 5 (kills line 21 ConditionalExpression mutant)", () => {
+    expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+  });
 });
