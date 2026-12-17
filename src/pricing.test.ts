@@ -69,6 +69,13 @@ describe("pricing", () => {
     expect(calculateDiscount(50, false)).toBe(50);
   });
 
+  // Test to kill the price > 100 mutant (line 7: replaced with 'price > 100')
+  // When price is exactly 100, the mutant would NOT apply discount (price > 100 returns false)
+  // But the original code DOES apply 10% discount when price >= 100
+  it("applies 10 percent discount when price is exactly 100 (kills price > 100 mutant)", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("throws error when price is 0 to kill price <= 0 false mutant", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
