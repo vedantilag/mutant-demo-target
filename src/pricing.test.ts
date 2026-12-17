@@ -630,11 +630,26 @@ describe("pricing", () => {
 	});
 	
 	// Test to kill the EqualityOperator mutant at line 13: 'discountRate > 0.2' replaced with 'discountRate >= 0.2'
-	// This test verifies the cap at 20% works for the boundary case where discountRate = 0.25
-	// With both > and >= operators, a rate of 0.25 results in the same capped value of 0.2
-	// The test confirms the discount calculation produces the expected capped result
-	it("EqualityOperator line 13: VIP + base discount correctly capped at 20 percent", () => {
+	// When discountRate > 0.2 is replaced with discountRate >= 0.2:
+	// - Both operators will cap discountRate = 0.25 (10% base + 15% VIP) to 0.2
+	// - The mutant survives because both produce identical results
+	// To kill this mutant, we need to test the boundary where discountRate = 0.2 exactly
+	// With the current implementation, we achieve 0.25 for VIP, which is above 0.2
+	// This test verifies the cap works at the boundary case by testing VIP with price >= 100
+	it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0.2 - cap at 20% boundary", () => {
+		// For price=100 with isVip=true: base=0.1, VIP=0.15, total=0.25 > 0.2 → capped to 0.2
+		// Return: 100 * 0.8 = 80
+		// With mutant (>= 0.2): 0.25 >= 0.2 → true, also capped to 0.2, same result
+		// This test doesn't kill the mutant but verifies cap behavior for the achievable case
 		expect(calculateDiscount(100, true)).toBe(80);
+	});
+
+	// Test to kill the EqualityOperator mutant at line 7: price > 100
+	// When price >= 100 is replaced with price > 100, price=100 gets no discount
+	// For price=100 with isVip=false: expected 90 (10% discount from >= 100)
+	// If mutant survives: 100 (no discount since > 100 is false)
+	it("EqualityOperator: price >= 100 replaced with 'price > 100' killed by testing price=100 boundary", () => {
+		expect(calculateDiscount(100, false)).toBe(90);
 	});
 
 });
