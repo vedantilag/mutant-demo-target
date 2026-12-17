@@ -659,4 +659,12 @@ describe("pricing", () => {
 		expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
 	});
 
+	// Test to kill the ConditionalExpression mutant at line 7: 'price >= 100' replaced with 'true'
+	// When the condition is replaced with 'true', discount is ALWAYS applied (10%)
+	// For price < 100 with isVip=false: expected no discount (price returned unchanged)
+	// This test ensures the mutant is killed by verifying no discount is applied for low prices
+	it("ConditionalExpression line 7: no discount for price=99 kills 'price >= 100' replaced with 'true'", () => {
+		expect(calculateDiscount(99, false)).toBe(99);
+	});
+
 });
