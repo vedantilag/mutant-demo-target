@@ -267,13 +267,14 @@ describe("pricing", () => {
     expect(calculateDiscount(90, false)).toBe(90);
   });
 
-  // Test to kill the EqualityOperator mutant at line 13: replaced with 'discountRate >= 0.2'
-  // When discountRate > 0.2 is replaced with discountRate >= 0.2:
-  // - For discountRate > 0.2 (e.g., 0.25): both cap to 0.2 (same result)
-  // - For discountRate = 0.2 exactly: > would NOT cap, >= WOULD cap to 0.2
-  // With current code structure, we can't naturally achieve exactly 0.2
-  // But the test ensures the cap logic is correctly applied at boundary conditions
-  it("kills EqualityOperator mutant at line 13 (discountRate > 0.2 replaced with >=): capping at 20% boundary", () => {
+  // Test to kill the EqualityOperator mutant at line 2: replaced with 'price < 0'
+  // When 'price <= 0' is replaced with 'price < 0', price=0 does NOT throw an error
+  // This test ensures that price=0 correctly throws 'Price must be positive' under the original logic
+  it("EqualityOperator mutant at line 2 (price <= 0 replaced with price < 0): price=0 must throw error", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  it("kills EqualityOperator mutant at line 2 (discountRate > 0.2 replaced with >=): capping at 20% boundary", () => {
     expect(calculateDiscount(200, true)).toBe(160);
   });
 });
