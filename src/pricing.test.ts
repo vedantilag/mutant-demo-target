@@ -53,6 +53,10 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  it("throws error when price is exactly 0 (confirms <= semantics, kills price < 0 mutant)", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
   it("applies exactly 10 percent discount when price is exactly 100 for non-VIP", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
