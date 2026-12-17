@@ -64,4 +64,8 @@ describe("pricing", () => {
   it("applies 10 percent discount for non-VIP with price over 100 (kills discountRate > 0.2 mutant)", () => {
     expect(calculateDiscount(200, false)).toBe(180);
   });
+
+  it("does not apply discount when price is less than 100 and not VIP (kills price >= 100 mutant)", () => {
+    expect(calculateDiscount(50, false)).toBe(50);
+  });
 });
