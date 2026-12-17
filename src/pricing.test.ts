@@ -68,4 +68,8 @@ describe("pricing", () => {
   it("does not apply discount when price is less than 100 and not VIP (kills price >= 100 mutant)", () => {
     expect(calculateDiscount(50, false)).toBe(50);
   });
+
+  it("throws error when price is 0 to kill price <= 0 false mutant", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
 });
