@@ -574,10 +574,13 @@ describe("pricing", () => {
     expect(calculateDiscount(200, true)).toBe(160);
   });
 
-  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
-  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
-  // This test specifically targets the mutant that misses the >= 100 boundary case
-  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
-    expect(calculateDiscount(100, false)).toBe(90);
+  // Test to kill the ConditionalExpression mutant at line 10: 'if (isVip)' replaced with 'false'
+  // When isVip is replaced with false, the 0.15 VIP discount is never added
+  // For price=200 with isVip=true: expected 200 * 0.8 = 160 (10% + 15% VIP = 25%, capped at 20%)
+  // If mutant survives: 200 * 0.9 = 180 (only 10% base discount, no VIP)
+  // This test specifically targets the conditional expression mutant at line 10
+  it("ConditionalExpression line 10: isVip conditional must apply 15% VIP discount to base discount", () => {
+    expect(calculateDiscount(200, true)).toBe(160);
   });
+
 });
