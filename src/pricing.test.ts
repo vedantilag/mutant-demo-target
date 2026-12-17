@@ -43,7 +43,7 @@ describe("pricing", () => {
     expect(isEligibleForFreeShipping(49, 4)).toBe(false);
   });
 
-  it("does not give free shipping when total is exactly 49 and itemCount is 4", () => {
+  it("does not give free shipping when total is below 50 and itemCount below 5 (kills line 21 ConditionalExpression == true mutant)", () => {
     expect(isEligibleForFreeShipping(49, 4)).toBe(false);
   });
 
