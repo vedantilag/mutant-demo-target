@@ -607,4 +607,12 @@ describe("pricing", () => {
 		expect(isEligibleForFreeShipping(49, 4)).toBe(false);
 	});
 
+	// Test to kill the EqualityOperator mutant at line 21: 'total >= 50' replaced with 'total > 50'
+	// When 'total >= 50' is replaced with 'total > 50', free shipping is not granted when total is exactly 50
+	// For total=50, itemCount=1: expected true (50 >= 50)
+	// If mutant survives: false (50 > 50 is false)
+	it("EqualityOperator line 21: isEligibleForFreeShipping returns true when total is exactly 50 (kills total > 50 mutant)", () => {
+		expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+	});
+
 });
