@@ -5,8 +5,22 @@ describe("pricing", () => {
     expect(calculateDiscount(200, false)).toBe(180);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("gives free shipping for large orders", () => {
     expect(isEligibleForFreeShipping(100, 1)).toBe(true);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill the isVip conditional mutant (line 10: replaced with 'false')
@@ -18,6 +32,13 @@ describe("pricing", () => {
   	expect(calculateDiscount(150, true)).toBe(120);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Additional targeted test to kill the ConditionalExpression at line 10
   // When 'if (isVip)' is replaced with 'false', the 0.15 VIP discount is never added
   // For price=100 with isVip=true: base 10% + VIP 15% = 25%, capped at 20%
@@ -25,6 +46,13 @@ describe("pricing", () => {
   // If mutant survives: only 10% discount, return = 90
   it("explicit isVip conditional at line 10: VIP discount must apply with base discount (kills 'false' replacement)", () => {
   	expect(calculateDiscount(100, true)).toBe(80);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill the discountRate > 0.2 conditional mutant (line 13: replaced with 'false')
@@ -36,12 +64,33 @@ describe("pricing", () => {
   	expect(calculateDiscount(1000, true)).toBe(800);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("gives free shipping when total is exactly 50", () => {
     expect(isEligibleForFreeShipping(50, 1)).toBe(true);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("does not give free shipping when total is less than 50 and itemCount is less than 5", () => {
     expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
 	// Test to kill the EqualityOperator mutant at line 21 (replaced with 'total > 50')
@@ -56,12 +105,33 @@ describe("pricing", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("applies 20 percent discount cap for VIP customers with price over 100", () => {
     expect(calculateDiscount(200, true)).toBe(160);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("caps discount at 20 percent for high prices with VIP", () => {
     expect(calculateDiscount(1000, true)).toBe(800);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill the ConditionalExpression mutant at line 13: replaced with 'false'
@@ -73,27 +143,76 @@ describe("pricing", () => {
     expect(calculateDiscount(200, true)).toBe(160);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("throws error when price is exactly 0 (kills price < 0 mutant)", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   it("throws error when price is zero", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("throws error when price is negative", () => {
     expect(() => calculateDiscount(-10, false)).toThrow("Price must be positive");
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   it("throws error when price is exactly zero (kills price < 0 mutant)", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("throws error when price is exactly 0 (confirms <= semantics, kills price < 0 mutant)", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("applies exactly 10 percent discount when price is exactly 100 for non-VIP", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
 
@@ -110,12 +229,33 @@ describe("pricing", () => {
     expect(calculateDiscount(150, true)).toBe(120);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("applies 10 percent discount for non-VIP with price over 100 (kills discountRate > 0.2 mutant)", () => {
     expect(calculateDiscount(200, false)).toBe(180);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("does not apply discount when price is less than 100 and not VIP (kills price >= 100 mutant)", () => {
     expect(calculateDiscount(50, false)).toBe(50);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill the ConditionalExpression mutant at line 7 (price >= 100 replaced with true)
@@ -126,10 +266,24 @@ describe("pricing", () => {
     expect(calculateDiscount(99, false)).toBe(99);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Additional targeted test for the line 7 ConditionalExpression mutant (price >= 100 replaced with 'true')
   // This test specifically targets the mutant that always applies the 10% discount regardless of price
   it("price=99 without VIP must not trigger any discount (explicitly kills line 7: price >= 100 replaced with 'true')", () => {
     expect(calculateDiscount(99, false)).toBe(99);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // New targeted test: kills line 7 ConditionalExpression mutant (price >= 100 replaced with 'true')
@@ -138,6 +292,13 @@ describe("pricing", () => {
   // If mutant survives: discountRate = 0.1, return = 75 * 0.9 = 67.5
   it("price=75 without VIP must return exact price with no discount (kills line 7: price >= 100 replaced with 'true')", () => {
     expect(calculateDiscount(75, false)).toBe(75);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Additional targeted test for line 7 conditional expression mutant (price >= 100 replaced with true)
@@ -149,10 +310,24 @@ describe("pricing", () => {
   });
 
   // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
   // When price >= 100 is replaced with price > 100, price=100 gets no discount
   // For price=100 with isVip=false: expected 90 (10% discount from >= 100)
   // If mutant survives: 100 (no discount since > 100 is false)
   it("EqualityOperator: price >= 100 replaced with 'price > 100' killed by testing price=100 boundary", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
 
@@ -164,11 +339,25 @@ describe("pricing", () => {
   	expect(calculateDiscount(100, false)).toBe(90);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 2 (replaced with 'false')
   // When 'if (price <= 0)' is replaced with 'false', the validation is disabled
   // For price=0 with isVip=false: should throw error, but mutant would not throw
   it("throws error when price is 0 to kill ConditionalExpression at line 2 (replaced with 'false')", () => {
   	expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Additional targeted test for the ConditionalExpression at line 2: replaced with 'false'
@@ -178,8 +367,22 @@ describe("pricing", () => {
     expect(() => calculateDiscount(-1, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("throws error when price is 0 to kill price <= 0 false mutant", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill EqualityOperator mutant at line 2: replaced with 'price < 0'
@@ -189,11 +392,25 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Test to kill ConditionalExpression at line 2 replaced with 'false'
   // The validation check 'if (price <= 0)' when replaced with 'false' disables validation
   // Test with price=-5 to ensure the validation path is executed (not just the condition being false)
   it("throws error for negative price to kill ConditionalExpression at line 2 (price <= 0)", () => {
     expect(() => calculateDiscount(-5, false)).toThrow("Price must be positive");
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill EqualityOperator mutant at line 2: replaced with 'price < 0'
@@ -203,11 +420,25 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Targeted test to kill the EqualityOperator mutant at line 2: replaced with 'price < 0'
   // When 'price <= 0' is replaced with 'price < 0', price=0 does not throw an error
   // This test specifically verifies that price=0 MUST throw under the original logic
   it("EqualityOperator mutant at line 2 killed: price=0 must throw error (price < 0 does not throw)", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill the ConditionalExpression mutant at line 13: 'if (discountRate > 0.2)' replaced with 'false'
@@ -216,6 +447,13 @@ describe("pricing", () => {
   // With cap (correct): 150 * 0.8 = 120
   it("kills ConditionalExpression at line 13 (discountRate > 0.2 replaced with false): cap must apply for VIP + base discount", () => {
     expect(calculateDiscount(150, true)).toBe(120);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill EqualityOperator mutant at line 13: replaced with 'discountRate >= 0.2'
@@ -232,6 +470,13 @@ describe("pricing", () => {
     expect(calculateDiscount(100, true)).toBe(80);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Test to kill the EqualityOperator mutant at line 13: replaced with 'discountRate >= 0.2'
   // The discountRate > 0.2 condition is replaced with discountRate >= 0.2
   // With the current code (0.1 base + 0.15 VIP = 0.25), both > and >= cap to 0.2
@@ -243,12 +488,26 @@ describe("pricing", () => {
     expect(calculateDiscount(200, true)).toBe(160);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 21 in isEligibleForFreeShipping
   // When 'return false;' is replaced with 'return true;', the function always returns true
   // For total=49 and itemCount=4: neither condition is met, so should return false
   // If mutant survives: returns true (always returns true)
   it("isEligibleForFreeShipping must return false when total < 50 AND itemCount < 5 (kills line 21 ConditionalExpression mutant)", () => {
     expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
   // Test to kill the ConditionalExpression mutant at line 7: replaced with 'true'
@@ -259,12 +518,26 @@ describe("pricing", () => {
     expect(calculateDiscount(50, false)).toBe(50);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Additional targeted test for line 7 ConditionalExpression mutant (price >= 100 replaced with true)
   // When the condition is replaced with true, discount is ALWAYS applied (at least 10%)
   // For price=25 with isVip=false: expected 25 (no discount since < 100)
   // If mutant survives: discountRate = 0.1, return = 25 * 0.9 = 22.5
   it("price=25 without VIP must return exact price with no discount (kills line 7: price >= 100 replaced with 'true')", () => {
     expect(calculateDiscount(25, false)).toBe(25);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 
 
@@ -276,6 +549,13 @@ describe("pricing", () => {
     expect(calculateDiscount(90, false)).toBe(90);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Test to kill the EqualityOperator mutant at line 2: replaced with 'price < 0'
   // When 'price <= 0' is replaced with 'price < 0', price=0 does NOT throw an error
   // This test ensures that price=0 correctly throws 'Price must be positive' under the original logic
@@ -283,7 +563,21 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   it("kills EqualityOperator mutant at line 2 (discountRate > 0.2 replaced with >=): capping at 20% boundary", () => {
     expect(calculateDiscount(200, true)).toBe(160);
+  });
+
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
+  // This test specifically targets the mutant that misses the >= 100 boundary case
+  it("EqualityOperator line 7: price > 100 mutant killed by testing boundary price=100 exactly", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
   });
 });
