@@ -210,7 +210,7 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
-  // Test to kill ConditionalExpression mutant at line 13: 'if (discountRate > 0.2)' replaced with 'false'
+  // Test to kill the ConditionalExpression mutant at line 13: 'if (discountRate > 0.2)' replaced with 'false'
   // Uses price=150 with isVip=true: discountRate starts at 0.1 (base) + 0.15 (VIP) = 0.25
   // Without cap (mutant): 150 * 0.75 = 112.5
   // With cap (correct): 150 * 0.8 = 120
@@ -257,5 +257,13 @@ describe("pricing", () => {
   // If mutant survives: discountRate = 0.1, return = 50 * 0.9 = 45
   it("kills line 7 ConditionalExpression mutant (price >= 100 replaced with true): price=50 must return exact price", () => {
     expect(calculateDiscount(50, false)).toBe(50);
+  });
+
+  // Test to kill the ConditionalExpression at line 7: replaced with 'true'
+  // When 'if (price >= 100)' is replaced with 'true', the 10% base discount is ALWAYS applied
+  // For price=90 with isVip=false: expected 90 (no discount since < 100)
+  // If mutant survives: discountRate = 0.1, return = 90 * 0.9 = 81
+  it("price=90 without VIP must return exact price with no discount (kills line 7: price >= 100 replaced with 'true')", () => {
+    expect(calculateDiscount(90, false)).toBe(90);
   });
 });
