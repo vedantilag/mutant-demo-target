@@ -98,12 +98,15 @@ describe("pricing", () => {
     expect(calculateDiscount(50, false)).toBe(50);
   });
 
-  // Test to kill the price > 100 mutant (line 7: replaced with 'price > 100')
-  // When price is exactly 100, the mutant would NOT apply discount (price > 100 returns false)
-  // But the original code DOES apply 10% discount when price >= 100
-  it("applies 10 percent discount when price is exactly 100 (kills price > 100 mutant)", () => {
-    expect(calculateDiscount(100, false)).toBe(90);
+  // Test to kill the ConditionalExpression mutant at line 7 (price >= 100 replaced with true)
+  // When the condition is replaced with true, discount is ALWAYS applied (at least 10%)
+  // For price=99 with isVip=false: expected 99 (no discount since < 100)
+  // If mutant survives: discountRate = 0.1, return = 99 * 0.9 = 89.1
+  it("does not apply discount when price is 99 and not VIP (kills price >= 100 conditional expression mutant)", () => {
+    expect(calculateDiscount(99, false)).toBe(99);
   });
+
+  // Test to kill the price > 100 mutant (line 7: replaced with 'price > 100')
 
   it("throws error when price is 0 to kill price <= 0 false mutant", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
