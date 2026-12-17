@@ -69,6 +69,15 @@ describe("pricing", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
 
+  // Test to kill the ConditionalExpression mutant at line 10: 'if (isVip)' replaced with 'false'
+  // When the condition is replaced with 'false', the 0.15 VIP discount is NEVER added
+  // For price=150 with isVip=true: base 10% + VIP 15% = 25%, capped at 20%
+  // Expected: 150 * 0.8 = 120
+  // If mutant survives (isVip always false): only 10% base, return = 135
+  it("ConditionalExpression line 10: isVip replaced with 'false' killed by VIP discount test", () => {
+  	expect(calculateDiscount(150, true)).toBe(120);
+  });
+
   // Test to kill the discountRate > 0.2 conditional mutant (line 13: replaced with 'false')
   // When discountRate > 0.2 is replaced with false, the cap is disabled
   // For price=1000 with isVip=true: base discount = 0.1, VIP = 0.15, total = 0.25 (unlimited)
