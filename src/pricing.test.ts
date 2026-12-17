@@ -36,16 +36,13 @@ describe("pricing", () => {
     expect(isEligibleForFreeShipping(49, 4)).toBe(false);
   });
 
-  // Test to kill the ConditionalExpression mutant at line 21 (replaced with 'true')
-  // When the condition is replaced with true, isEligibleForFreeShipping always returns true
-  // We need a test where both conditions should be false to expose this mutant
-  it("does not give free shipping when total is below 50 and itemCount is below 5 (kills ConditionalExpression mutant at line 21)", () => {
-    expect(isEligibleForFreeShipping(49, 4)).toBe(false);
-  });
-
-  it("does not give free shipping when total is below 50 and itemCount below 5 (kills line 21 ConditionalExpression == true mutant)", () => {
-    expect(isEligibleForFreeShipping(49, 4)).toBe(false);
-  });
+	// Test to kill the EqualityOperator mutant at line 21 (replaced with 'total > 50')
+	// When 'total >= 50' is replaced with 'total > 50', free shipping is not granted when total is exactly 50
+	// For total=50, itemCount=1: expected true (50 >= 50)
+	// If mutant survives: false (50 > 50 is false)
+	it("gives free shipping when total is exactly 50 and itemCount below 5 (kills EqualityOperator >= mutant at line 21)", () => {
+		expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+	});
 
   it("applies 10 percent discount when price is exactly 100", () => {
     expect(calculateDiscount(100, false)).toBe(90);
