@@ -663,6 +663,13 @@ describe("pricing", () => {
 	it("ConditionalExpression line 7: no discount applied when price < 100 (kills 'price >= 100' replaced with 'true')", () => {
 		expect(calculateDiscount(50, false)).toBe(50);
 	});
+
+	// Test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with true
+	// When price < 100, no discount should be applied (discountRate = 0)
+	// With mutant (true), the 10% discount would always be applied, changing the result
+	it("ConditionalExpression line 7: price >= 100 replaced with true - no discount for price < 100", () => {
+		expect(calculateDiscount(50, false)).toBe(50);
+	});
 	
 	// Test to kill the EqualityOperator mutant at line 13: 'discountRate > 0.2' replaced with 'discountRate >= 0.2'
 	// When discountRate > 0.2 is replaced with discountRate >= 0.2:
