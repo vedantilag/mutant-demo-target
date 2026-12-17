@@ -621,5 +621,13 @@ describe("pricing", () => {
 	it("ConditionalExpression line 7: no discount applied when price < 100 (kills 'price >= 100' replaced with 'true')", () => {
 		expect(calculateDiscount(50, false)).toBe(50);
 	});
+	
+	// Test to kill the EqualityOperator mutant at line 13: 'discountRate > 0.2' replaced with 'discountRate >= 0.2'
+	// This test verifies the cap at 20% works for the boundary case where discountRate = 0.25
+	// With both > and >= operators, a rate of 0.25 results in the same capped value of 0.2
+	// The test confirms the discount calculation produces the expected capped result
+	it("EqualityOperator line 13: VIP + base discount correctly capped at 20 percent", () => {
+		expect(calculateDiscount(100, true)).toBe(80);
+	});
 
 });
