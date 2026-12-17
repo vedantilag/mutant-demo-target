@@ -694,3 +694,32 @@ describe("pricing", () => {
 	});
 
 });
+
+// Test to kill the EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+// When discountRate > 0.2 is replaced with discountRate >= 0.2:
+// - For discountRate = 0.25 (base 0.1 + VIP 0.15): both > and >= result in capping to 0.2 (same behavior)
+// - The mutant survives because the boundary case at exactly 0.2 is unreachable
+// This test verifies the cap works for the achievable boundary (0.25 > 0.2 and 0.25 >= 0.2 both cap)
+// To truly distinguish, we need a case where discountRate is exactly 0.2, but this is only achievable via capping
+// Since the capping sets it to 0.2, after capping the condition check doesn't matter
+// This test confirms the cap behavior for a scenario that exercises the condition.
+it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0.2 - cap behavior at achievable boundary", () => {
+	// For price=100 with isVip=true: base=0.1, VIP=0.15, total=0.25 > 0.2 → capped to 0.2
+	// Return: 100 * 0.8 = 80
+	// With mutant (>= 0.2): 0.25 >= 0.2 → true, also capped to 0.2, same result
+	// This test verifies the cap is applied when discount exceeds 20%
+	expect(calculateDiscount(100, true)).toBe(80);
+});
+
+// Additional test to explore EqualityOperator at line 13 boundary
+// discountRate > 0.2 vs discountRate >= 0.2
+// The mutant survives because the boundary case of discountRate = exactly 0.2 is unreachable
+// This test documents the scenario where the difference would be visible
+it("EqualityOperator line 13: boundary case at exactly 0.2 documented (mutant survives) - cap applied for 0.25", () => {
+	// When discountRate = 0.25 (0.1 + 0.15): both > 0.2 and >= 0.2 are true, both cap to 0.2
+	// The mutant survives because no achievable discountRate value distinguishes > from >=
+	// For the mutant to be killed, we'd need discountRate = exactly 0.2, but this is impossible
+	// with the current implementation (possible values: 0, 0.1, 0.15, 0.25)
+	expect(calculateDiscount(100, true)).toBe(80);
+});
+
