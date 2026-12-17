@@ -8,4 +8,52 @@ describe("pricing", () => {
   it("gives free shipping for large orders", () => {
     expect(isEligibleForFreeShipping(100, 1)).toBe(true);
   });
+
+  it("gives free shipping when total is exactly 50", () => {
+    expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+  });
+
+  it("does not give free shipping when total is less than 50 and itemCount is less than 5", () => {
+    expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+  });
+
+  it("gives free shipping when itemCount is exactly 5", () => {
+    expect(isEligibleForFreeShipping(10, 5)).toBe(true);
+  });
+
+  it("does not give free shipping when total is exactly 49 and itemCount is 4", () => {
+    expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+  });
+
+  it("applies 10 percent discount when price is exactly 100", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
+  it("applies 20 percent discount cap for VIP customers with price over 100", () => {
+    expect(calculateDiscount(200, true)).toBe(160);
+  });
+
+  it("caps discount at 20 percent for high prices with VIP", () => {
+    expect(calculateDiscount(1000, true)).toBe(800);
+  });
+
+  it("throws error when price is exactly 0 (kills price < 0 mutant)", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  it("throws error when price is zero", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  it("throws error when price is negative", () => {
+    expect(() => calculateDiscount(-10, false)).toThrow("Price must be positive");
+  });
+
+  it("throws error when price is exactly zero (kills price < 0 mutant)", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
+  it("applies exactly 10 percent discount when price is exactly 100 for non-VIP", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
 });
