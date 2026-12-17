@@ -239,4 +239,12 @@ describe("pricing", () => {
   it("isEligibleForFreeShipping must return false when total < 50 AND itemCount < 5 (kills line 21 ConditionalExpression mutant)", () => {
     expect(isEligibleForFreeShipping(49, 4)).toBe(false);
   });
+
+  // Test to kill the ConditionalExpression mutant at line 7: replaced with 'true'
+  // When 'if (price >= 100)' is replaced with 'true', the 10% base discount is ALWAYS applied
+  // For price=50 with isVip=false: expected 50 (no discount since < 100)
+  // If mutant survives: discountRate = 0.1, return = 50 * 0.9 = 45
+  it("kills line 7 ConditionalExpression mutant (price >= 100 replaced with true): price=50 must return exact price", () => {
+    expect(calculateDiscount(50, false)).toBe(50);
+  });
 });
