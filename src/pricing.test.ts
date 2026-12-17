@@ -12,6 +12,13 @@ describe("pricing", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
 
+  // Test to kill the ConditionalExpression mutant at line 7: 'price >= 100' replaced with 'true'
+  // When the condition is replaced with 'true', the 10% discount is always applied
+  // To kill this mutant, we need a test where price < 100 and verify no discount is applied
+  it("ConditionalExpression line 7: no discount applied when price < 100 (kills 'price >= 100' replaced with 'true')", () => {
+    expect(calculateDiscount(50, false)).toBe(50);
+  });
+
   it("gives free shipping for large orders", () => {
     expect(isEligibleForFreeShipping(100, 1)).toBe(true);
   });
