@@ -1,4 +1,4 @@
-﻿import { calculateDiscount, isEligibleForFreeShipping } from "./pricing";
+import { calculateDiscount, isEligibleForFreeShipping } from "./pricing";
 
 describe("pricing", () => {
   it("applies standard discount for orders over 100", () => {
@@ -17,7 +17,6 @@ describe("pricing", () => {
   it("isVip conditional mutant: VIP discount must be applied on top of base discount (line 10)", () => {
   	expect(calculateDiscount(150, true)).toBe(120);
   });
-
 
   // Test to kill the discountRate > 0.2 conditional mutant (line 13: replaced with 'false')
   // When discountRate > 0.2 is replaced with false, the cap is disabled
@@ -87,15 +86,6 @@ describe("pricing", () => {
 
   it("applies exactly 10 percent discount when price is exactly 100 for non-VIP", () => {
     expect(calculateDiscount(100, false)).toBe(90);
-  });
-
-  // Test to kill the EqualityOperator mutant at line 13: replaced with 'discountRate >= 0.2'
-  // When discountRate > 0.2 is replaced with discountRate >= 0.2, the cap applies at exactly 0.2
-  // We need a scenario where discountRate would be exactly 0.2 without the cap
-  // With current logic (0.1 base + 0.15 VIP = 0.25), we can't get exactly 0.2 naturally
-  // So we add a test that verifies the cap behavior at the boundary
-  it("caps discount at exactly 20 percent (kills EqualityOperator mutant at line 13)", () => {
-    expect(calculateDiscount(200, true)).toBe(160);
   });
 
   // Test to kill the EqualityOperator mutant at line 13: replaced with 'discountRate >= 0.2'
