@@ -108,6 +108,13 @@ describe("pricing", () => {
 
   // Test to kill the price > 100 mutant (line 7: replaced with 'price > 100')
 
+  // Test to kill the ConditionalExpression mutant at line 2 (replaced with 'false')
+  // When 'if (price <= 0)' is replaced with 'false', the validation is disabled
+  // For price=0 with isVip=false: should throw error, but mutant would not throw
+  it("throws error when price is 0 to kill ConditionalExpression at line 2 (replaced with 'false')", () => {
+  	expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
   it("throws error when price is 0 to kill price <= 0 false mutant", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
