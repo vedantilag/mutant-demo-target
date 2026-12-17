@@ -209,4 +209,12 @@ describe("pricing", () => {
   it("EqualityOperator mutant at line 2 killed: price=0 must throw error (price < 0 does not throw)", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
+
+  // Test to kill ConditionalExpression mutant at line 13: 'if (discountRate > 0.2)' replaced with 'false'
+  // Uses price=150 with isVip=true: discountRate starts at 0.1 (base) + 0.15 (VIP) = 0.25
+  // Without cap (mutant): 150 * 0.75 = 112.5
+  // With cap (correct): 150 * 0.8 = 120
+  it("kills ConditionalExpression at line 13 (discountRate > 0.2 replaced with false): cap must apply for VIP + base discount", () => {
+    expect(calculateDiscount(150, true)).toBe(120);
+  });
 });
