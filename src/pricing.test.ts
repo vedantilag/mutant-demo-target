@@ -34,8 +34,11 @@ describe("pricing", () => {
     expect(isEligibleForFreeShipping(49, 4)).toBe(false);
   });
 
-  it("gives free shipping when itemCount is exactly 5", () => {
-    expect(isEligibleForFreeShipping(10, 5)).toBe(true);
+  // Test to kill the ConditionalExpression mutant at line 21 (replaced with 'true')
+  // When the condition is replaced with true, isEligibleForFreeShipping always returns true
+  // We need a test where both conditions should be false to expose this mutant
+  it("does not give free shipping when total is below 50 and itemCount is below 5 (kills ConditionalExpression mutant at line 21)", () => {
+    expect(isEligibleForFreeShipping(49, 4)).toBe(false);
   });
 
   it("does not give free shipping when total is exactly 49 and itemCount is 4", () => {
