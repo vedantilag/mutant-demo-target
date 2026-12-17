@@ -599,4 +599,12 @@ describe("pricing", () => {
 		expect(calculateDiscount(100, true)).toBe(80);
 	});
 
+	// Test to kill the ConditionalExpression mutant at line 21: 'if (total >= 50 || itemCount >= 5)' replaced with 'true'
+	// When the condition is replaced with 'true', the function always returns true
+	// To kill this mutant, we need a test case where the function should return false
+	// This happens when total < 50 AND itemCount < 5
+	it("ConditionalExpression line 21: isEligibleForFreeShipping returns false when total < 50 and itemCount < 5", () => {
+		expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+	});
+
 });
