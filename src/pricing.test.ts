@@ -652,4 +652,11 @@ describe("pricing", () => {
 		expect(calculateDiscount(100, false)).toBe(90);
 	});
 
+	// Test to kill the EqualityOperator mutant at line 2: replaced with 'price < 0'
+	// When 'price <= 0' is replaced with 'price < 0', price=0 does NOT throw error
+	// For price=0: original throws error (0 <= 0 is true), mutant does not (0 < 0 is false)
+	it("EqualityOperator line 2: price <= 0 replaced with 'price < 0' killed by testing price=0", () => {
+		expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+	});
+
 });
