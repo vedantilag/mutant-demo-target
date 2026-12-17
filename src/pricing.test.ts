@@ -162,6 +162,13 @@ describe("pricing", () => {
   	expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Additional targeted test for the ConditionalExpression at line 2: replaced with 'false'
+  // When the condition is replaced with false, price <= 0 check is completely bypassed
+  // For price=-1 with isVip=false: original throws error, mutant does not (survives)
+  it("ConditionalExpression at line 2 replaced with 'false': price=-1 must throw error", () => {
+    expect(() => calculateDiscount(-1, false)).toThrow("Price must be positive");
+  });
+
   it("throws error when price is 0 to kill price <= 0 false mutant", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
