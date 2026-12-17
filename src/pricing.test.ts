@@ -108,6 +108,14 @@ describe("pricing", () => {
     expect(calculateDiscount(99, false)).toBe(99);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
+  // When price >= 100 is replaced with price > 100, price=100 gets no discount
+  // For price=100 with isVip=false: expected 90 (10% discount from >= 100)
+  // If mutant survives: 100 (no discount since > 100 is false)
+  it("applies 10 percent discount when price is exactly 100 to kill EqualityOperator mutant (price >= 100 replaced with price > 100)", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Test to kill the price > 100 mutant (line 7: replaced with 'price > 100')
   // When price >= 100 is replaced with price > 100, price=100 gets no discount
   // For price=100 with isVip=false: expected 90 (10% discount from >= 100)
