@@ -123,6 +123,14 @@ describe("pricing", () => {
     expect(calculateDiscount(99, false)).toBe(99);
   });
 
+  // New targeted test: kills line 7 ConditionalExpression mutant (price >= 100 replaced with 'true')
+  // When the condition is replaced with true, discount is ALWAYS applied (at least 10%)
+  // For price=75 with isVip=false: expected 75 (no discount since < 100)
+  // If mutant survives: discountRate = 0.1, return = 75 * 0.9 = 67.5
+  it("price=75 without VIP must return exact price with no discount (kills line 7: price >= 100 replaced with 'true')", () => {
+    expect(calculateDiscount(75, false)).toBe(75);
+  });
+
   // Additional targeted test for line 7 conditional expression mutant (price >= 100 replaced with true)
   // Specifically verifies the boundary case where price=99.99 should NOT trigger the 10% discount
   // For price=99.99 with isVip=false: expected 99.99 (no discount since < 100)
