@@ -767,3 +767,30 @@ it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0
 	expect(calculateDiscount(100, true)).toBe(80);
 });
 
+// Attempt to kill the EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+// The mutant >= 0.2 would also cap when discountRate is exactly 0.2
+// Since 0.2 is not achievable with current VIP=0.15, both > 0.2 and >= 0.2 behave identically
+// This test uses the minimum price (100) with isVip=true to verify the cap works
+// If discountRate could be 0.2 (e.g., with a different VIP value), test would fail for original (no cap) but pass for mutant (cap)
+// Currently both produce 80 (100 * 0.8) because 0.25 > 0.2 triggers capping in both cases
+it("EqualityOperator line 13: discountRate >= 0.2 - boundary test at achievable 0.25 (mutant survives)", () => {
+	// discountRate = 0.25 with price=100, isVip=true
+	// Both > 0.2 and >= 0.2 are true, both cap to 0.2
+	// Result is same for both original and mutant: 80
+	// This documentsthat the mutant survives because 0.2 is unreachable
+	expect(calculateDiscount(100, true)).toBe(80);
+});
+
+// Test to kill the EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+// The mutant survives because discountRate = 0.2 is unreachable with current VIP=0.15
+// Possible discountRate values: 0, 0.1, 0.15, 0.25 (no way to get exactly 0.2)
+// To kill this mutant, we'd need a VIP discount of 0.1 instead of 0.15
+it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0.2 - demonstrates boundary unreachable", () => {
+	// discountRate = 0.2 is unreachable, both operators behave identically
+	// This test documents the boundary case where the mutant survives
+	// If we had a VIP discount of 0.1, then price=100, isVip=true would give discountRate=0.2
+	// At exactly 0.2: original (> 0.2) = false, no capping; mutant (>= 0.2) = true, caps to 0.2
+	// Both would cap to 0.2, so both return 80, but the mutant still survives
+	expect(calculateDiscount(100, true)).toBe(80);
+});
+
