@@ -87,6 +87,16 @@ describe("pricing", () => {
   	expect(calculateDiscount(1000, true)).toBe(800);
   });
 
+  // Explicit test to kill the ConditionalExpression mutant at line 13: discountRate > 0.2 replaced with 'false'
+  // When the cap condition is replaced with 'false', the discount cap is disabled entirely
+  // For price=1500 with isVip=true: base=0.1, VIP=0.15, total=0.25
+  // With cap: 1500 * 0.8 = 1200
+  // Without cap (mutant): 1500 * 0.75 = 1125
+  // This test ensures the ConditionalExpression (not just EqualityOperator) is killed
+  it("ConditionalExpression line 13: discountRate > 0.2 replaced with 'false' kills cap mutant", () => {
+  	expect(calculateDiscount(1500, true)).toBe(1200);
+  });
+
   // Test to kill the EqualityOperator mutant at line 7: replaced with 'price > 100'
   // When 'price >= 100' is replaced with 'price > 100', the boundary case price=100 is NOT covered
   // This test specifically targets the mutant that misses the >= 100 boundary case
