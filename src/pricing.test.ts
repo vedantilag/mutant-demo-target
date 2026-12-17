@@ -133,4 +133,11 @@ describe("pricing", () => {
   it("throws error when price is exactly 0 to kill EqualityOperator mutant at line 2 (price <= 0)", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
+
+  // Test to kill ConditionalExpression at line 2 replaced with 'false'
+  // The validation check 'if (price <= 0)' when replaced with 'false' disables validation
+  // Test with price=-5 to ensure the validation path is executed (not just the condition being false)
+  it("throws error for negative price to kill ConditionalExpression at line 2 (price <= 0)", () => {
+    expect(() => calculateDiscount(-5, false)).toThrow("Price must be positive");
+  });
 });
