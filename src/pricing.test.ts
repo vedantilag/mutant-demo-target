@@ -12,6 +12,14 @@ describe("pricing", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
 
+  // Targeted test to kill the EqualityOperator mutant at line 7: 'price >= 100' replaced with 'price > 100'
+  // This mutant is killed by testing the boundary case where price=100 exactly
+  // Original code: price >= 100 → discount applies → 100 * 0.9 = 90
+  // Mutant code: price > 100 → no discount → 100
+  it("EqualityOperator line 7: price >= 100 replaced with 'price > 100' - test boundary at price=100", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 7: 'price >= 100' replaced with 'true'
   // When the condition is replaced with 'true', the 10% discount is always applied
   // To kill this mutant, we need a test where price < 100 and verify no discount is applied
