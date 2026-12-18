@@ -810,6 +810,16 @@ it("ConditionalExpression line 10: if (isVip) replaced with false - kill by test
 	expect(calculateDiscount(100, true)).toBe(80);
 });
 
+// Test to kill the ConditionalExpression mutant at line 13: discountRate > 0.2 replaced with false
+// When the condition is replaced with false, the 20% cap is never applied
+// For price=200 with isVip=true: base=0.1 + VIP=0.15 = 0.25 (exceeds 20%)
+// With cap: 200 * 0.8 = 160
+// Without cap (mutant): 200 * 0.75 = 150
+it("ConditionalExpression line 13: discountRate > 0.2 replaced with false - kill by verifying 20% cap with high VIP order", () => {
+	// discountRate would be 0.25 without cap, but original code caps at 0.2
+	expect(calculateDiscount(200, true)).toBe(160);
+});
+
 // Test to kill the EqualityOperator mutant at line 2: price <= 0 replaced with price < 0
 // When price <= 0 is replaced with price < 0, price=0 does NOT throw an error
 // For price=0: original (<= 0) throws error, mutant (< 0) returns 0 (no validation)
