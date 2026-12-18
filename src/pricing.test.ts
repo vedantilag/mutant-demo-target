@@ -801,6 +801,15 @@ it("EqualityOperator line 13: discountRate >= 0.2 - boundary test at achievable 
 	expect(calculateDiscount(100, true)).toBe(80);
 });
 
+// Test to kill the ConditionalExpression mutant at line 10: if (isVip) replaced with false
+// When isVip is replaced with false, VIP discount (0.15) is never added
+// For price=100, isVip=true: original gives discountRate=0.25→0.2→80, mutant gives discountRate=0.1→90
+it("ConditionalExpression line 10: if (isVip) replaced with false - kill by testing VIP discount addition", () => {
+	// price=100, isVip=true → original: 0.1+0.15=0.25 capped to 0.2 → 80
+	// mutant (isVip=false): 0.1 → 90
+	expect(calculateDiscount(100, true)).toBe(80);
+});
+
 // Test to kill the EqualityOperator mutant at line 2: price <= 0 replaced with price < 0
 // When price <= 0 is replaced with price < 0, price=0 does NOT throw an error
 // For price=0: original (<= 0) throws error, mutant (< 0) returns 0 (no validation)
