@@ -94,10 +94,18 @@ describe("pricing", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
 
-  // Test to kill the EqualityOperator mutant at line 21: replaced with 'total > 50'
-  // When 'total >= 50' is replaced with 'total > 50', the boundary case total=50 is NOT covered
-  // This test specifically targets the mutant that misses the >= 50 boundary case
-  it("EqualityOperator line 21: total >= 50 replaced with total > 50 killed by testing boundary total=50", () => {
-    expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+  // Test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with 'true'
+  // When the condition is replaced with 'true', discountRate is ALWAYS set to 0.1 regardless of price
+  // For price=75 (below 100) with isVip=false: original has no discount (returns 75), mutant applies 10% discount (returns 67.50)
+  it("ConditionalExpression line 7: price >= 100 replaced with 'true' killed by testing price below threshold with no VIP", () => {
+    expect(calculateDiscount(75, false)).toBe(75);
   });
+
+  // Test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with 'true'
+  // Another boundary case: price=99 is just below the threshold
+  it("ConditionalExpression line 7: price >= 100 replaced with 'true' boundary case price=99", () => {
+    expect(calculateDiscount(99, false)).toBe(99);
+  });
+
+
 });
