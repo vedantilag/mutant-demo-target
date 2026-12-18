@@ -781,16 +781,10 @@ it("EqualityOperator line 13: discountRate >= 0.2 - boundary test at achievable 
 	expect(calculateDiscount(100, true)).toBe(80);
 });
 
-// Test to kill the EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
-// The mutant survives because discountRate = 0.2 is unreachable with current VIP=0.15
-// Possible discountRate values: 0, 0.1, 0.15, 0.25 (no way to get exactly 0.2)
-// To kill this mutant, we'd need a VIP discount of 0.1 instead of 0.15
-it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0.2 - demonstrates boundary unreachable", () => {
-	// discountRate = 0.2 is unreachable, both operators behave identically
-	// This test documents the boundary case where the mutant survives
-	// If we had a VIP discount of 0.1, then price=100, isVip=true would give discountRate=0.2
-	// At exactly 0.2: original (> 0.2) = false, no capping; mutant (>= 0.2) = true, caps to 0.2
-	// Both would cap to 0.2, so both return 80, but the mutant still survives
-	expect(calculateDiscount(100, true)).toBe(80);
+// Test to kill the EqualityOperator mutant at line 2: price <= 0 replaced with price < 0
+// When price <= 0 is replaced with price < 0, price=0 does NOT throw an error
+// For price=0: original (<= 0) throws error, mutant (< 0) returns 0 (no validation)
+it("EqualityOperator line 2: price <= 0 replaced with price < 0 killed by testing price=0 throws error", () => {
+	expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
 });
 

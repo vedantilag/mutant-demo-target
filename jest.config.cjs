@@ -1,5 +1,6 @@
-﻿module.exports = {
+module.exports = {
   preset: "ts-jest",
   testEnvironment: "node",
-  testPathIgnorePatterns: [".stryker-tmp"],
+  testPathIgnorePatterns: ["/node_modules/", "<rootDir>/.stryker-tmp/"],
+  modulePathIgnorePatterns: ["<rootDir>/.stryker-tmp/"],
 };
