@@ -136,4 +136,11 @@ describe("pricing", () => {
     expect(calculateDiscount(200, true)).toBe(160);
   });
 
+  // Test to kill the EqualityOperator mutant at line 21: 'itemCount >= 5' replaced with 'itemCount > 5'
+  // When 'itemCount >= 5' is replaced with 'itemCount > 5', testing itemCount=5 exactly is NOT covered
+  // With total=49 (below 50 threshold) and itemCount=5: original returns true (itemCount >= 5), mutant returns false (itemCount > 5 is false)
+  it("EqualityOperator line 21: itemCount >= 5 replaced with 'itemCount > 5' killed by testing boundary itemCount=5", () => {
+    expect(isEligibleForFreeShipping(49, 5)).toBe(true);
+  });
+
 });
