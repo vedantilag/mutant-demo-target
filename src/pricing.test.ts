@@ -28,6 +28,15 @@ describe("pricing", () => {
     expect(calculateDiscount(75, false)).toBe(75);
   });
 
+  // Targeted test to kill the ConditionalExpression mutant at line 7: 'price >= 100' replaced with 'true'
+  // When the condition is replaced with 'true', the 10% discount is ALWAYS applied
+  // For price=1 (minimal valid price) with isVip=false, expected result is 1 (no discount)
+  // If the mutant survives (condition always true), discountRate=0.1 applies, returning 0.90
+  // This extreme boundary case ensures the mutant cannot survive
+  it("ConditionalExpression line 7: price=1 with no VIP kills 'price >= 100' replaced with 'true'", () => {
+    expect(calculateDiscount(1, false)).toBe(1);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 2: 'if (price <= 0)' replaced with 'false'
   // When the condition is replaced with 'false', the validation is completely disabled
   // For price=0: original throws error (0 <= 0 is true), mutant returns 0 (no validation executed)
