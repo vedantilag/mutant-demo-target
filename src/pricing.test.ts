@@ -40,9 +40,12 @@ describe("pricing", () => {
   // Test to kill the ConditionalExpression mutant at line 2: 'if (price <= 0)' replaced with 'false'
   // When the condition is replaced with 'false', the validation is completely disabled
   // For price=0: original throws error (0 <= 0 is true), mutant returns 0 (no validation executed)
+  // This test kills the mutant by verifying an exception is thrown for price=0
+  // When the mutant is active, no exception is thrown and Jest fails the test
   it("ConditionalExpression line 2: price <= 0 replaced with 'false' killed by testing price=0 throws error", () => {
-    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+    expect(() => calculateDiscount(0, false)).toThrowError("Price must be positive");
   });
+
 
   it("gives free shipping for large orders", () => {
     expect(isEligibleForFreeShipping(100, 1)).toBe(true);
