@@ -58,6 +58,21 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with true
+  // When the condition is replaced with 'true', discountRate is always set to 0.1
+  // For price < 100 (e.g., price=50) with isVip=false: original discountRate=0, return=50
+  // With mutant: discountRate=0.1, return=45
+  // This test kills the mutant: original returns 50, mutant returns 45
+  it("ConditionalExpression line 7: price >= 100 replaced with 'true' killed by testing below-threshold price", () => {
+    expect(calculateDiscount(50, false)).toBe(50);
+  });
+
+  // Additional test to ensure the ConditionalExpression mutant at line 7 (price >= 100 replaced with true) is killed
+  // Using a different threshold to cross-verify: price=99 should get no discount with original, but 10% with mutant
+  it("ConditionalExpression line 7: price >= 100 replaced with 'true' additional verification with price=99", () => {
+    expect(calculateDiscount(99, false)).toBe(99);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 21: discountRate > 0.2 replaced with 'true'
   // When the condition is replaced with 'true', the cap is always applied (no effect)
   // Actually, the mutant replaces 'if (discountRate > 0.2)' with 'if (true)', meaning the capping logic executes unconditionally
