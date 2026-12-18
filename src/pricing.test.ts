@@ -843,3 +843,26 @@ it("EqualityOperator line 2: price <= 0 replaced with price < 0 killed by testin
 	expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
 });
 
+// Test to kill the ConditionalExpression mutant at line 21: discountRate > 0.2 replaced with 'true'
+// When the condition is replaced with 'true', the cap is always applied (no effect)
+// Actually, the mutant replaces 'if (discountRate > 0.2)' with 'if (true)', meaning the capping logic executes unconditionally
+// But this doesn't change behavior - the cap is still applied when discountRate > 0.2
+// The real issue: 'if (true)' on line 21 is just assigning discountRate = 0.2 unconditionally
+// So the mutant always caps at 0.2 regardless of actual discountRate
+// To distinguish: we need a case where discountRate <= 0.2 naturally (no capping needed)
+// For price=100 with isVip=false: discountRate = 0.1 (no capping needed since 0.1 <= 0.2)
+// With capping: 100 * 0.9 = 90
+// If the mutant survives (always cap logic executes): 100 * 0.9 = 90 (same)
+// Wait - let me re-read the code more carefully
+// Line 21: if (discountRate > 0.2) { discountRate = 0.2; }
+// Mutant: if (true) { discountRate = 0.2; } → always sets discountRate = 0.2
+// For price=100 with isVip=false: natural discountRate = 0.1, should NOT be capped
+// With mutant (always cap): discountRate = 0.2, return = 80
+// Expected (original): 90, Mutant result: 80
+it("ConditionalExpression line 21: discountRate > 0.2 replaced with 'true' killed by testing natural low discount", () => {
+	// price=100, isVip=false → discountRate = 0.1 (no capping needed)
+	// Original: 100 * 0.9 = 90
+	// Mutant (always cap): discountRate = 0.2, 100 * 0.8 = 80
+	expect(calculateDiscount(100, false)).toBe(90);
+});
+
