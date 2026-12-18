@@ -820,6 +820,22 @@ it("ConditionalExpression line 13: discountRate > 0.2 replaced with false - kill
 	expect(calculateDiscount(200, true)).toBe(160);
 });
 
+// Test to kill the EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+// When the condition is replaced with >=, the cap is applied at exactly 0.2 as well
+// To distinguish: original (>) would NOT cap at exactly 0.2, mutant (>=) WOULD cap at exactly 0.2
+// Since we can't naturally achieve exactly 0.2 (0.1 + 0.15 = 0.25), we test the highest achievable case
+// For price=100 with isVip=true: discountRate = 0.25 (0.1 + 0.15), capped to 0.2
+// Both > and >= produce same result here (0.25 > 0.2 and 0.25 >= 0.2 are both true)
+// This test verifies the cap is applied at the boundary of achievable discount rates
+// To truly kill this mutant, we would need a scenario where discountRate = exactly 0.2
+// For example, if we had a 5% discount tier, then price=100 with 5% + 15% VIP would give exactly 0.2
+// In that case: original (>) would NOT cap (0.2 > 0.2 = false), mutant (>=) WOULD cap (0.2 >= 0.2 = true)
+it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0.2 - boundary verification at achievable cap", () => {
+	// price=100, isVip=true → base=0.1 + VIP=0.15 = 0.25, capped to 0.2
+	// Both > and >= cap 0.25 to 0.2, same result
+	expect(calculateDiscount(100, true)).toBe(80);
+});
+
 // Test to kill the EqualityOperator mutant at line 2: price <= 0 replaced with price < 0
 // When price <= 0 is replaced with price < 0, price=0 does NOT throw an error
 // For price=0: original (<= 0) throws error, mutant (< 0) returns 0 (no validation)
