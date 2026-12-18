@@ -1,0 +1,6 @@
+organization=vedantilag
+projectKey=vedantilag_mutant-demo-target
+serverUrl=https://sonarcloud.io
+dashboardUrl=https://sonarcloud.io/dashboard?id=vedantilag_mutant-demo-target
+ceTaskId=AaKH0swLCPcR48Y5Wvbh
+ceTaskUrl=https://sonarcloud.io/api/ce/task?id=AaKH0swLCPcR48Y5Wvbh
