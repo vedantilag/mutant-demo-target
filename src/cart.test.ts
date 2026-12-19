@@ -79,4 +79,13 @@ import { calculateCartTotal } from "./cart";
 	  test("kills EqualityOperator mutant (qty <= 0 → qty < 0) at line 11", () => {
 	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
 	  });
+
+	  // Kills ConditionalExpression mutant at cart.ts line 17: 'subtotal >= 500' replaced with 'false'
+	  // If condition is always false, the 10% bulk discount never applies
+	  test("bulk discount applies when subtotal is exactly 500 (kills ConditionalExpression false mutant at line 17)", () => {
+	    // Subtotal = 500, with 10% discount = 450, with 10% tax = 495
+	    // If the conditional is replaced with false, discount doesn't apply:
+	    // 500 * 1.1 = 550 (without discount) vs 495 (with discount)
+	    expect(calculateCartTotal([{ price: 250, qty: 2 }])).toBe(495);
+	  });
 	});
