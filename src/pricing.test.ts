@@ -179,6 +179,13 @@ describe("pricing", () => {
     expect(isEligibleForFreeShipping(49, 5)).toBe(true);
   });
 
+  // Targeted test to kill the EqualityOperator mutant at line 21: 'itemCount >= 5' replaced with 'itemCount > 5'
+  // The mutant 'itemCount > 5' fails at itemCount=5 where the original 'itemCount >= 5' passes
+  // With total=45 (below 50) and itemCount=5: original returns true, mutant returns false
+  it("EqualityOperator line 21: itemCount >= 5 replaced with 'itemCount > 5' killed by boundary itemCount=5 with lower total", () => {
+    expect(isEligibleForFreeShipping(45, 5)).toBe(true);
+  });
+
   // Targeted test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with 'true'
   // The mutant always sets discountRate = 0.1 regardless of price
   // For price=1 (edge case, minimal positive value) with isVip=false:
