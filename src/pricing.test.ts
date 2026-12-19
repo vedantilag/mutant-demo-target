@@ -280,4 +280,13 @@ describe("pricing", () => {
 	   expect(calculateDiscount(100, true)).toBe(80);
 	 });
 
+  // Test to kill the ConditionalExpression mutant at line 21: if (discountRate > 0.2) replaced with 'false'
+  // When replaced with false, the capping logic never executes
+  // price=250, isVip=true gives natural discountRate = 0.1 + 0.15 = 0.25 (> 0.2), should be capped to 0.2
+  // Original (capped): 250 * 0.8 = 200
+  // Mutant (no capping): 250 * 0.75 = 187.50 -> rounded to 187.50
+  it("ConditionalExpression line 21: if (discountRate > 0.2) replaced with 'false' killed by high price VIP case", () => {
+    expect(calculateDiscount(250, true)).toBe(200);
+  });
+
 });
