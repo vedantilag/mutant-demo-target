@@ -142,6 +142,14 @@ describe("validator", () => {
     expect(isStrongPassword(shortStrong)).toBe(false);
   });
 
+  test("ConditionalExpression true mutant kill at line 5: password with only digits (no uppercase) must be rejected (kills 'true' replacement)", () => {
+    // This test specifically kills the ConditionalExpression mutant at line 5
+    // where "hasNumber && hasUpper" is replaced with "true"
+    // The mutant would return true for any password, including one with only digits
+    // The original requires BOTH hasNumber AND hasUpper, so it returns false
+    expect(isStrongPassword("12345678")).toBe(false);
+  });
+
   test("EqualityOperator mutant kill test at line 10: age 18 must be accepted (>= boundary)", () => {
     // Tests the EqualityOperator mutant where 'age >= 18' is replaced with 'age > 18'
     // Age 18 should be accepted as valid (boundary case)
