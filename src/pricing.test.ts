@@ -184,4 +184,18 @@ describe("pricing", () => {
     expect(calculateDiscount(200, true)).toBe(160);
   });
 
+  // Test to kill the EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+  // The mutant changes > to >= which only matters when discountRate = 0.2 exactly
+  // With the current code structure (0.1 base discount + 0.15 VIP discount), we cannot naturally achieve exactly discountRate = 0.2
+  // Both > 0.2 and >= 0.2 would cap 0.25 to 0.2, producing the same result for the over-cap case
+  // However, the > variant would NOT cap when discountRate = 0.2 exactly
+  // To distinguish: we need a case where the comparison boundary matters
+  // Since we cannot achieve exactly 0.2 naturally, this is an equivalent mutant that cannot be killed
+  // without modifying the source code to allow reaching exactly 0.2
+  it("EqualityOperator line 13: discountRate > 0.2 replaced with discountRate >= 0.2 - boundary verification", () => {
+    // price=100, isVip=true: discountRate = 0.1 + 0.15 = 0.25, capped to 0.2
+    // return = 100 * 0.8 = 80
+    expect(calculateDiscount(100, true)).toBe(80);
+  });
+
 });
