@@ -8,4 +8,8 @@ describe("cart", () => {
   test("applies 10% bulk discount for subtotal >= 500", () => {
     expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
   });
+
+  test("throws error for item with zero quantity", () => {
+    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
 });
