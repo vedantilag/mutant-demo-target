@@ -8,4 +8,8 @@ describe("validator", () => {
   test("accepts a valid adult age", () => {
     expect(isValidAge(25)).toBe(true);
   });
+
+  test("accepts an 8-character strong password", () => {
+    expect(isStrongPassword("Abc12345")).toBe(true);
+  });
 });
