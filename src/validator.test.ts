@@ -76,6 +76,12 @@ describe("validator", () => {
     expect(isStrongPassword("ABCDEFGH")).toBe(false);
   });
 
+  test("kills DigitRegex mutant at line 3: password with only digits (no uppercase) should be rejected", () => {
+    	// This test kills the mutant where /\\d/ is replaced with /\\D/
+    	// The mutant would match non-digits, so a password with only digits would fail hasNumber check
+    	expect(isStrongPassword("12345678")).toBe(false);
+  });
+
   test("kills EqualityOperator mutant at line 2: 8-character password with digits and uppercase is accepted", () => {
     // This test kills the mutant where password.length < 8 is replaced with password.length <= 8
     // The original accepts "Abc12345" (8 chars, has digit and uppercase) but the mutant rejects it
