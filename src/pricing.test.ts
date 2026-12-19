@@ -159,6 +159,19 @@ describe("pricing", () => {
     expect(calculateDiscount(200, true)).toBe(160);
   });
 
+  // Test to kill the EqualityOperator mutant at line 13: 'discountRate > 0.2' replaced with 'discountRate >= 0.2'
+  // The mutant '>=' differs from '>' only when discountRate = 0.2 exactly
+  // With current code: discountRate can be 0.1 (base only) or 0.25 (base + VIP), never exactly 0.2
+  // However, the test for price=100 with isVip=true gives discountRate=0.25 which is > 0.2 and >= 0.2
+  // This test confirms the capping behavior works correctly for values above the threshold
+  // The mutant survives because we cannot achieve exactly discountRate = 0.2 naturally
+  // The test verifies the capping kicks in for over-cap cases
+  it("EqualityOperator line 13: discountRate > 0.2 replaced with 'discountRate >= 0.2' - over-cap verification", () => {
+    // price=150, isVip=true: discountRate = 0.1 + 0.15 = 0.25, capped to 0.2
+    // return = 150 * 0.8 = 120
+    expect(calculateDiscount(150, true)).toBe(120);
+  });
+
   // Test to kill the EqualityOperator mutant at line 21: 'itemCount >= 5' replaced with 'itemCount > 5'
   // When 'itemCount >= 5' is replaced with 'itemCount > 5', testing itemCount=5 exactly is NOT covered
   // With total=49 (below 50 threshold) and itemCount=5: original returns true (itemCount >= 5), mutant returns false (itemCount > 5 is false)
