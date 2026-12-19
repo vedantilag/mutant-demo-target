@@ -933,4 +933,12 @@ describe("pricing", () => {
     expect(calculateDiscount(150, true)).toBe(120);
   });
 
+  // Test to kill the EqualityOperator mutant at line 21: 'total >= 50' replaced with 'total < 50'
+  // With total=50 (at threshold) and itemCount=3 (below 5):
+  //   Original: total >= 50 returns true, so overall true
+  //   Mutant (total < 50): 50 < 50 is false, itemCount >= 5 is false, so overall false
+  it("EqualityOperator line 21: total >= 50 replaced with 'total < 50' killed by boundary total=50", () => {
+    expect(isEligibleForFreeShipping(50, 3)).toBe(true);
+  });
+
 });
