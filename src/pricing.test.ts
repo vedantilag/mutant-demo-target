@@ -67,9 +67,11 @@ describe('isEligibleForFreeShipping', () => {
     expect(isEligibleForFreeShipping(0, 1)).toBe(false);
   });
 
-  test('kills EqualityOperator mutant at line 21: total > 50 survives, so test with total=50', () => {
-    // The mutant replaces "total >= 50" with "total > 50"
-    // At total=50 with itemCount < 5, the original returns true (>= 50), but mutant returns false (> 50)
+  test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total < 50', () => {
+    // The mutant replaces "total >= 50" with "total < 50"
+    // At total=50 with itemCount < 5: original returns true (50 >= 50), mutant returns false (50 is not < 50)
     expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+    // Additional case: total just below threshold should return false with the mutant
+    expect(isEligibleForFreeShipping(49.99, 1)).toBe(false);
   });
 });
