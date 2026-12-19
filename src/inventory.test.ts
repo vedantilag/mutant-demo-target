@@ -56,4 +56,8 @@ describe("inventory", () => {
   test("flags stock at threshold for reorder with custom threshold", () => {
 	  expect(needsReorder(7, 7)).toBe(true);
   });
+
+  test("flags low stock for reorder when stock is below threshold (kills conditional false mutant)", () => {
+	  expect(needsReorder(2, 10)).toBe(true);
+  });
 });
