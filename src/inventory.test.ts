@@ -52,4 +52,8 @@ describe("inventory", () => {
   test("throws error for negative stock", () => {
 	  expect(() => needsReorder(-5)).toThrow("Stock cannot be negative");
   });
+
+  test("flags stock at threshold for reorder with custom threshold", () => {
+	  expect(needsReorder(7, 7)).toBe(true);
+  });
 });
