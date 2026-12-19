@@ -75,4 +75,10 @@ describe("validator", () => {
     // A password with only uppercase (no digits) should be rejected
     expect(isStrongPassword("ABCDEFGH")).toBe(false);
   });
+
+  test("kills EqualityOperator mutant at line 2: 8-character password with digits and uppercase is accepted", () => {
+    // This test kills the mutant where password.length < 8 is replaced with password.length <= 8
+    // The original accepts "Abc12345" (8 chars, has digit and uppercase) but the mutant rejects it
+    expect(isStrongPassword("Abc12345")).toBe(true);
+  });
 });
