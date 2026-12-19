@@ -34,6 +34,14 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(150, true)).toBe(120);
     expect(calculateDiscount(200, true)).toBe(160);
   });
+
+  test('kills ConditionalExpression false mutant at line 21: verifies discount capping for VIP orders near threshold', () => {
+    // The mutant replaces "discountRate > 0.2" with "false"
+    // For VIP + price>=100: discountRate = 0.25 naturally, should be capped to 0.2
+    // With the mutant, no capping occurs -> 25% discount instead of 20%
+    expect(calculateDiscount(100, true)).toBe(80);
+    expect(calculateDiscount(199.99, true)).toBe(159.99);
+  });
 });
 
 describe('isEligibleForFreeShipping', () => {
