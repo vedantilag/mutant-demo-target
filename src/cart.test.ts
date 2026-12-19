@@ -1,57 +1,60 @@
-﻿import { calculateCartTotal } from "./cart";
-
-describe("cart", () => {
-  test("calculates basic cart total with tax", () => {
-    expect(calculateCartTotal([{ price: 100, qty: 2 }])).toBe(220);
-  });
-
-  test("applies 10% bulk discount for subtotal >= 500", () => {
-    expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
-  });
-
-  // Kills EqualityOperator mutant at cart.ts line 11 (qty <= 0 replaced with qty < 0)
-  test("throws error for item with zero quantity", () => {
-    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
-  });
-
-  test("throws error for item with negative price", () => {
-    expect(() => calculateCartTotal([{ price: -10, qty: 1 }])).toThrow("Invalid cart item");
-  });
-
-  // Kills ConditionalExpression mutant at cart.ts line 11 (replaced with false)
-  test("validates quantity is positive, not just non-negative", () => {
-  	expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
-  });
-
-  test("throws error for item with negative quantity", () => {
-    expect(() => calculateCartTotal([{ price: 100, qty: -1 }])).toThrow("Invalid cart item");
-  });
-
-  // Kills LogicalOperator mutant at cart.ts line 11 (replaced with &&)
-  // The mutant (item.price < 0 && item.qty <= 0) only throws when BOTH are invalid
-  // This test has invalid qty but valid price - should throw with || but not with &&
-  test("throws error for negative quantity with valid price (kills LogicalOperator mutant)", () => {
-    expect(() => calculateCartTotal([{ price: 100, qty: -5 }])).toThrow("Invalid cart item");
-  });
-
-  test("allows zero-price items (mutant killer)", () => {
-    expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
-  });
-
-  // Kills ConditionalExpression mutant at cart.ts line 17 (subtotal >= 500 replaced with false)
-  test("applies bulk discount only when subtotal meets threshold", () => {
-    // Subtotal = 499, no discount
-    expect(calculateCartTotal([{ price: 499, qty: 1 }])).toBe(548.9);
-    // Subtotal = 500, discount applied
-    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
-  });
-
-  // Kills EqualityOperator mutant at cart.ts line 17 (subtotal >= 500 replaced with subtotal > 500)
-  // With the mutant, subtotal=500 would not get discount, giving 550 instead of 495
-  test("exact threshold of 500 receives bulk discount", () => {
-    // Subtotal = 500 exactly should receive 10% discount
-    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
-    // Verify mutant would fail: subtotal=499.99 should NOT get discount
-    expect(calculateCartTotal([{ price: 499.99, qty: 1 }])).toBeCloseTo(549.99, 2);
-  });
-});
+import { calculateCartTotal } from "./cart";
+	
+	describe("cart", () => {
+	  test("calculates basic cart total with tax", () => {
+	    expect(calculateCartTotal([{ price: 100, qty: 2 }])).toBe(220);
+	  });
+	
+	  test("applies 10% bulk discount for subtotal >= 500", () => {
+	    expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
+	  });
+	
+	  // Kills EqualityOperator mutant at cart.ts line 11 (qty <= 0 replaced with qty < 0)
+	  test("throws error for item with zero quantity", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+	  });
+	
+	  test("throws error for item with negative price", () => {
+	    expect(() => calculateCartTotal([{ price: -10, qty: 1 }])).toThrow("Invalid cart item");
+	  });
+	
+	  // Test line 11: item.price < 0 || item.qty <= 0
+	  // The mutant replaces the entire condition with 'false', so validation never throws.
+	  // This test ensures the condition is evaluated correctly by checking that
+	  // an item with qty=0 (which satisfies qty <= 0) throws an error.
+	  test("throws error for item with zero quantity kills ConditionalExpression false mutant", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+	  });
+	
+	  test("throws error for item with negative quantity", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: -1 }])).toThrow("Invalid cart item");
+	  });
+	
+	  // Kills LogicalOperator mutant at cart.ts line 11 (replaced with &&)
+	  // The mutant (item.price < 0 && item.qty <= 0) only throws when BOTH are invalid
+	  // This test has invalid qty but valid price - should throw with || but not with &&
+	  test("throws error for negative quantity with valid price (kills LogicalOperator mutant)", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: -5 }])).toThrow("Invalid cart item");
+	  });
+	
+	  test("allows zero-price items (mutant killer)", () => {
+	    expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
+	  });
+	
+	  // Kills ConditionalExpression mutant at cart.ts line 17 (subtotal >= 500 replaced with false)
+	  test("applies bulk discount only when subtotal meets threshold", () => {
+	    // Subtotal = 499, no discount
+	    expect(calculateCartTotal([{ price: 499, qty: 1 }])).toBe(548.9);
+	    // Subtotal = 500, discount applied
+	    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+	  });
+	
+	  // Kills EqualityOperator mutant at cart.ts line 17 (subtotal >= 500 replaced with subtotal > 500)
+	  // With the mutant, subtotal=500 would not get discount, giving 550 instead of 495
+	  test("exact threshold of 500 receives bulk discount", () => {
+	    // Subtotal = 500 exactly should receive 10% discount
+	    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+	    // Verify mutant would fail: subtotal=499.99 should NOT get discount
+	    expect(calculateCartTotal([{ price: 499.99, qty: 1 }])).toBeCloseTo(549.99, 2);
+	  });
+	});
