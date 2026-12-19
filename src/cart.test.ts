@@ -26,6 +26,12 @@ import { calculateCartTotal } from "./cart";
 	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
 	  });
 	
+	  // Kills ConditionalExpression mutant at cart.ts line 11: 'item.price < 0 || item.qty <= 0' replaced with 'false'
+	  // This test ensures validation is actually performed - if condition is replaced with false, no error is thrown
+	  test("throws error for invalid item kills ConditionalExpression false mutant", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+	  });
+
 	  test("throws error for item with negative quantity", () => {
 	    expect(() => calculateCartTotal([{ price: 100, qty: -1 }])).toThrow("Invalid cart item");
 	  });
