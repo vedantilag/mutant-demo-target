@@ -104,4 +104,10 @@ describe("inventory", () => {
 		// This test ensures the boundary case where stock === threshold correctly returns true
 		expect(needsReorder(10, 10)).toBe(true);
 	});
+
+	test("kills ConditionalExpression false mutant at line 7 - stock below threshold returns true", () => {
+		// The mutant replaces 'return stock <= threshold;' with 'return false;'
+		// This test ensures that when stock (2) is below threshold (10), the function correctly returns true
+		expect(needsReorder(2, 10)).toBe(true);
+	});
 });
