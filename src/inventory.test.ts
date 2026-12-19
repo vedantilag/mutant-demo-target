@@ -97,4 +97,11 @@ describe("inventory", () => {
 		// The false mutant would incorrectly return false, causing this test to fail
 		expect(needsReorder(3, 10)).toBe(true);
 	});
+
+	test("kills EqualityOperator mutant at line 3 - stock <= threshold replaced with stock < threshold", () => {
+		// The mutant replaces 'stock <= threshold' with 'stock < threshold'
+		// When stock equals threshold (both 10), stock < threshold is false but stock <= threshold is true
+		// This test ensures the boundary case where stock === threshold correctly returns true
+		expect(needsReorder(10, 10)).toBe(true);
+	});
 });
