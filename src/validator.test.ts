@@ -5,6 +5,10 @@ describe("validator", () => {
     expect(isStrongPassword("StrongPass1")).toBe(true);
   });
 
+  test("rejects a short password (less than 8 characters)", () => {
+    expect(isStrongPassword("Short1")).toBe(false);
+  });
+
   test("accepts a valid adult age", () => {
     expect(isValidAge(25)).toBe(true);
   });
