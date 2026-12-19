@@ -24,4 +24,8 @@ describe("inventory", () => {
   test("correctly handles boundary at threshold value", () => {
     expect(needsReorder(10)).toBe(true);
   });
+
+  test("correctly identifies low stock that needs reorder", () => {
+    expect(needsReorder(3)).toBe(true);
+  });
 });
