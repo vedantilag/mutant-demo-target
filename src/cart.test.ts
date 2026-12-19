@@ -97,10 +97,8 @@ import { calculateCartTotal } from "./cart";
 	    expect(calculateCartTotal([{ price: 250, qty: 2 }])).toBe(495);
 	  });
 
-	  // Kills ConditionalExpression mutant at cart.ts line 7: 'items.length === 0' replaced with 'false'
-	  // If replaced with false, the early return 0 never happens, and the function continues
-	  // which will throw an error when trying to iterate over empty items or return incorrect value
-	  test("empty cart returns 0 (kills ConditionalExpression false mutant at line 7)", () => {
+	  test("empty cart returns 0", () => {
 	    expect(calculateCartTotal([])).toBe(0);
 	  });
+
 	});
