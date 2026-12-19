@@ -99,6 +99,13 @@ describe("pricing", () => {
     expect(calculateDiscount(99, false)).toBe(99);
   });
 
+  // New targeted test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with 'true'
+  // For price=10 (minimal test value) with isVip=false: original returns 10.00 (no discount)
+  // With mutant (always applies 10% discount): returns 9.00
+  it("ConditionalExpression line 7: price >= 100 replaced with 'true' killed by minimal price=10 no-VIP case", () => {
+    expect(calculateDiscount(10, false)).toBe(10);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 21: discountRate > 0.2 replaced with 'true'
   // When the condition is replaced with 'true', the cap is always applied (no effect)
   // Actually, the mutant replaces 'if (discountRate > 0.2)' with 'if (true)', meaning the capping logic executes unconditionally
@@ -232,6 +239,14 @@ describe("pricing", () => {
 	 //   Mutant: 10% discount always applied, return = 9.00
 	 it("ConditionalExpression line 7: price >= 100 replaced with 'true' killed by low price no-VIP case", () => {
 	   expect(calculateDiscount(10, false)).toBe(10);
+	 });
+
+	 // Test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with 'true'
+	 // For price=75 (below 100) with isVip=false:
+	 //   Original: no discount, return = 75.00
+	 //   Mutant: 10% discount always applied, return = 67.50
+	 it("ConditionalExpression line 7: price >= 100 replaced with 'true' killed by price=75 no-VIP case", () => {
+	   expect(calculateDiscount(75, false)).toBe(75);
 	 });
 
 });
