@@ -965,4 +965,13 @@ it("EqualityOperator line 7: price >= 100 replaced with 'price > 100' killed by 
   expect(calculateDiscount(100, false)).toBe(90);
 });
 
+// Test to kill the ConditionalExpression mutant at line 10: if (isVip) replaced with 'false'
+// When isVip=true, the discountRate += 0.15 should apply
+// For price=100 with isVip=true: discountRate = 0.1 (base) + 0.15 (VIP) = 0.25, capped to 0.2
+// Expected: 100 * 0.8 = 80
+// When mutant (isVip always false): discountRate = 0.1, return = 100 * 0.9 = 90
+it("ConditionalExpression line 10: if (isVip) replaced with 'false' killed by VIP discount verification", () => {
+  expect(calculateDiscount(100, true)).toBe(80);
+});
+
 });
