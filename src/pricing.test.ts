@@ -1031,4 +1031,12 @@ it("ConditionalExpression line 10: if (isVip) replaced with 'false' killed by VI
     expect(calculateDiscount(100, true)).toBe(80);
   });
 
+  // Test to kill the ConditionalExpression mutant at line 7: if (price >= 100) replaced with 'true'
+  // When replaced with 'true', the 10% discount always applies, even for price < 100
+  // Original: price=50 gives discountRate=0, return=50
+  // Mutant: price=50 gives discountRate=0.1, return=45
+  it("ConditionalExpression line 7: if (price >= 100) replaced with 'true' killed by sub-100 test", () => {
+    expect(calculateDiscount(50, false)).toBe(50);
+  });
+
 });
