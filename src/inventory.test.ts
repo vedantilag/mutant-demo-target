@@ -36,4 +36,8 @@ describe("inventory", () => {
   test("allows exact requested quantity equal to available", () => {
     expect(reserveStock(10, 10)).toBe(0);
   });
+
+  test("flags for reorder when stock equals threshold (boundary test)", () => {
+    expect(needsReorder(10, 10)).toBe(true);
+  });
 });
