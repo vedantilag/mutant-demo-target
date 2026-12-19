@@ -98,18 +98,14 @@ describe('calculateDiscount', () => {
     // The mutant replaces "discountRate > 0.2" with "discountRate >= 0.2"
     // Original: caps only when discountRate > 0.2 (strictly greater)
     // Mutant: caps when discountRate >= 0.2 (greater or equal)
-    // Since discountRate can only be 0, 0.1, 0.15, or 0.25 (then capped) with current logic,
-    // and 0.25 (VIP + price>=100) is the only value > 0.2 that gets capped to 0.2,
-    // this test verifies capping works for the 0.25 case
-    // With original (>): 0.25 > 0.2 is true -> capped to 0.2
-    // With mutant (>=): 0.25 >= 0.2 is true -> capped to 0.2
-    // The key distinction: if discountRate could be exactly 0.2, original wouldn't cap but mutant would
-    // Since 0.2 is not achievable naturally, this test verifies the capping mechanism is functional
+    // With current code logic, discountRate can be 0, 0.1, 0.15, or 0.25 (then capped to 0.2)
+    // The 0.25 case (VIP + price>=100) is killed by both operators since 0.25 > 0.2 and 0.25 >= 0.2
+    // Since 0.2 is not achievable naturally, we verify the capping mechanism works for the 0.25 case
+    // and that lower discounts (0.1 for non-VIP) are not incorrectly affected
     expect(calculateDiscount(100, true)).toBe(80); // 0.25 -> capped to 0.2, price = 100 * 0.8 = 80
     expect(calculateDiscount(150, true)).toBe(120); // 0.25 -> capped to 0.2, price = 150 * 0.8 = 120
     expect(calculateDiscount(200, true)).toBe(160); // 0.25 -> capped to 0.2, price = 200 * 0.8 = 160
-    // Verify 10% only (non-VIP) is NOT incorrectly affected:
-    expect(calculateDiscount(100, false)).toBe(90); // 0.1, no capping needed
+    expect(calculateDiscount(100, false)).toBe(90); // 0.1, no capping with either operator
   });
 
   test('kills ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false', () => {
@@ -120,6 +116,15 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(100, true)).toBe(80);
     expect(calculateDiscount(150, true)).toBe(120);
     expect(calculateDiscount(200, true)).toBe(160);
+  });
+
+  test('verifies discount capping at 20% for VIP + high price scenarios', () => {
+    // Tests that discount is capped at 20% even when natural discount would be higher
+    // Note: This test verifies the capping mechanism works for discountRate = 0.25
+    // but cannot kill the EqualityOperator mutant (discountRate > 0.2 -> discountRate >= 0.2)
+    // because no natural input produces discountRate exactly at 0.2 with different behavior
+    expect(calculateDiscount(100, true)).toBe(80); // 0.25 -> capped to 0.2
+    expect(calculateDiscount(200, true)).toBe(160); // 0.25 -> capped to 0.2
   });
 });
 
