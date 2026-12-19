@@ -1055,4 +1055,13 @@ it("ConditionalExpression line 10: if (isVip) replaced with 'false' killed by VI
     expect(calculateDiscount(100, true)).toBe(80);
   });
 
+  // Test to kill the EqualityOperator mutant at line 21: itemCount >= 5 replaced with itemCount > 5
+  // With total=40 (< 50) and itemCount=5 (at threshold):
+  //   Original: total >= 50 is false, itemCount >= 5 is true, so overall true
+  //   Mutant (itemCount > 5): 5 > 5 is false, so overall false
+  // This test kills the mutant by testing the boundary case itemCount=5 exactly with insufficient total
+  it("EqualityOperator line 21: itemCount >= 5 replaced with 'itemCount > 5' killed by boundary itemCount=5", () => {
+    expect(isEligibleForFreeShipping(40, 5)).toBe(true);
+  });
+
 });
