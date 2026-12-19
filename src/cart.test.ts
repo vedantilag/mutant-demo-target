@@ -30,4 +30,12 @@ describe("cart", () => {
   test("allows zero-price items (mutant killer)", () => {
     expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
   });
+
+  // Kills ConditionalExpression mutant at cart.ts line 17 (subtotal >= 500 replaced with false)
+  test("applies bulk discount only when subtotal meets threshold", () => {
+    // Subtotal = 499, no discount
+    expect(calculateCartTotal([{ price: 499, qty: 1 }])).toBe(548.9);
+    // Subtotal = 500, discount applied
+    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+  });
 });
