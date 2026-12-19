@@ -48,4 +48,8 @@ describe("inventory", () => {
   test("does not flag for reorder when stock is well above threshold", () => {
     expect(needsReorder(50, 10)).toBe(false);
   });
+
+  test("throws error for negative stock", () => {
+	  expect(() => needsReorder(-5)).toThrow("Stock cannot be negative");
+  });
 });
