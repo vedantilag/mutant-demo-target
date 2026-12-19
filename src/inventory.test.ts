@@ -5,6 +5,10 @@ describe("inventory", () => {
     expect(needsReorder(5)).toBe(true);
   });
 
+  test("handles zero stock correctly", () => {
+    expect(needsReorder(0)).toBe(true);
+  });
+
   test("reserves available stock", () => {
     expect(reserveStock(20, 4)).toBe(16);
   });
