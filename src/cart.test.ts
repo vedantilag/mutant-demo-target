@@ -9,6 +9,7 @@ describe("cart", () => {
     expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
   });
 
+  // Kills EqualityOperator mutant at cart.ts line 11 (qty <= 0 replaced with qty < 0)
   test("throws error for item with zero quantity", () => {
     expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
   });
