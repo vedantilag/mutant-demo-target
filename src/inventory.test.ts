@@ -25,6 +25,10 @@ describe("inventory", () => {
     expect(needsReorder(10)).toBe(true);
   });
 
+  test("rejects zero requested quantity", () => {
+    expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
+  });
+
   test("correctly identifies low stock that needs reorder", () => {
     expect(needsReorder(3)).toBe(true);
   });
