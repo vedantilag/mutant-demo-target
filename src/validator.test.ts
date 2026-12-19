@@ -1,4 +1,4 @@
-﻿import { isStrongPassword, isValidAge } from "./validator";
+import { isStrongPassword, isValidAge } from "./validator";
 
 describe("validator", () => {
   test("accepts a strong password", () => {
@@ -49,6 +49,16 @@ describe("validator", () => {
     expect(isValidAge(150)).toBe(false);
   });
 
+  test("LogicalOperator mutant kill test at line 10: age < 18 AND > 120 should reject (kills age >= 18 || age <= 120)", () => {
+    // The LogicalOperator mutant replaces 'age >= 18 && age <= 120' with 'age >= 18 || age <= 120'
+    // This test specifically targets the case where age is both below 18 AND above 120 (impossible for valid input)
+    // But we test ages clearly outside the range to ensure the && logic is preserved
+    // For age=17: original returns false (17>=18=false && 17<=120=true = false), mutant returns true (17>=18=false || 17<=120=true = true)
+    expect(isValidAge(17)).toBe(false);
+    // For age=121: original returns false (121>=18=true && 121<=120=false = false), mutant returns true (121>=18=true || 121<=120=false = true)
+    expect(isValidAge(121)).toBe(false);
+  });
+
   test("EqualityOperator kill test: age 18 must be accepted (boundary)", () => {
     expect(isValidAge(18)).toBe(true);
   });
@@ -89,9 +99,9 @@ describe("validator", () => {
   });
 
   test("kills DigitRegex mutant at line 3: password with only digits (no uppercase) should be rejected", () => {
-    	// This test kills the mutant where /\\d/ is replaced with /\\D/
-    	// The mutant would match non-digits, so a password with only digits would fail hasNumber check
-    	expect(isStrongPassword("12345678")).toBe(false);
+  	// This test kills the mutant where /\\d/ is replaced with /\\D/
+  	// The mutant would match non-digits, so a password with only digits would fail hasNumber check
+  	expect(isStrongPassword("12345678")).toBe(false);
   });
 
   test("LogicalOperator mutant kill test at line 5: password with only digits (no uppercase) must be rejected", () => {
