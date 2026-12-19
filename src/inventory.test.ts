@@ -5,7 +5,39 @@ describe("inventory", () => {
     expect(needsReorder(5)).toBe(true);
   });
 
+  test("handles zero stock correctly", () => {
+    expect(needsReorder(0)).toBe(true);
+  });
+
+  test("does not flag for reorder when stock is sufficient", () => {
+    expect(needsReorder(15)).toBe(false);
+  });
+
   test("reserves available stock", () => {
     expect(reserveStock(20, 4)).toBe(16);
+  });
+
+  test("flags stock at exact threshold for reorder", () => {
+    expect(needsReorder(10)).toBe(true);
+  });
+
+  test("correctly handles boundary at threshold value", () => {
+    expect(needsReorder(10)).toBe(true);
+  });
+
+  test("rejects zero requested quantity", () => {
+    expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
+  });
+
+  test("correctly identifies low stock that needs reorder", () => {
+    expect(needsReorder(3)).toBe(true);
+  });
+
+  test("allows exact requested quantity equal to available", () => {
+    expect(reserveStock(10, 10)).toBe(0);
+  });
+
+  test("flags for reorder when stock equals threshold (boundary test)", () => {
+    expect(needsReorder(10, 10)).toBe(true);
   });
 });

@@ -5,7 +5,74 @@ describe("validator", () => {
     expect(isStrongPassword("StrongPass1")).toBe(true);
   });
 
+  test("rejects a short password (less than 8 characters)", () => {
+    expect(isStrongPassword("Short1")).toBe(false);
+  });
+
   test("accepts a valid adult age", () => {
     expect(isValidAge(25)).toBe(true);
+  });
+
+  test("accepts an 8-character strong password", () => {
+    expect(isStrongPassword("Abc12345")).toBe(true);
+  });
+
+  test("rejects a password with no digits", () => {
+    expect(isStrongPassword("Abcdefgh")).toBe(false);
+  });
+
+  test("rejects a password with no digits but has uppercase", () => {
+    expect(isStrongPassword("ABCDEFGH")).toBe(false);
+  });
+
+  test("rejects a password with digits but no uppercase letters", () => {
+    expect(isStrongPassword("password123")).toBe(false);
+  });
+
+  test("accepts age at lower boundary (18)", () => {
+    expect(isValidAge(18)).toBe(true);
+  });
+
+  test("accepts age at upper boundary (120)", () => {
+    expect(isValidAge(120)).toBe(true);
+  });
+
+  test("rejects age below 18", () => {
+    expect(isValidAge(17)).toBe(false);
+  });
+
+  test("rejects age above 120", () => {
+    expect(isValidAge(121)).toBe(false);
+  });
+
+  test("rejects age significantly above 120", () => {
+    expect(isValidAge(150)).toBe(false);
+  });
+
+  test("EqualityOperator kill test: age 18 must be accepted (boundary)", () => {
+    expect(isValidAge(18)).toBe(true);
+  });
+
+  test("ConditionalExpression true mutant kill test at line 10: rejects age outside 18-120 range", () => {
+    // This test kills the mutant that replaces "age >= 18 && age <= 120" with "true"
+    expect(isValidAge(17)).toBe(false);
+    expect(isValidAge(121)).toBe(false);
+    expect(isValidAge(0)).toBe(false);
+    expect(isValidAge(-5)).toBe(false);
+    expect(isValidAge(200)).toBe(false);
+  });
+
+  test("EqualityOperator mutant kill test at line 10: age 120 must be valid (<= 120)", () => {
+    // This test specifically kills the EqualityOperator mutant at line 10
+    // where "age <= 120" is replaced with "age < 120"
+    expect(isValidAge(120)).toBe(true);
+  });
+
+  test("ConditionalExpression true mutant kill test at line 5: hasNumber && hasUpper must be strict", () => {
+    // This test kills the mutant that replaces "hasNumber && hasUpper" with "true"
+    // A password with only digits (no uppercase) should be rejected
+    expect(isStrongPassword("password123")).toBe(false);
+    // A password with only uppercase (no digits) should be rejected
+    expect(isStrongPassword("ABCDEFGH")).toBe(false);
   });
 });

@@ -4,4 +4,47 @@ describe("cart", () => {
   test("calculates basic cart total with tax", () => {
     expect(calculateCartTotal([{ price: 100, qty: 2 }])).toBe(220);
   });
+
+  test("applies 10% bulk discount for subtotal >= 500", () => {
+    expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
+  });
+
+  // Kills EqualityOperator mutant at cart.ts line 11 (qty <= 0 replaced with qty < 0)
+  test("throws error for item with zero quantity", () => {
+    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
+
+  test("throws error for item with negative price", () => {
+    expect(() => calculateCartTotal([{ price: -10, qty: 1 }])).toThrow("Invalid cart item");
+  });
+
+  // Kills ConditionalExpression mutant at cart.ts line 11 (replaced with false)
+  test("validates quantity is positive, not just non-negative", () => {
+  	expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
+
+  test("throws error for item with negative quantity", () => {
+    expect(() => calculateCartTotal([{ price: 100, qty: -1 }])).toThrow("Invalid cart item");
+  });
+
+  test("allows zero-price items (mutant killer)", () => {
+    expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
+  });
+
+  // Kills ConditionalExpression mutant at cart.ts line 17 (subtotal >= 500 replaced with false)
+  test("applies bulk discount only when subtotal meets threshold", () => {
+    // Subtotal = 499, no discount
+    expect(calculateCartTotal([{ price: 499, qty: 1 }])).toBe(548.9);
+    // Subtotal = 500, discount applied
+    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+  });
+
+  // Kills EqualityOperator mutant at cart.ts line 17 (subtotal >= 500 replaced with subtotal > 500)
+  // With the mutant, subtotal=500 would not get discount, giving 550 instead of 495
+  test("exact threshold of 500 receives bulk discount", () => {
+    // Subtotal = 500 exactly should receive 10% discount
+    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+    // Verify mutant would fail: subtotal=499.99 should NOT get discount
+    expect(calculateCartTotal([{ price: 499.99, qty: 1 }])).toBeCloseTo(549.99, 2);
+  });
 });
