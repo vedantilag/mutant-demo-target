@@ -66,4 +66,10 @@ import { calculateCartTotal } from "./cart";
 	    // Verify mutant would fail: subtotal=499.99 should NOT get discount
 	    expect(calculateCartTotal([{ price: 499.99, qty: 1 }])).toBeCloseTo(549.99, 2);
 	  });
+
+	  // Kills EqualityOperator mutant at cart.ts line 11 (item.qty <= 0 replaced with item.qty < 0)
+	  // The mutant item.qty < 0 does NOT throw for qty=0, while original item.qty <= 0 DOES throw
+	  test("kills EqualityOperator mutant (qty <= 0 → qty < 0) at line 11", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+	  });
 	});
