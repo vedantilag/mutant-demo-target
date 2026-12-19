@@ -36,4 +36,12 @@ describe("validator", () => {
   test("accepts age at upper boundary (120)", () => {
     expect(isValidAge(120)).toBe(true);
   });
+
+  test("rejects age below 18", () => {
+    expect(isValidAge(17)).toBe(false);
+  });
+
+  test("rejects age above 120", () => {
+    expect(isValidAge(121)).toBe(false);
+  });
 });
