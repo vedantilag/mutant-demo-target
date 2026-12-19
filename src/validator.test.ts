@@ -24,4 +24,8 @@ describe("validator", () => {
   test("rejects a password with no digits but has uppercase", () => {
     expect(isStrongPassword("ABCDEFGH")).toBe(false);
   });
+
+  test("rejects a password with digits but no uppercase letters", () => {
+    expect(isStrongPassword("password123")).toBe(false);
+  });
 });
