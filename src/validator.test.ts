@@ -48,4 +48,8 @@ describe("validator", () => {
   test("rejects age significantly above 120", () => {
     expect(isValidAge(150)).toBe(false);
   });
+
+  test("EqualityOperator kill test: age 18 must be accepted (boundary)", () => {
+    expect(isValidAge(18)).toBe(true);
+  });
 });
