@@ -941,6 +941,13 @@ describe("pricing", () => {
     expect(isEligibleForFreeShipping(50, 3)).toBe(true);
   });
 
+  // Test to kill the ConditionalExpression mutant at line 2: if (price <= 0) replaced with 'false'
+  // When replaced with 'false', the condition never throws for price <= 0
+  // This test verifies that price = 0 correctly throws an error to kill the mutant
+  it("ConditionalExpression line 2: if (price <= 0) replaced with 'false' killed by zero price test", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
   // Test to kill the EqualityOperator mutant at line 2: price <= 0 replaced with 'price < 0'
   // The mutant '<' only throws for negative prices, allowing price = 0 to pass through
   // Original ('<='): price = 0 throws error
