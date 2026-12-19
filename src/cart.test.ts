@@ -43,7 +43,10 @@ import { calculateCartTotal } from "./cart";
 	    expect(() => calculateCartTotal([{ price: 100, qty: -5 }])).toThrow("Invalid cart item");
 	  });
 	
-	  test("allows zero-price items (mutant killer)", () => {
+	  // Kills EqualityOperator mutant at cart.ts line 11 (item.price < 0 replaced with item.price <= 0)
+	  // Original: price=0 is valid (0 < 0 is false), returns 0
+	  // Mutant: price=0 is invalid (0 <= 0 is true), throws error
+	  test("accepts item with zero price (kills EqualityOperator price < 0 → price <= 0 mutant)", () => {
 	    expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
 	  });
 	
