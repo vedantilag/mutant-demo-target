@@ -16,4 +16,8 @@ describe("inventory", () => {
   test("reserves available stock", () => {
     expect(reserveStock(20, 4)).toBe(16);
   });
+
+  test("flags stock at exact threshold for reorder", () => {
+    expect(needsReorder(10)).toBe(true);
+  });
 });
