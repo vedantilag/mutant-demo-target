@@ -122,6 +122,15 @@ describe("pricing", () => {
     expect(calculateDiscount(100, false)).toBe(90);
   });
 
+  // Additional test to kill the ConditionalExpression mutant at line 21: 'if (discountRate > 0.2)' replaced with 'true'
+  // With price=50 (below 100), isVip=false: discountRate = 0 (no capping needed since 0 <= 0.2)
+  // Original: 50 * 1.0 = 50
+  // Mutant (always cap at 0.2): 50 * 0.8 = 40
+  // This test kills the mutant: original returns 50, mutant returns 40
+  it("ConditionalExpression line 21: discountRate > 0.2 replaced with 'true' killed by no-disc no-cap case", () => {
+    expect(calculateDiscount(50, false)).toBe(50);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with 'true'
   // When the condition is replaced with 'true', discountRate is ALWAYS set to 0.1 regardless of price
   // For price=75 (below 100) with isVip=false: original has no discount (returns 75), mutant applies 10% discount (returns 67.50)
