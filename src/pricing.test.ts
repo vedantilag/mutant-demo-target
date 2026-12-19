@@ -111,6 +111,16 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(100, true)).toBe(80);
     expect(calculateDiscount(200, true)).toBe(160);
   });
+
+  test('kills ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false', () => {
+    // The mutant replaces "if (discountRate > 0.2)" with "false"
+    // This completely disables the capping logic - discount never capped to 0.2
+    // Test case: VIP order over 100 gets discountRate = 0.25 naturally (0.1 + 0.15)
+    // With the mutant: discountRate stays at 0.25 -> 25% discount instead of 20% cap
+    expect(calculateDiscount(100, true)).toBe(80);
+    expect(calculateDiscount(150, true)).toBe(120);
+    expect(calculateDiscount(200, true)).toBe(160);
+  });
 });
 
 describe('isEligibleForFreeShipping', () => {
