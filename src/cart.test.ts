@@ -140,5 +140,14 @@ import { calculateCartTotal } from "./cart";
 	  test("ConditionalExpression false mutant at line 11: zero quantity throws error", () => {
 	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
 	  });
+	
+	  // Kills ConditionalExpression mutant at line 17: 'subtotal >= 500' replaced with 'false'
+	  // The mutant disables the discount entirely, so subtotal=500 would return 550 instead of 495
+	  // This test ensures the >= condition is evaluated by testing the exact threshold case
+	  test("exact 500 subtotal applies 10% bulk discount (kills ConditionalExpression false at line 17)", () => {
+	    // With discount: 500 * 0.9 * 1.1 = 495
+	    // Without discount (mutant): 500 * 1.1 = 550
+	    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+	  });
 
 	});
