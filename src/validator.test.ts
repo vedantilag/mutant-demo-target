@@ -133,4 +133,10 @@ describe("validator", () => {
     const shortStrong = "A1";
     expect(isStrongPassword(shortStrong)).toBe(false);
   });
+
+  test("EqualityOperator mutant kill test at line 10: age 18 must be accepted (>= boundary)", () => {
+    // Tests the EqualityOperator mutant where 'age >= 18' is replaced with 'age > 18'
+    // Age 18 should be accepted as valid (boundary case)
+    expect(isValidAge(18)).toBe(true);
+  });
 });
