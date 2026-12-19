@@ -70,4 +70,11 @@ describe("inventory", () => {
 		// The mutant would make needsReorder always return false, failing this test
 		expect(needsReorder(1, 10)).toBe(true);
 	});
+
+	test("explicitly kills conditionalExpression false mutant - stock below threshold must return true", () => {
+		// The mutant replaces 'return stock <= threshold;' at line 8 with 'return false;'
+		// This test verifies that when stock (1) is clearly below threshold (10), the function returns true
+		// Without this test, the 'false' mutant would survive
+		expect(needsReorder(1, 10)).toBe(true);
+	});
 });
