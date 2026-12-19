@@ -37,7 +37,7 @@ describe("inventory", () => {
     expect(needsReorder(3)).toBe(true);
   });
 
-  test("allows exact requested quantity equal to available", () => {
+  test("allows exact requested quantity equal to available (kills >= to > mutant at line 8)", () => {
     expect(reserveStock(10, 10)).toBe(0);
   });
 
