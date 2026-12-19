@@ -64,4 +64,10 @@ describe("inventory", () => {
   test("flags low stock for reorder when stock is below threshold (kills conditional false mutant)", () => {
 	  expect(needsReorder(2, 10)).toBe(true);
   });
+
+	test("kills conditionalExpression false mutant at line 8 - low stock must trigger reorder", () => {
+		// This test specifically kills the mutant where 'stock <= threshold' is replaced with 'false'
+		// The mutant would make needsReorder always return false, failing this test
+		expect(needsReorder(1, 10)).toBe(true);
+	});
 });
