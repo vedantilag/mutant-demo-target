@@ -77,6 +77,13 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the ConditionalExpression mutant at line 2: if (price <= 0) replaced with false
+  // When the condition is replaced with 'false', the validation never executes
+  // For price=0: original throws error, mutant returns 0 (0 * (1 - 0) = 0)
+  it("ConditionalExpression line 2: if (price <= 0) replaced with false killed by testing non-positive price", () => {
+    expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
+  });
+
   // Test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with true
   // When the condition is replaced with 'true', discountRate is always set to 0.1
   // For price < 100 (e.g., price=50) with isVip=false: original discountRate=0, return=50
