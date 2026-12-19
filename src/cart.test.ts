@@ -38,4 +38,13 @@ describe("cart", () => {
     // Subtotal = 500, discount applied
     expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
   });
+
+  // Kills EqualityOperator mutant at cart.ts line 17 (subtotal >= 500 replaced with subtotal > 500)
+  // With the mutant, subtotal=500 would not get discount, giving 550 instead of 495
+  test("exact threshold of 500 receives bulk discount", () => {
+    // Subtotal = 500 exactly should receive 10% discount
+    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+    // Verify mutant would fail: subtotal=499.99 should NOT get discount
+    expect(calculateCartTotal([{ price: 499.99, qty: 1 }])).toBeCloseTo(549.99, 2);
+  });
 });
