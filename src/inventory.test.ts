@@ -32,4 +32,8 @@ describe("inventory", () => {
   test("correctly identifies low stock that needs reorder", () => {
     expect(needsReorder(3)).toBe(true);
   });
+
+  test("allows exact requested quantity equal to available", () => {
+    expect(reserveStock(10, 10)).toBe(0);
+  });
 });
