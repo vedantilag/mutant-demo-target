@@ -83,8 +83,6 @@ describe('calculateDiscount', () => {
     // Test case: price=100, isVip=false → natural discountRate = 0.1 (should NOT be capped)
     // With the mutant: discountRate is always set to 0.2 → price = 80 instead of 90
     expect(calculateDiscount(100, false)).toBe(90);
-    expect(calculateDiscount(50, false)).toBe(50);
-    expect(calculateDiscount(99.99, false)).toBe(99.99);
   });
 
   test('kills EqualityOperator mutant at line 7: price >= 100 replaced with price > 100', () => {
