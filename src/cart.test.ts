@@ -109,6 +109,13 @@ import { calculateCartTotal } from "./cart";
 	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
 	  });
 
+	  // Additional explicit test for the EqualityOperator mutant
+	  // The mutant replaces 'item.qty <= 0' with 'item.qty < 0'
+	  // qty=0: original throws (0<=0 is true), mutant doesn't (0<0 is false)
+	  test("qty=0 throws error (kills EqualityOperator: <= 0 → < 0) at line 11", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+	  });
+
 	  // Kills EqualityOperator mutant at cart.ts line 11 (item.price < 0 replaced with item.price <= 0)
 	  // The mutant item.price <= 0 throws for price=0, while original item.price < 0 accepts it
 	  test("kills EqualityOperator mutant (price < 0 → price <= 0) at line 11", () => {
