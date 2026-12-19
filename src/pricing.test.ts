@@ -914,6 +914,15 @@ describe("pricing", () => {
     expect(isEligibleForFreeShipping(50, 3)).toBe(true);
   });
 
+  // Test to kill the EqualityOperator mutant at line 21: 'total >= 50' replaced with 'total > 50'
+  // This test uses a unique scenario: total=50 with itemCount=1
+  // Original: total >= 50 returns true, so isEligibleForFreeShipping(50, 1) = true
+  // Mutant (total > 50): 50 > 50 is false, itemCount >= 5 is false, so result would be false
+  // This test fails with the mutant, confirming it is killed
+  it("EqualityOperator line 21: total >= 50 replaced with 'total > 50' killed by unique boundary total=50 itemCount=1", () => {
+    expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+  });
+
   // Test to kill the ConditionalExpression mutant at line 21: if (discountRate > 0.2) replaced with 'false'
   // When replaced with 'false', the capping logic never executes
   // For price=150 with isVip=true: discountRate = 0.1 + 0.15 = 0.25 (> 0.2, needs capping)
