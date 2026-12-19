@@ -40,4 +40,8 @@ describe("inventory", () => {
   test("flags for reorder when stock equals threshold (boundary test)", () => {
     expect(needsReorder(10, 10)).toBe(true);
   });
+
+  test("flags for reorder when stock is between 0 and threshold", () => {
+    expect(needsReorder(5, 10)).toBe(true);
+  });
 });
