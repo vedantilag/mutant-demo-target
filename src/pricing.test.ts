@@ -6,6 +6,13 @@ describe('calculateDiscount', () => {
     expect(() => calculateDiscount(-10, false)).toThrow('Price must be positive');
   });
 
+  test('kills EqualityOperator mutant at line 2: price <= 0 replaced with price < 0 - explicit test for price=0', () => {
+    // The mutant replaces "price <= 0" with "price < 0"
+    // At price=0: original rejects (0 <= 0 is true), mutant accepts (0 < 0 is false)
+    // This test explicitely verifies price=0 is rejected to kill the mutant
+    expect(() => calculateDiscount(0, false)).toThrow('Price must be positive');
+  });
+
   test('returns original price for orders under 100', () => {
     expect(calculateDiscount(50, false)).toBe(50);
     expect(calculateDiscount(99.99, false)).toBe(99.99);
