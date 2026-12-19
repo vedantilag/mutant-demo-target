@@ -50,6 +50,16 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(199.99, true)).toBe(159.99);
   });
 
+  test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced with true', () => {
+    // The mutant replaces "if (price >= 100)" with "if (true)"
+    // This always applies 10% discount even for prices < 100
+    // Test case: price=50, isVip=false → natural discountRate = 0 (no discount)
+    // With the mutant: discountRate = 0.1 → price = 45 instead of 50
+    expect(calculateDiscount(50, false)).toBe(50);
+    expect(calculateDiscount(99.99, false)).toBe(99.99);
+    expect(calculateDiscount(10, true)).toBe(8.5); // price < 100, isVip=true: natural=0.15, mutant=0.2 (capped)
+  });
+
   test('kills ConditionalExpression true mutant at line 21: discountRate > 0.2 replaced with true', () => {
     // The mutant replaces "if (discountRate > 0.2)" with "if (true)"
     // This always caps discount to 0.2 even when the natural discount is ≤ 0.2
