@@ -12,4 +12,8 @@ describe("validator", () => {
   test("accepts an 8-character strong password", () => {
     expect(isStrongPassword("Abc12345")).toBe(true);
   });
+
+  test("rejects a password with no digits", () => {
+    expect(isStrongPassword("Abcdefgh")).toBe(false);
+  });
 });
