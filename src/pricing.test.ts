@@ -159,4 +159,11 @@ describe("pricing", () => {
     expect(calculateDiscount(1, false)).toBe(1);
   });
 
+  // Test to kill the EqualityOperator mutant at line 7: 'price >= 100' replaced with 'price > 100'
+  // The mutant 'price > 100' fails at the boundary price=100 where the original 'price >= 100' passes
+  // For price=100, isVip=false: original applies 10% discount (returns 90), mutant applies 0% (returns 100)
+  it("EqualityOperator line 7: price >= 100 replaced with 'price > 100' killed by boundary test price=100", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
 });
