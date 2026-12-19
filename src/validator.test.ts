@@ -82,6 +82,13 @@ describe("validator", () => {
     	expect(isStrongPassword("12345678")).toBe(false);
   });
 
+  test("LogicalOperator mutant kill test at line 5: password with only digits (no uppercase) must be rejected", () => {
+  	// This test kills the LogicalOperator mutant where "hasNumber && hasUpper" is replaced with "hasNumber || hasUpper"
+  	// The mutant would accept "12345678" because hasNumber is true (even though hasUpper is false)
+  	// The original requires BOTH hasNumber AND hasUpper, so it returns false
+  	expect(isStrongPassword("12345678")).toBe(false);
+  });
+
   test("kills EqualityOperator mutant at line 2: 8-character password with digits and uppercase is accepted", () => {
     // This test kills the mutant where password.length < 8 is replaced with password.length <= 8
     // The original accepts "Abc12345" (8 chars, has digit and uppercase) but the mutant rejects it
