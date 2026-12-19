@@ -87,4 +87,11 @@ describe("validator", () => {
     // The original accepts "Abc12345" (8 chars, has digit and uppercase) but the mutant rejects it
     expect(isStrongPassword("Abc12345")).toBe(true);
   });
+
+  test("kills ConditionalExpression false mutant at line 2: minimum 8 characters is enforced", () => {
+    // This test kills the mutant where password.length < 8 is replaced with false
+    // With the mutant, even 2-character passwords with digit+uppercase would pass and return true
+    const shortStrong = "A1";
+    expect(isStrongPassword(shortStrong)).toBe(false);
+  });
 });
