@@ -1,0 +1,11 @@
+﻿import { needsReorder, reserveStock } from "./inventory";
+
+describe("inventory", () => {
+  test("flags low stock for reorder", () => {
+    expect(needsReorder(5)).toBe(true);
+  });
+
+  test("reserves available stock", () => {
+    expect(reserveStock(20, 4)).toBe(16);
+  });
+});
