@@ -18,6 +18,11 @@ describe("cart", () => {
     expect(() => calculateCartTotal([{ price: -10, qty: 1 }])).toThrow("Invalid cart item");
   });
 
+  // Kills ConditionalExpression mutant at cart.ts line 11 (replaced with false)
+  test("validates quantity is positive, not just non-negative", () => {
+  	expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
+
   test("throws error for item with negative quantity", () => {
     expect(() => calculateCartTotal([{ price: 100, qty: -1 }])).toThrow("Invalid cart item");
   });
