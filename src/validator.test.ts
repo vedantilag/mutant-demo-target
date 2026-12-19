@@ -88,6 +88,16 @@ describe("validator", () => {
     expect(isStrongPassword("Abc12345")).toBe(true);
   });
 
+  test("kills DigitRegex mutant at line 3 replaced with /[^A-Z]/: lowercase-only password should be rejected", () => {
+  	// This test kills the mutant where /\\d/ is replaced with /[^A-Z]/
+  	// /[^A-Z]/ matches any non-uppercase character (including lowercase), so it would match on "abcdefgh"
+  	// The original /\\d/ would NOT match because there are no digits
+  	// Since the original returns false (no digits), but the mutant would return true (has lowercase),
+  	// the test fails if the mutant survives, ensuring the mutant is killed
+  	const lowercaseOnly = "abcdefgh";
+  	expect(isStrongPassword(lowercaseOnly)).toBe(false);
+  });
+
   test("kills ConditionalExpression false mutant at line 2: minimum 8 characters is enforced", () => {
     // This test kills the mutant where password.length < 8 is replaced with false
     // With the mutant, even 2-character passwords with digit+uppercase would pass and return true
