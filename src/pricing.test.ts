@@ -974,4 +974,13 @@ it("ConditionalExpression line 10: if (isVip) replaced with 'false' killed by VI
   expect(calculateDiscount(100, true)).toBe(80);
 });
 
+  // Test to kill the ConditionalExpression mutant at line 13: if (discountRate > 0.2) replaced with 'false'
+  // When the condition is replaced with 'false', the capping logic never executes
+  // For price=150 with isVip=true: discountRate = 0.1 + 0.15 = 0.25 (> 0.2, needs capping)
+  // Original (capped to 0.2): 150 * 0.8 = 120
+  // Mutant (no capping): discountRate = 0.25, 150 * 0.75 = 112.50
+  it("ConditionalExpression line 13: if (discountRate > 0.2) replaced with 'false' killed by over-cap test with price=150 VIP", () => {
+    expect(calculateDiscount(150, true)).toBe(120);
+  });
+
 });
