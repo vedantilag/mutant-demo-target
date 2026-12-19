@@ -20,4 +20,8 @@ describe("cart", () => {
   test("throws error for item with negative quantity", () => {
     expect(() => calculateCartTotal([{ price: 100, qty: -1 }])).toThrow("Invalid cart item");
   });
+
+  test("allows zero-price items (mutant killer)", () => {
+    expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
+  });
 });
