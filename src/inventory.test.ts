@@ -20,4 +20,8 @@ describe("inventory", () => {
   test("flags stock at exact threshold for reorder", () => {
     expect(needsReorder(10)).toBe(true);
   });
+
+  test("correctly handles boundary at threshold value", () => {
+    expect(needsReorder(10)).toBe(true);
+  });
 });
