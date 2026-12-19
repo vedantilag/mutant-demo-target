@@ -61,4 +61,10 @@ describe("validator", () => {
     expect(isValidAge(-5)).toBe(false);
     expect(isValidAge(200)).toBe(false);
   });
+
+  test("EqualityOperator mutant kill test at line 10: age 120 must be valid (<= 120)", () => {
+    // This test specifically kills the EqualityOperator mutant at line 10
+    // where "age <= 120" is replaced with "age < 120"
+    expect(isValidAge(120)).toBe(true);
+  });
 });
