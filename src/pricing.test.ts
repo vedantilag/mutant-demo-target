@@ -143,4 +143,13 @@ describe("pricing", () => {
     expect(isEligibleForFreeShipping(49, 5)).toBe(true);
   });
 
+  // Targeted test to kill the ConditionalExpression mutant at line 7: price >= 100 replaced with 'true'
+  // The mutant always sets discountRate = 0.1 regardless of price
+  // For price=1 (edge case, minimal positive value) with isVip=false:
+  //   Original: price < 100, so no discount applied, return = 1.00
+  //   Mutant: discountRate = 0.1 always, return = 0.90
+  it("ConditionalExpression line 7: price >= 100 replaced with 'true' killed by minimal price=1", () => {
+    expect(calculateDiscount(1, false)).toBe(1);
+  });
+
 });
