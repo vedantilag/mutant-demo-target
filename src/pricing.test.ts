@@ -958,6 +958,14 @@ describe("pricing", () => {
   // With total=50 (at threshold) and itemCount=3 (below 5):
   //   Original: total >= 50 returns true, so overall true
   //   Mutant (total < 50): 50 < 50 is false, itemCount >= 5 is false, so overall false
+  // Test to kill the ConditionalExpression mutant at line 21: if (discountRate > 0.2) replaced with 'false'
+  // Using price=200 with isVip=true to ensure discountRate = 0.1 + 0.15 = 0.25
+  // Original (capped): 200 * 0.8 = 160
+  // Mutant (no capping): 200 * 0.75 = 150
+  it("ConditionalExpression line 21: discount capping killed by price=200 VIP test", () => {
+    expect(calculateDiscount(200, true)).toBe(160);
+  });
+
   it("EqualityOperator line 21: total >= 50 replaced with 'total < 50' killed by boundary total=50", () => {
     expect(isEligibleForFreeShipping(50, 3)).toBe(true);
   });
