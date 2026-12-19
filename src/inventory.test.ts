@@ -77,4 +77,10 @@ describe("inventory", () => {
 		// Without this test, the 'false' mutant would survive
 		expect(needsReorder(1, 10)).toBe(true);
 	});
+
+	test("kills EqualityOperator mutant at line 2 - stock <= threshold replaced with stock <= 0", () => {
+		// The mutant replaces 'stock <= threshold' with 'stock <= 0'
+		// When stock=5 and threshold=10, stock <= 0 is false, but stock <= threshold should be true
+		expect(needsReorder(5, 10)).toBe(true);
+	});
 });
