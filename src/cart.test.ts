@@ -27,6 +27,13 @@ describe("cart", () => {
     expect(() => calculateCartTotal([{ price: 100, qty: -1 }])).toThrow("Invalid cart item");
   });
 
+  // Kills LogicalOperator mutant at cart.ts line 11 (replaced with &&)
+  // The mutant (item.price < 0 && item.qty <= 0) only throws when BOTH are invalid
+  // This test has invalid qty but valid price - should throw with || but not with &&
+  test("throws error for negative quantity with valid price (kills LogicalOperator mutant)", () => {
+    expect(() => calculateCartTotal([{ price: 100, qty: -5 }])).toThrow("Invalid cart item");
+  });
+
   test("allows zero-price items (mutant killer)", () => {
     expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
   });
