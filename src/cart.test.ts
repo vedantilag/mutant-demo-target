@@ -135,4 +135,10 @@ import { calculateCartTotal } from "./cart";
 	    expect(calculateCartTotal([])).toBe(0);
 	  });
 
+	  // Targets ConditionalExpression at line 11: replaced with 'false'
+	  // This test kills the mutant by verifying validation occurs for qty=0
+	  test("ConditionalExpression false mutant at line 11: zero quantity throws error", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+	  });
+
 	});
