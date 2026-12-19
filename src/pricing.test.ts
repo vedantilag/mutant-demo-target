@@ -948,6 +948,15 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+  // Test to kill the ConditionalExpression mutant at line 21: if (discountRate > 0.2) replaced with 'true'
+  // When the condition is replaced with 'true', the capping always executes regardless of actual discountRate
+  // For price=100 with isVip=false: natural discountRate = 0.1, no capping needed
+  // Original (no capping): 100 * 0.9 = 90
+  // Mutant (always capped to 0.2): 100 * 0.8 = 80
+  it("ConditionalExpression line 21: if (discountRate > 0.2) replaced with 'true' killed by no-overcap test with price=100", () => {
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   // Test to kill the EqualityOperator mutant at line 2: price <= 0 replaced with 'price < 0'
   // The mutant '<' only throws for negative prices, allowing price = 0 to pass through
   // Original ('<='): price = 0 throws error
