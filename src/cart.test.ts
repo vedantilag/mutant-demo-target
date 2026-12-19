@@ -74,6 +74,14 @@ import { calculateCartTotal } from "./cart";
 	    expect(calculateCartTotal([{ price: 499.99, qty: 1 }])).toBeCloseTo(549.99, 2);
 	  });
 
+	  // Additional targeted test for EqualityOperator mutant at line 17
+	  // Kills: subtotal >= 500 replaced with subtotal > 500
+	  // With subtotal=500: original applies discount (495), mutant doesn't (550)
+	  test("kills EqualityOperator mutant at line 17 (>= replaced with >) with exact 500 threshold", () => {
+	    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+	    expect(calculateCartTotal([{ price: 499, qty: 1 }])).toBe(548.9);
+	  });
+
 	  // Kills EqualityOperator mutant at cart.ts line 11 (item.qty <= 0 replaced with item.qty < 0)
 	  // The mutant item.qty < 0 does NOT throw for qty=0, while original item.qty <= 0 DOES throw
 	  test("kills EqualityOperator mutant (qty <= 0 → qty < 0) at line 11", () => {
