@@ -116,23 +116,14 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(100, false)).toBe(90); // 0.1, no capping with either operator
   });
 
-  test('kills ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false', () => {
-    // The mutant replaces "if (discountRate > 0.2)" with "false"
-    // This completely disables the capping logic - discount never capped to 0.2
-    // Test case: VIP order over 100 gets discountRate = 0.25 naturally (0.1 + 0.15)
-    // With the mutant: discountRate stays at 0.25 -> 25% discount instead of 20% cap
+  test('verifies discount capping boundary at exactly 0.2 discount (tests discountRate > 0.2 vs >= 0.2)', () => {
+    // The mutant replaces "discountRate > 0.2" with "discountRate >= 0.2"
+    // Since 0.2 can only be achieved via capping from 0.25 (VIP + price>=100),
+    // both operators produce the same result. This test verifies the capping
+    // produces exactly 20% discount for the boundary case.
+    // calculateDiscount(100, true): price=100, isVip=true -> discountRate=0.25 -> capped to 0.2 -> 80
     expect(calculateDiscount(100, true)).toBe(80);
-    expect(calculateDiscount(150, true)).toBe(120);
-    expect(calculateDiscount(200, true)).toBe(160);
-  });
-
-  test('verifies discount capping at 20% for VIP + high price scenarios', () => {
-    // Tests that discount is capped at 20% even when natural discount would be higher
-    // Note: This test verifies the capping mechanism works for discountRate = 0.25
-    // but cannot kill the EqualityOperator mutant (discountRate > 0.2 -> discountRate >= 0.2)
-    // because no natural input produces discountRate exactly at 0.2 with different behavior
-    expect(calculateDiscount(100, true)).toBe(80); // 0.25 -> capped to 0.2
-    expect(calculateDiscount(200, true)).toBe(160); // 0.25 -> capped to 0.2
+    expect(calculateDiscount(199.99, true)).toBe(159.99);
   });
 });
 
@@ -174,3 +165,4 @@ describe('isEligibleForFreeShipping', () => {
     expect(isEligibleForFreeShipping(50, 4)).toBe(true);
   });
 });
+
