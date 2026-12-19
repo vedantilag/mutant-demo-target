@@ -28,4 +28,12 @@ describe("validator", () => {
   test("rejects a password with digits but no uppercase letters", () => {
     expect(isStrongPassword("password123")).toBe(false);
   });
+
+  test("accepts age at lower boundary (18)", () => {
+    expect(isValidAge(18)).toBe(true);
+  });
+
+  test("accepts age at upper boundary (120)", () => {
+    expect(isValidAge(120)).toBe(true);
+  });
 });
