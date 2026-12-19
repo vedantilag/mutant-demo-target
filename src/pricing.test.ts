@@ -43,6 +43,16 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(199.99, true)).toBe(159.99);
   });
 
+  test('kills ConditionalExpression true mutant at line 21: discountRate > 0.2 replaced with true', () => {
+    // The mutant replaces "if (discountRate > 0.2)" with "if (true)"
+    // This always caps discount to 0.2 even when the natural discount is ≤ 0.2
+    // Test case: price=100, isVip=false → natural discountRate = 0.1 (should NOT be capped)
+    // With the mutant: discountRate is always set to 0.2 → price = 80 instead of 90
+    expect(calculateDiscount(100, false)).toBe(90);
+    expect(calculateDiscount(50, false)).toBe(50);
+    expect(calculateDiscount(99.99, false)).toBe(99.99);
+  });
+
   test('kills EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2', () => {
     // The mutant replaces "discountRate > 0.2" with "discountRate >= 0.2"
     // This changes the boundary: original caps only when > 0.2, mutant caps when >= 0.2
