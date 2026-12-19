@@ -9,6 +9,10 @@ describe("inventory", () => {
     expect(needsReorder(0)).toBe(true);
   });
 
+  test("does not flag for reorder when stock is sufficient", () => {
+    expect(needsReorder(15)).toBe(false);
+  });
+
   test("reserves available stock", () => {
     expect(reserveStock(20, 4)).toBe(16);
   });
