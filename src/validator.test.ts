@@ -52,4 +52,9 @@ describe("validator", () => {
   test("EqualityOperator kill test: age 18 must be accepted (boundary)", () => {
     expect(isValidAge(18)).toBe(true);
   });
+
+  test("kills ConditionalExpression true mutant at line 10: rejects invalid age", () => {
+    expect(isValidAge(17)).toBe(false);
+    expect(isValidAge(121)).toBe(false);
+  });
 });
