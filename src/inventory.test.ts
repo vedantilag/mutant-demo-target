@@ -9,6 +9,10 @@ describe("inventory", () => {
     expect(needsReorder(0)).toBe(true);
   });
 
+  test("flags stock exactly at threshold for reorder (kills <= to < mutant)", () => {
+    expect(needsReorder(10)).toBe(true);
+  });
+
   test("does not flag for reorder when stock is sufficient", () => {
     expect(needsReorder(15)).toBe(false);
   });
