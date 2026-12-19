@@ -957,4 +957,12 @@ describe("pricing", () => {
     expect(() => calculateDiscount(0, false)).toThrow("Price must be positive");
   });
 
+// Test to kill the EqualityOperator mutant at line 7: price >= 100 replaced with 'price > 100'
+// The mutant '>' only applies discount for price > 100, allowing price = 100 to skip the discount
+// Original ('>='): price = 100 gets 10% discount, return = 90
+// Mutant (' > '): price = 100 does not get discount, return = 100
+it("EqualityOperator line 7: price >= 100 replaced with 'price > 100' killed by boundary price=100", () => {
+  expect(calculateDiscount(100, false)).toBe(90);
+});
+
 });
