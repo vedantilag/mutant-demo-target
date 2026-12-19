@@ -4,4 +4,8 @@ describe("cart", () => {
   test("calculates basic cart total with tax", () => {
     expect(calculateCartTotal([{ price: 100, qty: 2 }])).toBe(220);
   });
+
+  test("applies 10% bulk discount for subtotal >= 500", () => {
+    expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
+  });
 });
