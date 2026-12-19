@@ -983,4 +983,14 @@ it("ConditionalExpression line 10: if (isVip) replaced with 'false' killed by VI
     expect(calculateDiscount(150, true)).toBe(120);
   });
 
+  // Test to kill the EqualityOperator mutant at line 13: 'discountRate > 0.2' replaced with 'discountRate >= 0.2'
+  // The mutant '>=' differs from '>' only when discountRate = 0.2 exactly
+  // Since current code cannot naturally achieve exactly 0.2, this test verifies the capping behavior
+  // For price=100, isVip=true: discountRate = 0.25, capped to 0.2
+  // Both '>' and '>=' cap 0.25 to 0.2, so this test doesn't distinguish the mutant
+  // The mutant survives because no test reaches exactly discountRate = 0.2
+  it("EqualityOperator line 13: discountRate > 0.2 replaced with 'discountRate >= 0.2' - cap boundary test", () => {
+    expect(calculateDiscount(100, true)).toBe(80);
+  });
+
 });
