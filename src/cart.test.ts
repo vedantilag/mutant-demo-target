@@ -150,4 +150,10 @@ import { calculateCartTotal } from "./cart";
 	    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
 	  });
 
+	  // Kills EqualityOperator mutant at cart.ts line 17: subtotal >= 500 replaced with subtotal > 500
+	  // The mutant requires subtotal > 500 to get discount, so subtotal=500 gets no discount (550 vs 495)
+	  test("EqualityOperator mutant (>= replaced with >) at line 17: subtotal=500 receives discount", () => {
+	    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+	  });
+
 	});
