@@ -44,4 +44,8 @@ describe("validator", () => {
   test("rejects age above 120", () => {
     expect(isValidAge(121)).toBe(false);
   });
+
+  test("rejects age significantly above 120", () => {
+    expect(isValidAge(150)).toBe(false);
+  });
 });
