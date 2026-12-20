@@ -230,5 +230,15 @@ describe('isEligibleForFreeShipping', () => {
     // Test case: total=25 (<50), itemCount=5 (>=5) → original returns true, mutant returns false
     expect(isEligibleForFreeShipping(25, 5)).toBe(true);
   });
+
+  test('directly kills ConditionalExpression true mutant at line 21: replaces condition with true always returns true', () => {
+    // The mutant replaces "total >= 50 || itemCount >= 5" with "true"
+    // This means isEligibleForFreeShipping always returns true immediately
+    // To kill this mutant, test a case where both conditions are false
+    // Test case: total=40 (<50) AND itemCount=3 (<5) → original returns false, mutant returns true
+    expect(isEligibleForFreeShipping(40, 3)).toBe(false);
+    // Test case: total=0 (<50) AND itemCount=0 (<5) → original returns false, mutant returns true
+    expect(isEligibleForFreeShipping(0, 0)).toBe(false);
+  });
 });
 
