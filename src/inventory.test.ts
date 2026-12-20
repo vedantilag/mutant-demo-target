@@ -1,11 +1,138 @@
-﻿import { needsReorder, reserveStock } from "./inventory";
+import { needsReorder, reserveStock } from "./inventory";
 
 describe("inventory", () => {
   test("flags low stock for reorder", () => {
     expect(needsReorder(5)).toBe(true);
   });
 
+  test("handles zero stock correctly", () => {
+    expect(needsReorder(0)).toBe(true);
+  });
+
+  test("flags stock exactly at threshold for reorder (kills <= to < mutant)", () => {
+    expect(needsReorder(10)).toBe(true);
+  });
+
+  test("does not flag for reorder when stock is sufficient", () => {
+    expect(needsReorder(15)).toBe(false);
+  });
+
   test("reserves available stock", () => {
     expect(reserveStock(20, 4)).toBe(16);
   });
+
+  test("flags stock at exact threshold for reorder", () => {
+    expect(needsReorder(10)).toBe(true);
+  });
+
+  test("correctly handles boundary at threshold value", () => {
+    expect(needsReorder(10)).toBe(true);
+  });
+
+  test("rejects zero requested quantity", () => {
+    expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
+  });
+
+  // Test that kills EqualityOperator mutant at line 7 (stock <= threshold replaced with requested < 0)
+  test("kills EqualityOperator mutant at line 7 - zero requested quantity must throw error", () => {
+    // The original code has 'if (requested <= 0)' which rejects zero.
+    // The mutant replaces this with 'if (requested < 0)' which allows zero.
+    // This test ensures that requesting zero throws an error, killing the mutant.
+    expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
+  });
+
+  test("correctly identifies low stock that needs reorder", () => {
+    expect(needsReorder(3)).toBe(true);
+  });
+
+  test("allows exact requested quantity equal to available (kills >= to > mutant at line 8)", () => {
+    expect(reserveStock(10, 10)).toBe(0);
+  });
+
+  test("flags for reorder when stock equals threshold (boundary test)", () => {
+    expect(needsReorder(10, 10)).toBe(true);
+  });
+
+  test("flags for reorder when stock is between 0 and threshold", () => {
+    expect(needsReorder(5, 10)).toBe(true);
+  });
+
+  test("does not flag for reorder when stock is well above threshold", () => {
+    expect(needsReorder(50, 10)).toBe(false);
+  });
+
+  test("throws error for negative stock", () => {
+	  expect(() => needsReorder(-5)).toThrow("Stock cannot be negative");
+  });
+
+  test("flags stock at threshold for reorder with custom threshold", () => {
+	  expect(needsReorder(7, 7)).toBe(true);
+  });
+
+  test("flags low stock for reorder when stock is below threshold (kills conditional false mutant)", () => {
+	  expect(needsReorder(2, 10)).toBe(true);
+  });
+
+	test("kills conditionalExpression false mutant at line 8 - low stock must trigger reorder", () => {
+		// This test specifically kills the mutant where 'stock <= threshold' is replaced with 'false'
+		// The mutant would make needsReorder always return false, failing this test
+		expect(needsReorder(1, 10)).toBe(true);
+	});
+
+	test("explicitly kills conditionalExpression false mutant - stock below threshold must return true", () => {
+		// The mutant replaces 'return stock <= threshold;' at line 8 with 'return false;'
+		// This test verifies that when stock (1) is clearly below threshold (10), the function returns true
+		// Without this test, the 'false' mutant would survive
+		expect(needsReorder(1, 10)).toBe(true);
+	});
+
+	test("kills EqualityOperator mutant at line 2 - stock <= threshold replaced with stock <= 0", () => {
+		// The mutant replaces 'stock <= threshold' with 'stock <= 0'
+		// When stock=5 and threshold=10, stock <= 0 is false, but stock <= threshold should be true
+		expect(needsReorder(5, 10)).toBe(true);
+	});
+
+	test("kills ConditionalExpression mutant at line 3 - stock > threshold must return false", () => {
+		// The mutant replaces 'return stock <= threshold;' with 'return true;'
+		// This test verifies that when stock (20) is above threshold (10), the function returns false
+		// Without this test, the 'true' mutant would survive
+		expect(needsReorder(20, 10)).toBe(false);
+	});
+
+	test("kills ConditionalExpression false mutant at line 2 - stock below threshold must return true", () => {
+		// The mutant replaces 'return stock <= threshold;' with 'return false;'
+		// When stock=3 is below threshold=10, the correct return is true (needs reorder)
+		// The false mutant would incorrectly return false, causing this test to fail
+		expect(needsReorder(3, 10)).toBe(true);
+	});
+
+	test("kills EqualityOperator mutant at line 3 - stock <= threshold replaced with stock < threshold", () => {
+		// The mutant replaces 'stock <= threshold' with 'stock < threshold'
+		// When stock equals threshold (both 10), stock < threshold is false but stock <= threshold is true
+		// This test ensures the boundary case where stock === threshold correctly returns true
+		expect(needsReorder(10, 10)).toBe(true);
+	});
+
+	test("kills ConditionalExpression false mutant at line 7 - stock below threshold returns true", () => {
+		// The mutant replaces 'return stock <= threshold;' with 'return false;'
+		// This test ensures that when stock (2) is below threshold (10), the function correctly returns true
+		expect(needsReorder(2, 10)).toBe(true);
+	});
+
+	test("kills EqualityOperator mutant at line 8 - requested >= available (should allow equal values)", () => {
+		// The mutant replaces 'requested > available' with 'requested >= available'
+		// This test ensures that requesting exactly the available amount succeeds (returns 0)
+		// With the mutant, reserveStock(10, 10) would throw because 10 >= 10 is true
+		expect(reserveStock(10, 10)).toBe(0);
+	});
+
+	// Test that kills ConditionalExpression false mutant at line 2: 'return stock <= threshold' replaced with 'return false'
+	test("kills ConditionalExpression false mutant at line 2 - stock below threshold must return true", () => {
+	expect(needsReorder(5, 10)).toBe(true);
+	});
+
+	// Targeted test to kill ConditionalExpression false mutant at line 8
+	test("kills ConditionalExpression false mutant at line 8 - stock below threshold must return true", () => {
+		expect(needsReorder(2, 10)).toBe(true);
+	});
 });
