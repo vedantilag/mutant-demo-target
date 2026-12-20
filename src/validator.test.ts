@@ -222,4 +222,11 @@ describe("validator", () => {
     // The mutant always returns true, so isValidAge(121) would return true instead of false
     expect(isValidAge(121)).toBe(false);
   });
+
+  test("ConditionalExpression true mutant kill at line 10: age 0 must return false (not always true)", () => {
+    // This test specifically kills the ConditionalExpression mutant where 'age >= 18 && age <= 120'
+    // is replaced with 'true'. With the mutant, isValidAge always returns true.
+    // Age 0 is clearly outside the valid range and must return false.
+    expect(isValidAge(0)).toBe(false);
+  });
 });
