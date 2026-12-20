@@ -247,4 +247,9 @@ describe("validator", () => {
     expect(isValidAge(17)).toBe(false);
     expect(isValidAge(121)).toBe(false);
   });
+
+  test("kills ConditionalExpression true mutant at line 10: age outside 18-120 must return false", () => {
+    expect(isValidAge(19)).toBe(true);
+    expect(isValidAge(121)).toBe(false);
+  });
 });
