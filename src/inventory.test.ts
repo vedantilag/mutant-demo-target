@@ -1,4 +1,4 @@
-﻿import { needsReorder, reserveStock } from "./inventory";
+import { needsReorder, reserveStock } from "./inventory";
 
 describe("inventory", () => {
   test("flags low stock for reorder", () => {
@@ -129,5 +129,10 @@ describe("inventory", () => {
 	// Test that kills ConditionalExpression false mutant at line 2: 'return stock <= threshold' replaced with 'return false'
 	test("kills ConditionalExpression false mutant at line 2 - stock below threshold must return true", () => {
 	expect(needsReorder(5, 10)).toBe(true);
-});
+	});
+
+	// Targeted test to kill ConditionalExpression false mutant at line 8
+	test("kills ConditionalExpression false mutant at line 8 - stock below threshold must return true", () => {
+		expect(needsReorder(2, 10)).toBe(true);
+	});
 });
