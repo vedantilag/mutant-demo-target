@@ -248,6 +248,13 @@ describe("validator", () => {
     expect(isValidAge(121)).toBe(false);
   });
 
+  test("EqualityOperator mutant at line 10: age <= 120 killed by testing boundary age 120 with mutant replacement age < 120", () => {
+    // This test specifically kills the EqualityOperator mutant at line 10
+    // where 'age <= 120' is replaced with 'age < 120'
+    // Age 120 is the exact boundary - original returns true, mutant returns false
+    expect(isValidAge(120)).toBe(true);
+  });
+
   test("kills ConditionalExpression true mutant at line 10: age 200 must return false (not always true)", () => {
     //kills the ConditionalExpression mutant where 'age >= 18 && age <= 120' is replaced with 'true'
     //With the mutant, isValidAge always returns true, but with the original it returns false for age 200
