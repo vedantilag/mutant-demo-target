@@ -103,6 +103,11 @@ import { calculateCartTotal } from "./cart";
 	    expect(calculateCartTotal([{ price: 499, qty: 1 }])).toBe(548.9);
 	  });
 
+	  // Tests ConditionalExpression false mutant at line 11
+	  test("throws error for zero quantity kills ConditionalExpression false at line 11", () => {
+	    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+	  });
+
 	  // Kills EqualityOperator mutant at cart.ts line 11 (item.qty <= 0 replaced with item.qty < 0)
 	  // The mutant item.qty < 0 does NOT throw for qty=0, while original item.qty <= 0 DOES throw
 	  test("kills EqualityOperator mutant (qty <= 0 → qty < 0) at line 11", () => {
