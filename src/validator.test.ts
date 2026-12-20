@@ -29,6 +29,14 @@ describe("validator", () => {
     expect(isStrongPassword("password123")).toBe(false);
   });
 
+  test("kills Regex mutant at line 4 (hasUpper /[A-Z]/ replaced with /[^A-Z]/): password with lowercase+digits should be rejected by original", () => {
+    // The mutant replaces /[A-Z]/ with /[^A-Z]/, making hasUpper=true for any non-uppercase char
+    // Original isStrongPassword("password123"): hasNumber=true, hasUpper=false → false
+    // Mutant: hasNumber=true, hasUpper=true (matches /[^A-Z]/) → true
+    // So the test expects false to kill the mutant
+    expect(isStrongPassword("password123")).toBe(false);
+  });
+
   test("kills DigitRegex mutant at line 3: password with only uppercase and digits should be rejected", () => {
     // The mutant replaces /\\d/ with /\\D/
     // /\\D/ matches non-digits (letters, symbols), not digits
