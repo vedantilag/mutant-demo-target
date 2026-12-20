@@ -118,4 +118,11 @@ describe("inventory", () => {
 		// This test ensures that when stock (2) is below threshold (10), the function correctly returns true
 		expect(needsReorder(2, 10)).toBe(true);
 	});
+
+	test("kills EqualityOperator mutant at line 8 - requested >= available (should allow equal values)", () => {
+		// The mutant replaces 'requested > available' with 'requested >= available'
+		// This test ensures that requesting exactly the available amount succeeds (returns 0)
+		// With the mutant, reserveStock(10, 10) would throw because 10 >= 10 is true
+		expect(reserveStock(10, 10)).toBe(0);
+	});
 });
