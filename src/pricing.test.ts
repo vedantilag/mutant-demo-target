@@ -58,6 +58,16 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(199.99, true)).toBe(159.99);
   });
 
+  test('directly kills ConditionalExpression false mutant at line 21: discountRate > 0.2 replaced with false', () => {
+    // The mutant replaces "if (discountRate > 0.2)" with "false"
+    // This means the discount capping never occurs - discounts above 0.2 are not reduced to 0.2
+    // Test case: VIP + price>=100 gives natural discountRate = 0.25
+    // With the mutant: no capping -> 25% discount instead of 20%
+    // calculateDiscount(100, true): price=100, isVip=true -> discountRate=0.25 -> should be capped to 0.2 -> 80
+    // With the mutant: discountRate stays 0.25 -> price = 75 instead of 80
+    expect(calculateDiscount(100, true)).toBe(80);
+  });
+
   test('kills ConditionalExpression false mutant at line 10: isVip check replaced with false', () => {
     // The mutant replaces "if (isVip)" with "false"
     // This means the 15% VIP discount is never added
