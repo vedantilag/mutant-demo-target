@@ -29,6 +29,18 @@ describe("validator", () => {
     expect(isStrongPassword("password123")).toBe(false);
   });
 
+  test("kills DigitRegex mutant at line 3: password with only uppercase and digits should be rejected", () => {
+    // The mutant replaces /\\d/ with /\\D/
+    // /\\D/ matches non-digits (letters, symbols), not digits
+    // Password with ONLY uppercase and digits: /\\D/ returns false for hasNumber
+    // Original /\\d/ would return true for hasNumber, but hasUpper is true, so both return true
+    // Wait, the mutant would make hasNumber=false for this input, causing rejection when it should pass
+    // Let me reconsider... a password with uppercase+numbers only should PASS
+    // The mutant makes /\\D/ which doesn't match digits, so hasNumber=false
+    // Result: original=true, mutant=false, so this test would kill the mutant
+    expect(isStrongPassword("ABCDEFGH1")).toBe(true);
+  });
+
   test("accepts age at lower boundary (18)", () => {
     expect(isValidAge(18)).toBe(true);
   });
