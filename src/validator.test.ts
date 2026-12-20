@@ -260,4 +260,12 @@ describe("validator", () => {
     //With the mutant, isValidAge always returns true, but with the original it returns false for age 200
     expect(isValidAge(200)).toBe(false);
   });
+
+  test("ConditionalExpression true mutant kill at line 5: password with only uppercase (no digits) must be rejected", () => {
+    // This test specifically kills the ConditionalExpression mutant at line 5
+    // where "hasNumber && hasUpper" is replaced with "true"
+    // The mutant would return true for any password, including one with only uppercase (no digits)
+    // The original requires BOTH hasNumber AND hasUpper, so it returns false
+    expect(isStrongPassword("ABCDEFGH")).toBe(false);
+  });
 });
