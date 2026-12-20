@@ -170,6 +170,14 @@ describe("validator", () => {
     expect(isStrongPassword(shortStrong)).toBe(false);
   });
 
+  test("ConditionalExpression false mutant at line 2: very short password must be rejected", () => {
+    // This test specifically kills the ConditionalExpression mutant where 'password.length < 8'
+    // is replaced with 'false'. With the mutant, the length check is always bypassed.
+    // A 2-character password "A1" has both a digit and uppercase, but is too short.
+    // The original returns false (fails length check). The mutant would return true.
+    expect(isStrongPassword("A1")).toBe(false);
+  });
+
   test("ConditionalExpression true mutant kill at line 5: password with only digits (no uppercase) must be rejected (kills 'true' replacement)", () => {
     // This test specifically kills the ConditionalExpression mutant at line 5
     // where "hasNumber && hasUpper" is replaced with "true"
