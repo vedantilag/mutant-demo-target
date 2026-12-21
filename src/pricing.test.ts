@@ -876,3 +876,10 @@ test('kills EqualityOperator mutant at line 13: discountRate > 0.2 replaced with
   expect(calculateDiscount(50, true)).toBe(42.5);
 });
 
+// Test to kill the ConditionalExpression true mutant at line 7: price >= 100 replaced with true
+test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced with true - isVip=false case', () => {
+  // The mutant replaces 'if (price >= 100)' with 'if (true)', always applying 10% discount
+  // Test case: price=75, isVip=false should return 75 (no discount)
+  // With the mutant: discountRate = 0.1 -> return = 75 * 0.9 = 67.5
+  expect(calculateDiscount(75, false)).toBe(75);
+});
