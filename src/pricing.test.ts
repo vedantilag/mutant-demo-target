@@ -361,5 +361,14 @@ describe('isEligibleForFreeShipping', () => {
     // This test specifically verifies the boundary case where total is exactly 50 should return true
     expect(isEligibleForFreeShipping(50, 0)).toBe(true);
   });
+
+  test('directly kills ConditionalExpression false mutant at line 13: discount capping disabled', () => {
+    // The mutant replaces "if (discountRate > 0.2) { discountRate = 0.2; }" with "if (false) ..."
+    // This means the 20% discount cap never executes
+    // calculateDiscount(100, true) normally: 25% capped to 20% -> 80
+    // With mutant: no capping -> 25% -> 75
+    expect(calculateDiscount(100, true)).toBe(80);
+    expect(calculateDiscount(150, true)).toBe(120);
+  });
 });
 
