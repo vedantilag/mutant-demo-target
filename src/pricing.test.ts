@@ -131,6 +131,36 @@ describe('calculateDiscount', () => {
 
   test('kills ConditionalExpression true mutant at line 21: discountRate > 0.2 replaced with true', () => {
     // The mutant replaces "if (discountRate > 0.2)" with "if (true)"
+    // This always caps discountRate to 0.2 regardless of the actual discount rate
+    // Test case: price=100, isVip=false → natural discountRate = 0.1 (should NOT be capped)
+    // With the mutant: discountRate is always set to 0.2 → price = 80 instead of 90
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+  
+  // Additional test to kill the specific mutant: non-VIP with price just over 100 should get exactly 10% discount
+  test('directly kills ConditionalExpression true mutant at line 21: discountRate capped at 0.2 incorrectly', () => {
+    // The mutant replaces "if (discountRate > 0.2)" with "true"
+    // For non-VIP orders with price >= 100, discountRate = 0.1 naturally
+    // With the mutant, discountRate is incorrectly set to 0.2, giving 20% discount instead of 10%
+    // calculateDiscount(150, false): price=150, isVip=false -> discountRate=0.1 -> no capping needed -> 135
+    // With the mutant: discountRate=0.2 -> 120 instead of 135
+    expect(calculateDiscount(150, false)).toBe(135);
+    expect(calculateDiscount(200, false)).toBe(180);
+  });
+  
+  test('kills ConditionalExpression false mutant at line 21: discount capping completely disabled', () => {
+    // The mutant replaces "if (discountRate > 0.2)" with "false"
+    // This means discount capping never occurs
+    // For VIP + price>=100, discountRate = 0.25 naturally, should be capped to 0.2
+    // With the mutant: no capping -> 25% discount instead of 20%
+    // calculateDiscount(100, true): 0.1 + 0.15 = 0.25 -> capped to 0.2 -> 80
+    // With the mutant: discountRate stays 0.25 -> 75 instead of 80
+    expect(calculateDiscount(100, true)).toBe(80);
+  });
+
+
+  test('kills ConditionalExpression true mutant at line 21: discountRate > 0.2 replaced with true', () => {
+    // The mutant replaces "if (discountRate > 0.2)" with "if (true)"
     // This always caps discount to 0.2 even when the natural discount is ≤ 0.2
     // Test case: price=100, isVip=false → natural discountRate = 0.1 (should NOT be capped)
     // With the mutant: discountRate is always set to 0.2 → price = 80 instead of 90
