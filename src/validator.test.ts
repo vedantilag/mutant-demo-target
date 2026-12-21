@@ -262,4 +262,13 @@ describe("validator", () => {
     // Test with exactly 8 characters that has both digit and uppercase: should pass
     expect(isStrongPassword("Abc12345")).toBe(true);
   });
+
+  test("kills DigitRegex mutant at line 3 (/\\D/): uppercase-only password must be rejected", () => {
+    // This test kills the mutant where /\\d/ is replaced with /\\D/
+    // /\\D/ matches any non-digit character (including uppercase letters)
+    // A password with only uppercase letters "ABCDEFGH" would have hasNumber=true with the mutant
+    // but hasNumber=false with the original /\\d/
+    // Since hasUpper=true for both, the original returns false (no digits) but the mutant returns true
+    expect(isStrongPassword("ABCDEFGH")).toBe(false);
+  });
 });
