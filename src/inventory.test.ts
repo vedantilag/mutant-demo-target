@@ -191,6 +191,14 @@ describe("inventory", () => {
 		expect(needsReorder(1, 10)).toBe(true);
 	});
 
+	// Test that kills ConditionalExpression false mutant at line 8
+	// The mutant replaces 'return stock <= threshold;' with 'return false;'
+	// When stock (2) is below threshold (10), the function MUST return true for reorder
+	// The false mutant would incorrectly return false, causing this test to fail
+	test("kills ConditionalExpression false mutant at line 8 - stock below threshold must return true", () => {
+		expect(needsReorder(2, 10)).toBe(true);
+	});
+
 	// Test that kills ConditionalExpression false mutant at line 2
 	test("kills ConditionalExpression false mutant at line 2 - stock below threshold must return true", () => {
 		expect(needsReorder(5, 10)).toBe(true);
