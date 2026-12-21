@@ -282,4 +282,11 @@ describe("inventory", () => {
 		expect(needsReorder(10, 10)).toBe(true);
 	});
 
+// Targeted test to kill ConditionalExpression false mutant at line 7
+// The mutant replaces 'return stock <= threshold;' with 'return false;'
+// When stock (5) is below threshold (10), correct return is true
+// The false mutant would incorrectly return false, causing this test to fail
+test("kills ConditionalExpression false mutant at line 7", () => {
+		expect(needsReorder(5, 10)).toBe(true);
+});
 });
