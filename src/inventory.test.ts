@@ -138,6 +138,14 @@ describe("inventory", () => {
 		expect(() => needsReorder(-1, 10)).toThrow("Stock cannot be negative");
 	});
 
+	// Targeted test to kill EqualityOperator mutant at line 3: stock <= threshold replaced with stock < threshold
+	test("kills EqualityOperator mutant at line 3 - boundary test with stock等于threshold", () => {
+		// The mutant replaces 'stock <= threshold' with 'stock < threshold'
+		// When stock equals threshold (both 10), the mutant returns false but correct is true
+		// This test specifically targets the boundary case to kill this mutant
+		expect(needsReorder(10, 10)).toBe(true);
+	});
+
 	// Targeted test to kill ConditionalExpression false mutant at line 8
 	test("kills ConditionalExpression false mutant at line 8 - stock below threshold must return true", () => {
 		expect(needsReorder(2, 10)).toBe(true);
