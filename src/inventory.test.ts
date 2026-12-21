@@ -236,6 +236,14 @@ describe("inventory", () => {
 		expect(needsReorder(5, 10)).toBe(true);
 	});
 
+	// Test that kills ConditionalExpression false mutant at line 8: 'return stock <= threshold' replaced with 'return false'
+	test("kills ConditionalExpression false mutant at line 8 - low stock below threshold must return true", () => {
+		// The mutant replaces 'return stock <= threshold;' with 'return false;'
+		// When stock (2) is below threshold (10), correct result is true (needs reorder)
+		// The false mutant would incorrectly return false
+		expect(needsReorder(2, 10)).toBe(true);
+	});
+
 	// Additional test to kill EqualityOperator mutant at line 8: 'requested > available' replaced with 'requested >= available'
 	test("kills EqualityOperator mutant at line 8 - equal values must succeed", () => {
 		// The original code allows requested === available (returns 0)
