@@ -384,6 +384,16 @@ describe("validator", () => {
     expect(isValidAge(30)).toBe(true);
   });
 
+  test("kills DigitRegex mutant at line 3: non-digit password with uppercase must be rejected (kills /\\D/)", () => {
+    // This test kills the mutant where /\\d/ is replaced with /\\D/
+    // /\\d/ requires at least one digit
+    // /\\D/ requires at least one non-digit (which is almost all passwords)
+    // A password like "ABCDEFGH" has no digits (original hasNumber=false) but all non-digits (mutant hasNumber=true)
+    // With the mutant, "ABCDEFGH" would incorrectly return true (hasNonDigit=true && hasUpper=true)
+    // With the original, it returns false (hasNumber=false)
+    expect(isStrongPassword("ABCDEFGH")).toBe(false);
+  });
+
   test("ConditionalExpression false at line 9: valid adult age 25 must return true (not always false)", () => {
     // This test kills the ConditionalExpression mutant at line 9
     // where 'return age >= 18 && age <= 120;' is replaced with 'false'.
