@@ -254,4 +254,12 @@ describe("validator", () => {
     // The original requires BOTH hasNumber AND hasUpper, so it returns false
     expect(isStrongPassword("ABCDEFGH")).toBe(false);
   });
+
+  test("EqualityOperator at line 2: 8-character password with digit and uppercase must pass (kills password.length <= 8)", () => {
+    // This test specifically kills the EqualityOperator mutant at line 2
+    // Original: password.length < 8 - accepts 8+ character passwords
+    // Mutant: password.length <= 8 - rejects 8-character passwords
+    // Test with exactly 8 characters that has both digit and uppercase: should pass
+    expect(isStrongPassword("Abc12345")).toBe(true);
+  });
 });
