@@ -260,12 +260,13 @@ describe("validator", () => {
     expect(isValidAge(0)).toBe(false);
   });
 
-  test("LogicalOperator mutant at line 10: age >= 18 || age <= 120 replaced with && must be killed", () => {
+  test("LogicalOperator mutant at line 10 (age >= 18 || age <= 120): ages outside 18-120 must return false", () => {
     // This test specifically kills the LogicalOperator mutant where 'age >= 18 && age <= 120'
     // is replaced with 'age >= 18 || age <= 120'.
-    // With the OR mutant, any age returns true because at least one condition is always satisfied.
-    // age=17: original=false (17>=18=false && 17<=120=true), mutant=true (17>=18=false || 17<=120=true)
-    // age=121: original=false (121>=18=true && 121<=120=false), mutant=true (121>=18=true || 121<=120=false)
+    // The OR mutant returns true for almost all ages (only false if age < 18 AND age > 120, impossible).
+    // Original: isValidAge(17) = (17>=18 && 17<=120) = (false && true) = false
+    // Mutant:   isValidAge(17) = (17>=18 || 17<=120) = (false || true) = true (BUG!)
+    // Test must return false to kill the mutant.
     expect(isValidAge(17)).toBe(false);
     expect(isValidAge(121)).toBe(false);
   });
