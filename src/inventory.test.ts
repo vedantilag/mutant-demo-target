@@ -161,6 +161,14 @@ describe("inventory", () => {
 		expect(() => needsReorder(-1, 10)).toThrow("Stock cannot be negative");
 	});
 
+	// Targeted test to kill ConditionalExpression false mutant at line 2: stock < 0 replaced with false
+	test("kills ConditionalExpression false mutant at line 2 - single negative stock throws error", () => {
+		// The original code has 'if (stock < 0)' which throws for negative stock
+		// The mutant replaces this with 'if (false)', disabling validation
+		// This test specifically kills the mutant by ensuring any negative value throws
+		expect(() => needsReorder(-5)).toThrow("Stock cannot be negative");
+	});
+
 	// Targeted test to kill EqualityOperator mutant at line 3: stock <= threshold replaced with stock < threshold
 	test("kills EqualityOperator mutant at line 3 - boundary test with stock等于threshold", () => {
 		// The mutant replaces 'stock <= threshold' with 'stock < threshold'
