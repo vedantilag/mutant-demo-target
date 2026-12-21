@@ -130,6 +130,14 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(99.99, false)).toBe(99.99);
   });
 
+  test('kills EqualityOperator mutant at line 7: tests exact boundary price=100 for 10% discount', () => {
+    // The mutant replaces "price >= 100" with "price > 100"
+    // At exactly price=100: original gives 10% discount (100 >= 100 → true), price = 90
+    //                          mutant gives NO discount (100 > 100 → false), price = 100
+    // This test verifies that price=100 correctly receives the 10% discount
+    expect(calculateDiscount(100, false)).toBe(90);
+  });
+
   test('kills EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2', () => {
     // The mutant replaces "discountRate > 0.2" with "discountRate >= 0.2"
     // Original: caps only when discountRate > 0.2 (strictly greater)
