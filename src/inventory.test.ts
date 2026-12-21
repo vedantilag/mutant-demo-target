@@ -289,11 +289,25 @@ describe("inventory", () => {
 		expect(needsReorder(10, 10)).toBe(true);
 	});
 
+	// Targeted test to kill EqualityOperator mutant at line 8: requested > available replaced with requested >= available
+	test("kills EqualityOperator mutant at line 8 - exact match must succeed", () => {
+		// The original code allows requested === available (returns available - requested = 0)
+		// The mutant 'requested >= available' would incorrectly throw because 10 >= 10 is true
+		// This test ensures requesting exactly the available amount succeeds
+		expect(reserveStock(10, 10)).toBe(0);
+	});
+
 // Targeted test to kill ConditionalExpression false mutant at line 7
 // The mutant replaces 'return stock <= threshold;' with 'return false;'
 // When stock (5) is below threshold (10), correct return is true
 // The false mutant would incorrectly return false, causing this test to fail
 test("kills ConditionalExpression false mutant at line 7", () => {
 		expect(needsReorder(5, 10)).toBe(true);
+});
+
+// Test that kills EqualityOperator mutant at line 8 - requested > available replaced with requested >= available
+// When requested equals available, the original should succeed (return 0) but the mutant would throw
+test("kills EqualityOperator mutant at line 8 - exact available amount must succeed", () => {
+	expect(reserveStock(50, 50)).toBe(0);
 });
 });
