@@ -29,6 +29,22 @@ describe('calculateDiscount', () => {
     expect(() => calculateDiscount(0, false)).toThrow('Price must be positive');
   });
 
+  // Additional test to kill EqualityOperator mutant at line 2: price <= 0 replaced with price < 0
+  test('explicitly kills EqualityOperator mutant at line 2: verify price=0 rejects with mutant price < 0', () => {
+    // The mutant replaces "price <= 0" with "price < 0"
+    // With the mutant, price=0 would be accepted (0 < 0 is false) instead of throwing error
+    // This test verifies price=0 still throws the error, killing the mutant
+    expect(() => calculateDiscount(0, true)).toThrow('Price must be positive');
+  });
+
+  // Additional test to kill EqualityOperator mutant at line 2: price <= 0 replaced with price < 0
+  test('explicitly kills EqualityOperator mutant at line 2: verify price=0 rejects with mutant price < 0', () => {
+    // The mutant replaces "price <= 0" with "price < 0"
+    // With the mutant, price=0 would be accepted (0 < 0 is false) instead of throwing error
+    // This test verifies price=0 still throws the error, killing the mutant
+    expect(() => calculateDiscount(0, true)).toThrow('Price must be positive');
+  });
+
   test('returns original price for orders under 100', () => {
     expect(calculateDiscount(50, false)).toBe(50);
     expect(calculateDiscount(99.99, false)).toBe(99.99);
