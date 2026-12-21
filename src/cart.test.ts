@@ -117,4 +117,10 @@ describe("cart", () => {
   test("qty=0 throws (kills ConditionalExpression false at line 11 by validating condition)", () => {
     expect(() => calculateCartTotal([{ price: 50, qty: 0 }])).toThrow("Invalid cart item");
   });
+
+  // Kills EqualityOperator mutant at cart.ts line 11: item.price < 0 replaced with item.price <= 0
+  // The mutant throws for price=0, original does NOT throw (0 is not < 0)
+  test("price=0 with valid qty does NOT throw (kills EqualityOperator: < 0 → <= 0) at line 11", () => {
+    expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
+  });
 });
