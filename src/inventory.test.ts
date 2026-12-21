@@ -252,6 +252,13 @@ describe("inventory", () => {
 		expect(needsReorder(2, 10)).toBe(true);
 	});
 
+	// Test to kill ConditionalExpression false mutant at line 2: 'stock < 0' replaced with 'false'
+	test("kills ConditionalExpression false mutant at line 2 - negative stock must throw error", () => {
+		// The mutant replaces 'if (stock < 0)' with 'if (false)', disabling the validation
+		// This test ensures that negative stock values correctly throw an error
+		expect(() => needsReorder(-10)).toThrow("Stock cannot be negative");
+	});
+
 	// Additional test to kill EqualityOperator mutant at line 8: 'requested > available' replaced with 'requested >= available'
 	test("kills EqualityOperator mutant at line 8 - equal values must succeed", () => {
 		// The original code allows requested === available (returns 0)
