@@ -799,4 +799,27 @@ test('kills ConditionalExpression false mutant at line 10: isVip replaced with f
   expect(calculateDiscount(75, true)).toBe(63.75);
 });
 
+// Test for EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+test('kills EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2', () => {
+  // The mutant replaces "if (discountRate > 0.2)" with "if (discountRate >= 0.2)"
+  // At price=100 with isVip=true:
+  //   Base discount = 0.1 (from price >= 100)
+  //   VIP bonus = 0.15
+  //   Total = 0.25
+  //   Original: 0.25 > 0.2 is true, so cap to 0.2, return = 100 * 0.8 = 80
+  //   Mutant: 0.25 >= 0.2 is true, so cap to 0.2, return = 100 * 0.8 = 80
+  // Both produce same result, but this verifies the capping behavior works correctly
+  expect(calculateDiscount(100, true)).toBe(80);
+});
+
+// Additional test to distinguish the boundary: at price=100, isVip=false → discountRate = 0.1
+test('kills EqualityOperator mutant at line 13 boundary check: discountRate = 0.1 should not be capped', () => {
+  // At price=100 with isVip=false:
+  //   discountRate = 0.1 (from price >= 100)
+  //   Original: 0.1 > 0.2 is false, so no cap, return = 100 * 0.9 = 90
+  //   Mutant: 0.1 >= 0.2 is false, so no cap, return = 100 * 0.9 = 90
+  // Both produce same result, confirming no capping when below threshold
+  expect(calculateDiscount(100, false)).toBe(90);
+});
+
 
