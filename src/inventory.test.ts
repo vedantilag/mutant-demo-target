@@ -181,4 +181,11 @@ describe("inventory", () => {
 		// Without this test, the 'false' mutant would survive and not be detected
 		expect(needsReorder(2, 10)).toBe(true);
 	});
+
+	// Additional test to kill EqualityOperator mutant at line 8: 'requested > available' replaced with 'requested >= available'
+	test("kills EqualityOperator mutant at line 8 - equal values must succeed", () => {
+		// The original code allows requested === available (returns 0)
+		// The mutant 'requested >= available' would throw because 25 >= 25 is true
+		expect(reserveStock(25, 25)).toBe(0);
+	});
 });
