@@ -72,6 +72,14 @@ describe("validator", () => {
     expect(isValidAge(25)).toBe(true);
   });
 
+  test("ConditionalExpression false mutant at line 9 (age >= 18 && age <= 120 replaced with false): age 18 must return true", () => {
+    // This test specifically kills the ConditionalExpression mutant at line 9
+    // where 'age >= 18 && age <= 120' is replaced with 'false'.
+    // Age 18 is the minimum valid age and must return true.
+    // The mutant would return false for all inputs, causing this test to fail.
+    expect(isValidAge(18)).toBe(true);
+  });
+
   test("accepts age at lower boundary (18)", () => {
     expect(isValidAge(18)).toBe(true);
   });
