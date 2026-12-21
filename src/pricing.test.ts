@@ -568,4 +568,12 @@ test('directly kills EqualityOperator mutant at line 13: discountRate > 0.2 repl
     // This test verifies the capping behavior for the boundary case
     expect(calculateDiscount(100, true)).toBe(80);  // 100 * (1 - 0.2) = 80, caps from 0.25
     expect(calculateDiscount(150, true)).toBe(120); // 150 * (1 - 0.2) = 120, caps from 0.25
+    
+    // Additional test to verify non-VIP customers are unaffected by the cap
+    // Non-VIP + price>=100: discountRate=0.1, which is not >= 0.2, so no cap
+    expect(calculateDiscount(100, false)).toBe(90);  // 100 * (1 - 0.1) = 90
+    expect(calculateDiscount(200, false)).toBe(180); // 200 * (1 - 0.1) = 180
+    
+    // VIP only (price<100): discountRate=0.15, which is not >= 0.2, so no cap
+    expect(calculateDiscount(50, true)).toBe(42.5);  // 50 * (1 - 0.15) = 42.5
   });
