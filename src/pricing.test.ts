@@ -987,3 +987,18 @@ test('kills ConditionalExpression false mutant at line 21: isEligibleForFreeShip
   // Test case: total=25 (<50) but itemCount=5 (>=5) → original returns true, mutant returns false
   expect(isEligibleForFreeShipping(25, 5)).toBe(true);
 });
+
+// Targeted test for EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2
+test('verifies EqualityOperator mutant at line 13: discountRate > 0.2 capped at exactly 0.2', () => {
+  // The mutant replaces 'discountRate > 0.2' with 'discountRate >= 0.2'
+  // With current pricing logic, discountRate can be 0, 0.1, 0.15, or 0.25 (capped to 0.2)
+  // At exactly 0.2: original keeps it (0.2 > 0.2 = false), mutant caps it (0.2 >= 0.2 = true)
+  // Since 0.2 can only be achieved via capping from 0.25, both operators produce same result
+  // This test verifies the capping works correctly for the boundary case at 0.2
+  // VIP + price=100 gives discountRate=0.25, capped to 0.2 -> price = 80
+  expect(calculateDiscount(100, true)).toBe(80);
+  // Non-VIP + price=100 gives discountRate=0.1, not capped -> price = 90
+  expect(calculateDiscount(100, false)).toBe(90);
+  // VIP + price<100 gives discountRate=0.15, not capped -> price = 63.75
+  expect(calculateDiscount(75, true)).toBe(63.75);
+});
