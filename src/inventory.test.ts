@@ -326,4 +326,12 @@ test("kills EqualityOperator mutant at line 8 - exact available amount must succ
 test("kills ConditionalExpression false mutant at line 8 - stock below threshold must return true", () => {
 	expect(needsReorder(1, 10)).toBe(true);
 });
+
+// Additional test with different values to killing ConditionalExpression false mutant at line 8
+test("kills ConditionalExpression false mutant at line 8 - additional edge case stock=3 threshold=8", () => {
+	// The mutant replaces 'return stock <= threshold;' with 'return false;'
+	// When stock (3) is below threshold (8), the function must return true
+	// The false mutant would incorrectly return false, causing this test to fail
+	expect(needsReorder(3, 8)).toBe(true);
+});
 });
