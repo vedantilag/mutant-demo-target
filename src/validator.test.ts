@@ -421,4 +421,12 @@ describe("validator", () => {
     // The test must return true to kill the mutant (original returns true, mutant returns false)
     expect(isStrongPassword("UPPER123")).toBe(true);
   });
+
+  test("LogicalOperator mutant at line 5 kills 'hasNumber || hasUpper': password with digit but no uppercase must be rejected", () => {
+  // This test specifically kills the LogicalOperator mutant at line 5 where 'hasNumber && hasUpper'
+  // is replaced with 'hasNumber || hasUpper'.
+  // With the mutant, isStrongPassword("12345678") would return true because hasNumber=true || hasUpper=false = true
+  // The original requires BOTH hasNumber AND hasUpper, so it returns false
+  expect(isStrongPassword("12345678")).toBe(false);
+});
 });
