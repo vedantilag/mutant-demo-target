@@ -165,4 +165,12 @@ describe("inventory", () => {
 		// This test ensures stock=0 does NOT throw an error, killing the mutant
 		expect(() => needsReorder(0)).not.toThrow("Stock cannot be negative");
 	});
+
+	// Targeted test to kill ConditionalExpression false mutant at line 7: 'return stock <= threshold' replaced with 'false'
+	test("kills ConditionalExpression false mutant at line 7", () => {
+		// The mutant replaces 'return stock <= threshold;' with 'return false;'
+		// This test ensures that when stock (2) is below threshold (10), the function correctly returns true
+		// Without this test, the 'false' mutant would survive and not be detected
+		expect(needsReorder(2, 10)).toBe(true);
+	});
 });
