@@ -9,6 +9,16 @@ describe("validator", () => {
     expect(isStrongPassword("Short1")).toBe(false);
   });
 
+  test("single-char password with digit and uppercase must be rejected (kills ConditionalExpression false at line 2)", () => {
+    // This test kills the ConditionalExpression mutant at line 2 where 'password.length < 8'
+    // is replaced with 'false'. With the mutant, even 1-character passwords would pass
+    // the length check and be evaluated. A password like 'A' has uppercase but is only 1 char.
+    // The original should return false (fails length check). The mutant would return false anyway
+    // since hasNumber=false, but we need a password where the length check makes the difference.
+    // Using 'A1' which has both uppercase and digit but is only 2 characters.
+    expect(isStrongPassword("A1")).toBe(false);
+  });
+
   test("ConditionalExpression false at line 2: very short password with digit and uppercase must be rejected", () => {
     // This test kills the ConditionalExpression mutant at line 2 where 'password.length < 8'
     // is replaced with 'false'. With the mutant, the length check always returns false,
