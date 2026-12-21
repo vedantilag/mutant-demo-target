@@ -776,4 +776,16 @@ test('kills EqualityOperator mutant at line 7: price >= 100 replaced with price 
   expect(calculateDiscount(100, false)).toBe(90);
 });
 
+// Test for ConditionalExpression mutant at line 10: isVip replaced with false
+// This mutant replaces "if (isVip)" with "if (false)"
+// The VIP bonus discount (0.15) is never added when isVip=true with the mutant
+test('kills ConditionalExpression false mutant at line 10: isVip replaced with false', () => {
+  // The mutant replaces "if (isVip)" with "if (false)"
+  // At price=75 (no base discount) with isVip=true:
+  //   Original: discountRate = 0 + 0.15 = 0.15, return = 75 * 0.85 = 63.75
+  //   Mutant: discountRate = 0 (no VIP bonus), return = 75 * 1.0 = 75
+  // This test verifies VIP customers get the 15% discount
+  expect(calculateDiscount(75, true)).toBe(63.75);
+});
+
 
