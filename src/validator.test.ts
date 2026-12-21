@@ -120,6 +120,14 @@ describe("validator", () => {
     expect(isValidAge(121)).toBe(false);
   });
 
+  test("ConditionalExpression true mutant at line 10: rejects age significantly above 120 (mutant returns true)", () => {
+    // This test specifically kills the ConditionalExpression mutant at line 10
+    // where 'age >= 18 && age <= 120' is replaced with 'true'
+    // The mutant always returns true regardless of age
+    // Age 150 is significantly above 120, so the original returns false
+    expect(isValidAge(150)).toBe(false);
+  });
+
   test("ConditionalExpression true mutant at line 10: age 200 must return false (not always true)", () => {
     // This test specifically kills the ConditionalExpression mutant at line 10
     // where "age >= 18 && age <= 120" is replaced with "true"
