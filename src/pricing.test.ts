@@ -1002,3 +1002,11 @@ test('verifies EqualityOperator mutant at line 13: discountRate > 0.2 capped at 
   // VIP + price<100 gives discountRate=0.15, not capped -> price = 63.75
   expect(calculateDiscount(75, true)).toBe(63.75);
 });
+
+// Test to kill ConditionalExpression true mutant at line 21
+test('kills ConditionalExpression true mutant at line 21: isEligibleForFreeShipping condition replaced with true', () => {
+  // The mutant replaces "if (total >= 50 || itemCount >= 5)" with "if (true)"
+  // This means the function always returns true instead of false when not eligible
+  // Test case: total=25 (<50) and itemCount=3 (<5) → original returns false, mutant returns true
+  expect(isEligibleForFreeShipping(25, 3)).toBe(false);
+});

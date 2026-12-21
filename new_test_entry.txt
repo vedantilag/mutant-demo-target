@@ -1,0 +1,8 @@
+
+// Test to kill ConditionalExpression true mutant at line 21: isEligibleForFreeShipping condition replaced with true
+// The mutant replaces "if (total >= 50 || itemCount >= 5)" with "if (true)"
+// This means the function always returns true instead of false when not eligible
+// Test case: total < 50 AND itemCount < 5 should return false
+test('kills ConditionalExpression true mutant at line 21: isEligibleForFreeShipping condition replaced with true', () => {
+  expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+});
