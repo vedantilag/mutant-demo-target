@@ -410,4 +410,15 @@ describe("validator", () => {
     // With the mutant, isValidAge(25) would return false instead of true.
     expect(isValidAge(25)).toBe(true);
   });
+
+  test("kills line 4 Regex mutant /[^A-Z]/: uppercase+digit-only password must pass", () => {
+    // This test specifically kills the Regex mutant at line 4 where /[A-Z]/ is replaced with /[^A-Z]/
+    // /[A-Z]/ requires at least one uppercase letter
+    // /[^A-Z]/ requires at least one non-uppercase letter (lowercase, digit, or symbol)
+    // "UPPER123" has uppercase letters and digits, but NO lowercase letters
+    // Original: hasUpper=true (has uppercase), returns true
+    // Mutant: hasUpper=false (all chars are uppercase or digits, none are non-uppercase), returns false
+    // The test must return true to kill the mutant (original returns true, mutant returns false)
+    expect(isStrongPassword("UPPER123")).toBe(true);
+  });
 });
