@@ -361,6 +361,16 @@ test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced w
   expect(calculateDiscount(50, false)).toBe(50);
 });
 
+// Test to kill the surviving ConditionalExpression false mutant at line 2
+// where 'if (price <= 0)' is replaced with 'false'
+test('kills ConditionalExpression false mutant at line 2: price <= 0 replaced with false - targeted test', () => {
+  // The mutant replaces "if (price <= 0)" with "if (false)"
+  // This completely disables the error validation - NO price triggers the error
+  // At price=0: original throws error (0 <= 0 is true), mutant does NOT throw (if (false) is always false)
+  // This test verifies price=0 still throws the error to kill this surviving mutant
+  expect(() => calculateDiscount(0, false)).toThrow('Price must be positive');
+});
+
 // Test for ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false
 test('kills ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false', () => {
   // The mutant replaces "if (discountRate > 0.2)" with "if (false)"
