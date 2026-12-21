@@ -129,4 +129,10 @@ describe("cart", () => {
   test("qty=0 throws error explicitly kills EqualityOperator <= 0 → < 0 mutant at line 11", () => {
     expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
   });
+
+  // Kills ConditionalExpression false mutant at line 11
+  // If condition is replaced with 'false', validation is bypassed and no error is thrown for invalid items
+  test("negative price with positive qty throws (kills ConditionalExpression false at line 11)", () => {
+    expect(() => calculateCartTotal([{ price: -5, qty: 2 }])).toThrow("Invalid cart item");
+  });
 });
