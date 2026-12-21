@@ -703,3 +703,10 @@ test('directly tests EqualityOperator mutant at line 13: boundary discountRate =
   expect(calculateDiscount(50, true)).toBe(42.5);  // 50 * 0.85 = 42.5
 });
 
+test('kills ConditionalExpression true mutant at line 21: isEligibleForFreeShipping always returns true', () => {
+  // The mutant replaces "total >= 50 || itemCount >= 5" with "true"
+  // This means the function always returns true regardless of input
+  // To kill this mutant, test a case where both conditions are false
+  expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+});
+
