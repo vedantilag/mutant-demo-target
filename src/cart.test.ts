@@ -52,4 +52,8 @@ describe("cart", () => {
   test("throws error for item with zero quantity - validates qty<=0 check", () => {
     expect(() => calculateCartTotal([{ price: 50, qty: 0 }])).toThrow("Invalid cart item");
   });
+
+  test("rejects item with exactly zero quantity (kills EqualityOperator mutant at line 11)", () => {
+    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
 });
