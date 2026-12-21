@@ -135,6 +135,13 @@ describe("inventory", () => {
 		expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
 	});
 
+	// Additional targeted test to ensure zero is properly rejected
+	test("zero requested quantity must be rejected to kill EqualityOperator mutant at line 7", () => {
+		// The mutant changes 'requested <= 0' to 'requested < 0', allowing zero
+		// This test verifies zero quantity throws the expected error
+		expect(() => reserveStock(10, 0)).toThrow("Requested quantity must be positive");
+	});
+
 	test("kills EqualityOperator mutant at line 8 - requested >= available (should allow equal values)", () => {
 		// The mutant replaces 'requested > available' with 'requested >= available'
 		// This test ensures that requesting exactly the available amount succeeds (returns 0)
