@@ -745,3 +745,15 @@ test('EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2 - capping
   expect(calculateDiscount(75, true)).toBe(63.75);
 });
 
+// Test for EqualityOperator mutant at line 2: price <= 0 replaced with price < 0
+// This mutant is a SURVIVOR because price=0 is the boundary case
+// Original: price <= 0 throws error (0 <= 0 is true)
+// Mutant: price < 0 does NOT throw error (0 < 0 is false)
+// Test explicitly verifying price=0 throws error to kill this mutant
+test('kills EqualityOperator mutant at line 2: price <= 0 replaced with price < 0 (explicit price=0 test)', () => {
+  // The mutant replaces "price <= 0" with "price < 0"
+  // At price=0: original throws error (0 <= 0 is true), mutant accepts (0 < 0 is false)
+  // This test explicitely verifies price=0 is rejected to kill the mutant
+  expect(() => calculateDiscount(0, false)).toThrow('Price must be positive');
+});
+
