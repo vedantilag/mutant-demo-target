@@ -494,6 +494,13 @@ describe("validator", () => {
     expect(isValidAge(120)).toBe(true);
   });
 
+  // Test to kill ConditionalExpression false mutant at line 9: 'age >= 18 && age <= 120' replaced with 'false'
+  test("ConditionalExpression false at line 9 (mutant: return false): valid adult age must return true", () => {
+    // The original isValidAge(50) returns true (50 >= 18 && 50 <= 120 = true)
+    // The mutant that replaces the return with 'false' would return false
+    expect(isValidAge(50)).toBe(true);
+  });
+
   // Test to kill ConditionalExpression true mutant at line 5: hasNumber && hasUpper replaced with true
   test("ConditionalExpression true mutant at line 5: password with only digits (no uppercase) must be rejected", () => {
     // The mutant replaces 'hasNumber && hasUpper' with 'true'
