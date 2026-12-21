@@ -364,6 +364,16 @@ describe('isEligibleForFreeShipping', () => {
     expect(isEligibleForFreeShipping(50, 0)).toBe(true);
   });
 
+  test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total > 50 - boundary case total=50', () => {
+    // The mutant replaces "total >= 50" with "total > 50"
+    // At total=50 with itemCount=1 (both conditions check):
+    //   - Original: 50 >= 50 is TRUE, so function returns TRUE
+    //   - Mutant: 50 > 50 is FALSE, itemCount=1 < 5 so also FALSE -> returns FALSE
+    // This test specifically verifies that total=50 correctly returns true with the original logic
+    expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+    expect(isEligibleForFreeShipping(50, 0)).toBe(true);
+  });
+
   test('kills EqualityOperator mutant at line 21: itemCount >= 5 replaced with itemCount > 5', () => {
     // The mutant replaces "itemCount >= 5" with "itemCount > 5"
     // At itemCount=5 with total < 50: original returns true (5 >= 5), mutant returns false (5 > 5 is false)
