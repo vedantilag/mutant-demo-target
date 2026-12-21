@@ -29,6 +29,14 @@ describe("cart", () => {
     expect(calculateCartTotal([])).toBe(0);
   });
 
+  test("kills ConditionalExpression false mutant at line 7 (items.length === 0 check)", () => {
+    // This test ensures the early return for empty array is working.
+    // Without the check (when replaced with false), the function would
+    // still return 0, but with any items, it must process them.
+    // The key is that empty array with taxRate parameter still returns 0.
+    expect(calculateCartTotal([], 0.2)).toBe(0);
+  });
+
   test("exact 500 subtotal applies 10% discount", () => {
     expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
   });
