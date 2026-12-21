@@ -1037,6 +1037,13 @@ test('verifies EqualityOperator mutant at line 13: discountRate > 0.2 capped at 
   expect(calculateDiscount(75, true)).toBe(63.75);
 });
 
+// Test to kill ConditionalExpression true mutant at line 7: price >= 100 replaced with true
+// The mutant always sets discountRate = 0.1, even for prices < 100
+// Test case: price=75 (< 100, isVip=false) -> original: discountRate=0, return=75; mutant: discountRate=0.1, return=67.5
+test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced with true', () => {
+  expect(calculateDiscount(75, false)).toBe(75);
+});
+
 // Test to kill EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
 test('directly kills EqualityOperator mutant at line 13: discountRate > 0.2 boundary at exactly 0.2', () => {
   // The mutant replaces 'discountRate > 0.2' with 'discountRate >= 0.2'
