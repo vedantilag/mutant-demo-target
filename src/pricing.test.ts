@@ -767,4 +767,13 @@ test('explicitly kills ConditionalExpression false mutant at line 2: price <= 0 
   expect(() => calculateDiscount(0, false)).toThrow('Price must be positive');
 });
 
+// Test for EqualityOperator mutant at line 7: price >= 100 replaced with price > 100
+test('kills EqualityOperator mutant at line 7: price >= 100 replaced with price > 100', () => {
+  // The mutant replaces "price >= 100" with "price > 100"
+  // At the boundary price=100: original applies 10% discount (100 >= 100 is true),
+  // mutant does not apply discount (100 > 100 is false)
+  // This test verifies price=100 gets the 10% discount to kill the mutant
+  expect(calculateDiscount(100, false)).toBe(90);
+});
+
 
