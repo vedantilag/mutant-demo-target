@@ -629,3 +629,13 @@ test('kills ConditionalExpression true mutant at line 21: isEligibleForFreeShipp
   expect(isEligibleForFreeShipping(0, 0)).toBe(false);
 });
 
+// Targeted test to kill EqualityOperator mutant at line 21: total >= 50 replaced with total > 50
+test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total > 50 (boundary case)', () => {
+  // The mutant replaces "total >= 50" with "total > 50"
+  // At total=50 with itemCount < 5: original returns true (50 >= 50 is true), mutant returns false (50 is not > 50)
+  // This test specifically targets the boundary case where total is exactly 50
+  expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+  expect(isEligibleForFreeShipping(50, 4)).toBe(true);
+  expect(isEligibleForFreeShipping(50, 0)).toBe(true);
+});
+
