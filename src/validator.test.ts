@@ -344,4 +344,12 @@ describe("validator", () => {
     // A password with ONLY digits (no uppercase letters) must be rejected to kill this mutant.
     expect(isStrongPassword("12345678")).toBe(false);
   });
+
+  test("EqualityOperator mutant at line 10 (age < 120): age 120 must return true to kill mutation", () => {
+    // This test specifically kills the EqualityOperator mutant at line 10
+    // where 'age <= 120' is replaced with 'age < 120'
+    // With the mutant, isValidAge(120) would return false (120 >= 18 && 120 < 120 = false)
+    // Original returns true (120 >= 18 && 120 <= 120 = true)
+    expect(isValidAge(120)).toBe(true);
+  });
 });
