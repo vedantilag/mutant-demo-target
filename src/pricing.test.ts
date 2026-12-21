@@ -548,3 +548,14 @@ test('directly kills EqualityOperator mutant at line 13: discountRate > 0.2 repl
     // Verify no discount cases are unaffected
     expect(calculateDiscount(50, false)).toBe(50);
   });
+
+  test('kills ConditionalExpression true mutant at line 7: discountRate = 0 replaced with true', () => {
+    // The mutant replaces "let discountRate = 0;" with "let discountRate = true;"
+    // In TypeScript, true coerces to 1 in numeric context, making discountRate = 1
+    // This would result in 100% discount (price * (1 - 1) = 0)
+    // Test: non-VIP, price < 100 should return full price (no discount)
+    // With mutant: returns 0 instead of full price
+    expect(calculateDiscount(50, false)).toBe(50);
+    expect(calculateDiscount(75, false)).toBe(75);
+    expect(calculateDiscount(99.99, false)).toBe(99.99);
+  });
