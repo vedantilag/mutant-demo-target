@@ -652,3 +652,16 @@ test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total 
   expect(isEligibleForFreeShipping(50, 0)).toBe(true);
 });
 
+
+  // Targeted test to kill EqualityOperator mutant at line 21: total < 50
+  // The mutant replaces ""total >= 50 || itemCount >= 5"" with ""total < 50""
+  // Original: returns true when total >= 50 OR itemCount >= 5
+  // Mutant: returns true ONLY when total < 50 (regardless of itemCount)
+  // To distinguish: need a case where total >= 50 AND itemCount < 5
+  // At total=50, itemCount=1: original returns true (50 >= 50), mutant returns false (50 is not < 50)
+  test('kills EqualityOperator mutant at line 21: total < 50 instead of total >= 50 || itemCount >= 5', () => {
+    expect(isEligibleForFreeShipping(50, 1)).toBe(true);
+    expect(isEligibleForFreeShipping(100, 3)).toBe(true);
+    expect(isEligibleForFreeShipping(50, 0)).toBe(true);
+  });
+  
