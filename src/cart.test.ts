@@ -123,4 +123,10 @@ describe("cart", () => {
   test("price=0 with valid qty does NOT throw (kills EqualityOperator: < 0 → <= 0) at line 11", () => {
     expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
   });
+
+  // kills EqualityOperator mutant at cart.ts line 11: item.qty <= 0 replaced with item.qty < 0
+  // qty=0: original throws (0<=0=true), mutant doesn't (0<0=false)
+  test("qty=0 throws error explicitly kills EqualityOperator <= 0 → < 0 mutant at line 11", () => {
+    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
 });
