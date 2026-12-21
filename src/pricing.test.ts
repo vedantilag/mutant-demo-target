@@ -1074,3 +1074,14 @@ test('kills EqualityOperator mutant at line 7: price >= 100 replaced with price 
   // Non-VIP + price<100: both give same result (no discount tier)
   expect(calculateDiscount(75, false)).toBe(75);
 });
+
+// Test to kill ConditionalExpression false mutant at line 10: isVip replaced with false
+// This is a minimal targeted test that verifies the VIP discount is correctly applied
+test('kills ConditionalExpression false mutant at line 10: minimal verification', () => {
+  // The mutant replaces "if (isVip)" with "if (false)"
+  // When price < 100 and isVip = true:
+  //   Original: discountRate = 0 + 0.15 = 0.15, return = price * 0.85
+  //   Mutant:   discountRate = 0, return = price (no discount)
+  // This test verifies the 15% VIP discount is applied for non-qualifying prices
+  expect(calculateDiscount(50, true)).toBe(42.5);
+});
