@@ -829,4 +829,21 @@ test('kills EqualityOperator mutant at line 13 boundary check: discountRate = 0.
   expect(calculateDiscount(100, false)).toBe(90);
 });
 
+test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total > 50', () => {
+  // The mutant replaces "total >= 50" with "total > 50"
+  // At total=50 with itemCount=4:
+  //   Original: 50 >= 50 is true, so eligible for free shipping
+  //   Mutant: 50 > 50 is false and itemCount < 5, so NOT eligible
+  expect(isEligibleForFreeShipping(50, 4)).toBe(true);
+});
+
+test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total > 50 (direct boundary test)', () => {
+  // The mutant replaces "total >= 50" with "total > 50"
+  // At total=50 with itemCount=0 (minimal items):
+  //   Original: 50 >= 50 is true → eligible for free shipping
+  //   Mutant: 50 > 50 is false AND itemCount=0 < 5 → NOT eligible for free shipping
+  // This test directly kills the EqualityOperator mutant by testing the exact boundary
+  expect(isEligibleForFreeShipping(50, 0)).toBe(true);
+});
+
 
