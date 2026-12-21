@@ -710,3 +710,19 @@ test('kills ConditionalExpression true mutant at line 21: isEligibleForFreeShipp
   expect(isEligibleForFreeShipping(49, 4)).toBe(false);
 });
 
+// Test for EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+// This mutant is a SURVIVOR with current pricing logic because discountRate can never naturally be exactly 0.2
+// discountRate values: 0 (no discount), 0.1 (price >= 100), 0.15 (isVip), 0.25 (capped to 0.2)
+// For all achievable values, both > 0.2 and >= 0.2 produce identical results
+test('EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2 boundary (SURVIVOR with current logic)', () => {
+  // Test VIP + price >= 100: discountRate = 0.25, capped to 0.2
+  expect(calculateDiscount(100, true)).toBe(80);   // 100 * 0.8 = 80
+  expect(calculateDiscount(150, true)).toBe(120);  // 150 * 0.8 = 120
+  // Test non-VIP + price >= 100: discountRate = 0.1, no capping
+  expect(calculateDiscount(100, false)).toBe(90);  // 100 * 0.9 = 90
+  // Test VIP + price < 100: discountRate = 0.15, no capping
+  expect(calculateDiscount(75, true)).toBe(63.75); // 75 * 0.85 = 63.75
+  // Test no discount case
+  expect(calculateDiscount(50, false)).toBe(50);   // 50 * 1.0 = 50
+});
+
