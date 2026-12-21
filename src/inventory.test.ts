@@ -334,4 +334,12 @@ test("kills ConditionalExpression false mutant at line 8 - additional edge case 
 	// The false mutant would incorrectly return false, causing this test to fail
 	expect(needsReorder(3, 8)).toBe(true);
 });
+
+// Targeted test to kill ConditionalExpression false mutant at line 8
+test("kills ConditionalExpression false mutant at line 8 - stock=4 below threshold=10 must return true", () => {
+	// The mutant replaces 'return stock <= threshold;' with 'return false;'
+	// When stock (4) is below threshold (10), correct return is true
+	// The false mutant would incorrectly return false
+	expect(needsReorder(4, 10)).toBe(true);
+});
 });
