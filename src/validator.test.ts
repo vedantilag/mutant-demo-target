@@ -444,5 +444,13 @@ describe("validator", () => {
   // With the mutant, isStrongPassword("12345678") would return true because hasNumber=true || hasUpper=false = true
   // The original requires BOTH hasNumber AND hasUpper, so it returns false
   expect(isStrongPassword("12345678")).toBe(false);
-});
+  });
+
+  test("LogicalOperator mutant kill test: age 17 must return false (kills 'age >= 18 || age <= 120')", () => {
+    // This test specifically kills the LogicalOperator mutant at line 10
+    // where 'age >= 18 && age <= 120' is replaced with 'age >= 18 || age <= 120'
+    // With the mutant: isValidAge(17) = (17>=18 || 17<=120) = (false || true) = true (BUG!)
+    // With the original: isValidAge(17) = (17>=18 && 17<=120) = (false && true) = false
+    expect(isValidAge(17)).toBe(false);
+  });
 });
