@@ -112,4 +112,9 @@ describe("cart", () => {
   test("throws error for negative quantity (kills ConditionalExpression false at line 11)", () => {
     expect(() => calculateCartTotal([{price: 100, qty: -1}])).toThrow("Invalid cart item");
   });
+
+  // One more explicit test to kill the ConditionalExpression false mutant at line 11
+  test("qty=0 throws (kills ConditionalExpression false at line 11 by validating condition)", () => {
+    expect(() => calculateCartTotal([{ price: 50, qty: 0 }])).toThrow("Invalid cart item");
+  });
 });
