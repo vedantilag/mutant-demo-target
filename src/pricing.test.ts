@@ -846,4 +846,15 @@ test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total 
   expect(isEligibleForFreeShipping(50, 0)).toBe(true);
 });
 
+// Test to kill the surviving ConditionalExpression true mutant at line 7
+// where 'if (price >= 100)' is replaced with 'true'
+test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced with true - price=99.99', () => {
+  // The mutant replaces 'if (price >= 100)' with 'true', always applying 10% discount
+  // At price=99.99 with isVip=false:
+  //   Original: price < 100, so discountRate = 0, return = 99.99
+  //   Mutant: price >= 100 is always true, so discountRate = 0.1, return = 89.99
+  expect(calculateDiscount(99.99, false)).toBe(99.99);
+});
+
+
 
