@@ -1085,3 +1085,12 @@ test('kills ConditionalExpression false mutant at line 10: minimal verification'
   // This test verifies the 15% VIP discount is applied for non-qualifying prices
   expect(calculateDiscount(50, true)).toBe(42.5);
 });
+
+// Test to kill ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false
+test('kills ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false', () => {
+  // The mutant replaces "if (discountRate > 0.2)" with "if (false)"
+  // This means the capping logic is completely bypassed - no discount is ever capped at 0.2
+  // Test case: price=100, isVip=true gives discountRate=0.25 (0.1+0.15), should be capped to 0.2
+  // With the mutant: discountRate stays 0.25, return = 100 * 0.75 = 75 instead of 80
+  expect(calculateDiscount(100, true)).toBe(80);
+});
