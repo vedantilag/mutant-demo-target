@@ -106,4 +106,10 @@ describe("cart", () => {
   test("negative price with valid quantity throws error (kills LogicalOperator || → && mutant)", () => {
     expect(() => calculateCartTotal([{ price: -10, qty: 5 }])).toThrow("Invalid cart item");
   });
+
+  // Kills ConditionalExpression false mutant at cart.ts line 11
+  // If condition is replaced with 'false', validation never throws for invalid items
+  test("throws error for negative quantity (kills ConditionalExpression false at line 11)", () => {
+    expect(() => calculateCartTotal([{price: 100, qty: -1}])).toThrow("Invalid cart item");
+  });
 });
