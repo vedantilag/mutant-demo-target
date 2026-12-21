@@ -280,4 +280,15 @@ describe("validator", () => {
     // Since hasUpper=true for both, the original returns false (no digits) but the mutant returns true
     expect(isStrongPassword("ABCDEFGH")).toBe(false);
   });
+
+  test("kills line 4 Regex mutant /[^A-Z]/: lowercase+digit password without uppercase must be rejected", () => {
+    // This test kills the Regex mutant at line 4 where /[A-Z]/ is replaced with /[^A-Z]/
+    // /[A-Z]/ looks for at least one uppercase letter
+    // /[^A-Z]/ looks for any non-uppercase character (lowercase letters match)
+    // "password123" has lowercase letters and digits, but NO uppercase letters
+    // Original: hasUpper=false (no uppercase), returns false
+    // Mutant: hasUpper=true (lowercase characters match /[^A-Z]/), hasNumber=true, returns true
+    // The test must return false to kill the mutant
+    expect(isStrongPassword("password123")).toBe(false);
+  });
 });
