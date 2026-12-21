@@ -457,6 +457,15 @@ describe('isEligibleForFreeShipping', () => {
     expect(isEligibleForFreeShipping(50, 0)).toBe(true);
   });
 
+  // Targeted test to kill EqualityOperator mutant at line 21: itemCount >= 5 replaced with itemCount > 5
+  test('kills EqualityOperator mutant at line 21: itemCount >= 5 specifically replaced with itemCount > 5', () => {
+    // The mutant replaces "itemCount >= 5" with "itemCount > 5"
+    // At itemCount=5 with total < 50: original returns true (5 >= 5 is true), mutant returns false (5 > 5 is false)
+    // This tests the exact boundary case where 5 items should qualify for free shipping
+    expect(isEligibleForFreeShipping(49, 5)).toBe(true);
+    expect(isEligibleForFreeShipping(25, 5)).toBe(true);
+  });
+
   test('directly kills ConditionalExpression false mutant at line 13: discount capping disabled', () => {
     // The mutant replaces "if (discountRate > 0.2) { discountRate = 0.2; }" with "if (false) ..."
     // This means the 20% discount cap never executes
