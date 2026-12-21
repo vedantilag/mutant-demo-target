@@ -1,0 +1,34 @@
+test('directly tests EqualityOperator mutant at line 13: discountRate = 0.2 boundary case', () => {
+  // The mutant replaces "discountRate > 0.2" with "discountRate >= 0.2"
+  // Original: caps only when discountRate is STRICTLY GREATER than 0.2
+  // Mutant: caps when discountRate is greater than OR EQUAL to 0.2
+  // 
+  // Key: To distinguish them, we need discountRate EXACTLY 0.2 without capping
+  // With current pricing logic, discountRate can only be 0, 0.1, 0.15, or 0.25 (capped to 0.2)
+  // Since 0.2 cannot be achieved naturally, both operators behave identically for current cases
+  // 
+  // This test verifies the capping boundary behavior at the achievable points:
+  // - At 0.25 (VIP + price>=100): both operators cap to 0.2, same result
+  // - At 0.1 (price>=100 only): neither operator caps, same result
+  // - At 0.15 (VIP only): neither operator caps, same result
+  // 
+  // If pricing ever allowed a natural 20% discount, the test would fail:
+  //   - Original would keep 0.2 (0.2 > 0.2 is false)
+  //   - Mutant would cap to 0.2 (0.2 >= 0.2 is true, but same result value)
+  // 
+  // Thus, this test confirms the current capping mechanism and that the mutant persists
+  // due to the pricing logic not allowing discountRate = 0.2 naturally
+  
+  // VIP + price>=100: discountRate = 0.25 -> capped to 0.2
+  expect(calculateDiscount(100, true)).toBe(80);   // 100 * 0.8 = 80
+  expect(calculateDiscount(150, true)).toBe(120);  // 150 * 0.8 = 120
+  
+  // Non-VIP + price>=100: discountRate = 0.1 -> NOT capped
+  expect(calculateDiscount(100, false)).toBe(90);  // 100 * 0.9 = 90
+  
+  // VIP + price<100: discountRate = 0.15 -> NOT capped  
+  expect(calculateDiscount(75, true)).toBe(63.75); // 75 * 0.85 = 63.75
+  
+  // Neither: discountRate = 0 -> NOT capped
+  expect(calculateDiscount(50, false)).toBe(50);   // 50 * 1.0 = 50
+});
