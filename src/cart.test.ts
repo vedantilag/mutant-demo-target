@@ -60,4 +60,8 @@ describe("cart", () => {
   test("throws error for invalid item price (kills ConditionalExpression false mutant at line 11)", () => {
     expect(() => calculateCartTotal([{ price: -5, qty: 2 }])).toThrow("Invalid cart item");
   });
+
+  test("kills ConditionalExpression false mutant at line 17 (subtotal >= 500 check)", () => {
+    expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
+  });
 });
