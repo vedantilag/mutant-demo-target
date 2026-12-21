@@ -119,6 +119,17 @@ describe('calculateDiscount', () => {
     expect(calculateDiscount(75, false)).toBe(75);
   });
 
+  test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced with true - boundary test', () => {
+    // The mutant replaces "if (price >= 100)" with "if (true)"
+    // This always applies 10% discount even for prices < 100
+    // Test case: price=99.99, isVip=false → natural discountRate = 0 (no discount), price = 99.99
+    // With the mutant: discountRate = 0.1 (always applied) → price = 89.99
+    // This explicitly verifies that prices just under 100 do NOT get a discount
+    expect(calculateDiscount(99.99, false)).toBe(99.99);
+    expect(calculateDiscount(10, false)).toBe(10); // Extreme case: very low price
+    expect(calculateDiscount(50, false)).toBe(50); // Moderate case: clearly under 100
+  });
+
   test('kills ConditionalExpression true mutant at line 7 with boundary price just under 100', () => {
     // The mutant replaces "if (price >= 100)" with "if (true)"
     // This always applies 10% discount even for prices < 100
