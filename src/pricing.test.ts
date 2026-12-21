@@ -14,6 +14,14 @@ describe('calculateDiscount', () => {
     expect(() => calculateDiscount(0, false)).toThrow('Price must be positive');
   });
 
+  test('kills ConditionalExpression false mutant at line 2: verify negative price throws error', () => {
+    // The mutant replaces "price <= 0" with "false", disabling the validation
+    // This test uses a negative price to verify the validation works
+    // With the mutant: no error would be thrown for negative price
+    expect(() => calculateDiscount(-50, false)).toThrow('Price must be positive');
+    expect(() => calculateDiscount(-1, true)).toThrow('Price must be positive');
+  });
+
   test('kills EqualityOperator mutant at line 2: price <= 0 replaced with price < 0 - explicit test for price=0', () => {
     // The mutant replaces "price <= 0" with "price < 0"
     // At price=0: original rejects (0 <= 0 is true), mutant accepts (0 < 0 is false)
