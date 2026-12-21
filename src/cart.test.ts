@@ -56,4 +56,8 @@ describe("cart", () => {
   test("rejects item with exactly zero quantity (kills EqualityOperator mutant at line 11)", () => {
     expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
   });
+
+  test("throws error for invalid item price (kills ConditionalExpression false mutant at line 11)", () => {
+    expect(() => calculateCartTotal([{ price: -5, qty: 2 }])).toThrow("Invalid cart item");
+  });
 });
