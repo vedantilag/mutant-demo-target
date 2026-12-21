@@ -324,6 +324,15 @@ describe("validator", () => {
     expect(isStrongPassword("Abc12345")).toBe(true);
   });
 
+  test("EqualityOperator mutant at line 2: 8-char password 'Valid8pass' with digit+uppercase kills '<=' replacement", () => {
+    // This test kills the EqualityOperator mutant at line 2
+    // Original: password.length < 8 - accepts 8+ character passwords
+    // Mutant: password.length <= 8 - would reject 8-character passwords
+    // With exactly 8 characters (8 <= 8 = true), mutant returns false immediately
+    // Original proceeds (8 < 8 = false) and returns true (has digit + uppercase)
+    expect(isStrongPassword("Valid8pa")).toBe(true);
+  });
+
   test("kills DigitRegex mutant at line 3 (/\\D/): uppercase-only password must be rejected", () => {
     // This test kills the mutant where /\\d/ is replaced with /\\D/
     // /\\D/ matches any non-digit character (including uppercase letters)
