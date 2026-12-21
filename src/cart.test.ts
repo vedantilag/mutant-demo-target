@@ -75,4 +75,11 @@ describe("cart", () => {
     // with discount: 600 * 0.9 * 1.1 = 594
     expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
   });
+
+  test("kills ConditionalExpression false mutant at line 7 - verifies subtotal >= 500 check is active", () => {
+    // subtotal = 500 exactly, should get 10% discount
+    // without discount: 500 * 1.1 = 550
+    // with discount: 500 * 0.9 * 1.1 = 495
+    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+  });
 });
