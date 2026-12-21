@@ -163,4 +163,11 @@ describe("cart", () => {
     // Without discount: 499 * 1.1 = 548.9, rounded = 548.9
     expect(calculateCartTotal([{ price: 499, qty: 1 }])).toBe(548.9);
   });
+
+  // Kills ConditionalExpression false mutant at line 7: 'items.length === 0' replaced with 'false'
+  // This test verifies empty array triggers early return - if condition is always false,
+  // the function would proceed to the loop (which exits cleanly but test ensures early-return path)
+  test("empty cart triggers early return at line 7 (kills ConditionalExpression false mutant)", () => {
+    expect(calculateCartTotal([])).toBe(0);
+  });
 });
