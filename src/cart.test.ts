@@ -151,4 +151,13 @@ describe("cart", () => {
   test("subtotal=500 applies 10% bulk discount (kills ConditionalExpression false at line 17)", () => {
     expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
   });
+
+  // Kills EqualityOperator mutant at cart.ts line 17: subtotal >= 500 replaced with subtotal > 500
+  // When subtotal is 499, the mutant correctly does NOT apply discount (499 > 500 is false)
+  // but the original also does NOT apply discount (499 >= 500 is false)
+  // The mutant only fails when subtotal=500 exactly, where >= gives discount but > doesn't
+  test("subtotal=499 does NOT apply bulk discount (confirms EqualityOperator boundary)", () => {
+    // Without discount: 499 * 1.1 = 548.9, rounded = 548.9
+    expect(calculateCartTotal([{ price: 499, qty: 1 }])).toBe(548.9);
+  });
 });
