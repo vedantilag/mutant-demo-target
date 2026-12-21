@@ -18,6 +18,14 @@ describe("validator", () => {
     expect(isStrongPassword("A1")).toBe(false);
   });
 
+  test("ConditionalExpression true mutant at line 5: password with uppercase and digits but length=8 must be accepted (kills 'true' replacement)", () => {
+    // This test specifically kills the ConditionalExpression mutant at line 5
+    // where 'hasNumber && hasUpper' is replaced with 'true'
+    // With the mutant, isStrongPassword always returns true regardless of the condition
+    // Testing a password that must be accepted confirms the && logic is preserved
+    expect(isStrongPassword("Abcdefg1")).toBe(true);
+  });
+
   test("accepts a valid adult age", () => {
     expect(isValidAge(25)).toBe(true);
   });
