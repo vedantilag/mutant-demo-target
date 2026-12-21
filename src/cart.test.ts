@@ -45,6 +45,10 @@ describe("cart", () => {
     expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
   });
 
+  test("price=0 with bulk quantity calculates correctly without throwing", () => {
+    expect(calculateCartTotal([{ price: 0, qty: 5 }])).toBe(0);
+  });
+
   test("throws error for item with zero quantity - validates qty<=0 check", () => {
     expect(() => calculateCartTotal([{ price: 50, qty: 0 }])).toThrow("Invalid cart item");
   });
