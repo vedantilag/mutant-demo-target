@@ -171,4 +171,11 @@ describe("cart", () => {
   test("empty cart kills ConditionalExpression false mutant at line 7 by checking early return", () => {
     expect(calculateCartTotal([])).toBe(0);
   });
+
+  // Kills LogicalOperator mutant at cart.ts line 11: || replaced with &&
+  // The mutant (item.price < 0 && item.qty <= 0) only throws when BOTH conditions are true
+  // This test has negative price but valid qty - should throw with || but NOT with &&
+  test("negative price with valid quantity throws (kills LogicalOperator || → && at line 11)", () => {
+    expect(() => calculateCartTotal([{ price: -10, qty: 5 }])).toThrow("Invalid cart item");
+  });
 });
