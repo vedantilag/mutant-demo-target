@@ -38,6 +38,15 @@ describe("validator", () => {
     expect(isStrongPassword("password123")).toBe(false);
   });
 
+  test("ConditionalExpression false mutant at line 9 (non-integer age must be rejected): age 25.5 must return false", () => {
+  	// This test kills the ConditionalExpression mutant at line 9
+  	// where 'if (!Number.isInteger(age)) return false;' is replaced with 'false'
+  	// With the mutant, the integer check is bypassed and 25.5 would be evaluated by the range check
+  	// Age 25.5 is not an integer, so the original returns false. The mutant would return false anyway (25.5 >= 18 && 25.5 <= 120 = true)
+  	// We need a test where the integer check makes the difference
+  	expect(isValidAge(25.5)).toBe(false);
+  });
+
   test("ConditionalExpression false mutant at line 9 (age >= 18 && age <= 120 replaced with false): age 25 must return true", () => {
     // This test kills the ConditionalExpression mutant where 'age >= 18 && age <= 120'
     // is replaced with 'false'. With the mutant, isValidAge always returns false.
@@ -210,6 +219,13 @@ describe("validator", () => {
     expect(isValidAge(25)).toBe(true);
     // Also test another valid age to reinforce the mutant is killed
     expect(isValidAge(30)).toBe(true);
+  });
+
+  test("kills ConditionalExpression false mutant at line 9: age 40 must be accepted (not always false)", () => {
+    // This test specifically kills the ConditionalExpression mutant at line 9
+    // where 'age >= 18 && age <= 120' is replaced with 'false'.
+    // With the mutant, isValidAge(40) would return false instead of true.
+    expect(isValidAge(40)).toBe(true);
   });
 
   test("ConditionalExpression true mutant at line 10: age > 120 must be rejected (not always true)", () => {
