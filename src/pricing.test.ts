@@ -616,3 +616,16 @@ test('kills ConditionalExpression false mutant at line 21: isEligibleForFreeShip
   expect(isEligibleForFreeShipping(50, 2)).toBe(true);
 });
 
+// Targeted test to kill ConditionalExpression true mutant at line 20: condition replaced with 'true'
+test('kills ConditionalExpression true mutant at line 21: isEligibleForFreeShipping condition always returns true', () => {
+  // The mutant replaces "total >= 50 || itemCount >= 5" with "true"
+  // This means the function always returns true, ignoring all input values
+  // To kill this, we need a case where BOTH conditions are false: total < 50 AND itemCount < 5
+  // Test: total=20 (<50) AND itemCount=3 (<5) - both conditions false, should return false
+  expect(isEligibleForFreeShipping(20, 3)).toBe(false);
+  // Additional edge case: both at minimum valid values but still below thresholds
+  expect(isEligibleForFreeShipping(49, 4)).toBe(false);
+  // Test with zeros - clearly both conditions false
+  expect(isEligibleForFreeShipping(0, 0)).toBe(false);
+});
+
