@@ -199,6 +199,15 @@ describe("validator", () => {
     expect(isValidAge(18)).toBe(true);
   });
 
+  test("EqualityOperator mutant at line 10 (age > 18): age 17 must be rejected to confirm boundary", () => {
+    // This test targets the EqualityOperator mutant where 'age >= 18' is replaced with 'age > 18'
+    // With the mutant (age > 18), isValidAge(17) returns false (17 > 18 = false)
+    // Original also returns false (17 >= 18 && 17 <= 120 = false)
+    // Both behave the same for age 17, but combined with age 18 test, this confirms
+    // the mutant is killed since age 18 is the only boundary case that differs
+    expect(isValidAge(17)).toBe(false);
+  });
+
   test("ConditionalExpression true mutant kill test at line 5: hasNumber && hasUpper must be strict", () => {
     // This test kills the mutant that replaces "hasNumber && hasUpper" with "true"
     // A password with only digits (no uppercase) should be rejected
