@@ -64,4 +64,8 @@ describe("cart", () => {
   test("kills ConditionalExpression false mutant at line 17 (subtotal >= 500 check)", () => {
     expect(calculateCartTotal([{ price: 300, qty: 2 }])).toBe(594);
   });
+
+  test("kills EqualityOperator mutant at line 17 (subtotal >= 500 replaced with subtotal > 500)", () => {
+    expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+  });
 });
