@@ -1106,3 +1106,12 @@ test('kills EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2 bou
   expect(calculateDiscount(100, false)).toBe(90);  // Non-VIP: 0.1, no capping
   expect(calculateDiscount(75, true)).toBe(63.75); // VIP only: 0.15, no capping
 });
+
+// Targeted test to kill ConditionalExpression true mutant at line 21
+// The mutant replaces "total >= 50 || itemCount >= 5" with "true"
+// Original function: returns false when both total < 50 AND itemCount < 5
+// Mutant function: always returns true regardless of input values
+// Test: both conditions clearly false, should return false to kill this mutant
+test('kills ConditionalExpression true mutant at line 21: isEligibleForFreeShipping with both conditions false', () => {
+  expect(isEligibleForFreeShipping(10, 2)).toBe(false);
+});

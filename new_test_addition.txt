@@ -1,0 +1,7 @@
+test('kills ConditionalExpression true mutant at line 21: both conditions clearly false', () => {
+  // The mutant replaces "total >= 50 || itemCount >= 5" with "true"
+  // Original: returns false when total < 50 AND itemCount < 5
+  // Mutant: always returns true regardless of input
+  // Test case: total=10 (<50) and itemCount=2 (<5) - both conditions clearly false
+  expect(isEligibleForFreeShipping(10, 2)).toBe(false);
+});
