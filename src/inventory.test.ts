@@ -273,4 +273,13 @@ describe("inventory", () => {
 		// The 'true' mutant would incorrectly return true
 		expect(needsReorder(15, 10)).toBe(false);
 	});
+
+	// Targeted test to kill EqualityOperator mutant at line 3
+	test("kills EqualityOperator mutant at line 3 - stock equals threshold should trigger reorder", () => {
+		// The mutant replaces 'stock <= threshold' with 'stock < threshold'
+		// When stock=10 and threshold=10, stock < threshold is false but stock <= threshold is true
+		// Original should return true (needs reorder), mutant returns false
+		expect(needsReorder(10, 10)).toBe(true);
+	});
+
 });
