@@ -345,6 +345,17 @@ test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced w
   expect(calculateDiscount(50, false)).toBe(50);
 });
 
+// Test for ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false
+test('kills ConditionalExpression false mutant at line 13: discountRate > 0.2 replaced with false', () => {
+  // The mutant replaces "if (discountRate > 0.2)" with "if (false)"
+  // This means the discount capping at 0.2 is never applied
+  // At price=100 with isVip=true: discountRate = 0.1 + 0.15 = 0.25, should be capped to 0.2
+  // With the mutant: discountRate stays 0.25, return = 100 * 0.75 = 75
+  // Original: return = 100 * 0.8 = 80 (20% cap applied)
+  // This test verifies the 20% cap is applied
+  expect(calculateDiscount(100, true)).toBe(80);
+});
+
 describe('isEligibleForFreeShipping', () => {
   test('returns true for orders over 50', () => {
     expect(isEligibleForFreeShipping(50.01, 1)).toBe(true);

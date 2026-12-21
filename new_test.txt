@@ -1,0 +1,11 @@
+  // Test for ConditionalExpression true mutant at line 13: discountRate > 0.2
+  // This mutant replaces "discountRate > 0.2" with "false"
+  // The capping logic is disabled when the condition is always false
+  test('kills ConditionalExpression true mutant at line 13: discountRate > 0.2 replaced with false', () => {
+    // The mutant replaces "if (discountRate > 0.2)" with "if (false)"
+    // At price=100 with isVip=true:
+    //   Original: discountRate = 0.1 + 0.15 = 0.25 > 0.2 → capped to 0.2, return = 100 * 0.8 = 80
+    //   Mutant: if (false) is always false → no capping, discountRate = 0.25, return = 100 * 0.75 = 75
+    // This test verifies the 20% cap is applied correctly
+    expect(calculateDiscount(100, true)).toBe(80);
+  });
