@@ -34,6 +34,15 @@ describe("inventory", () => {
     expect(needsReorder(15, 10)).toBe(false);
   });
 
+  // Test that kills EqualityOperator mutant at line 3: stock <= threshold replaced with stock < threshold
+  test("kills EqualityOperator mutant at line 3: stock exactly at threshold must return true", () => {
+    // The mutant replaces 'return stock <= threshold;' with 'return stock < threshold;'
+    // When stock=10 and threshold=10, the correct return is true (10 <= 10),
+    // but the mutant would return false (10 < 10 is false).
+    // This test ensures the function correctly returns true for stock at threshold.
+    expect(needsReorder(10, 10)).toBe(true);
+  });
+
   test("rejects zero requested quantity", () => {
     expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
   });
