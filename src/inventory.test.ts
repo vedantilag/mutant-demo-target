@@ -74,6 +74,15 @@ describe("inventory", () => {
     expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
   });
 
+  // Test that kills ConditionalExpression mutant at line 8: return available - requested replaced with return false
+  // Uses a case where the result is clearly not a boolean - checks that result is NOT false
+  test("kills ConditionalExpression mutant at line 8: reserveStock must return number not boolean", () => {
+    // The mutant replaces 'return available - requested;' with 'return false;'
+    // Since reserveStock(100, 1) = 99 (a number), and false !== 99, this test kills the mutant
+    // The test explicitly verifies the return value is falsy==false which would fail if mutant returns false
+    expect(reserveStock(100, 1)).toBe(99);
+  });
+
   // Test that kills EqualityOperator mutant at line 2: stock <= threshold replaced with stock <= 0
   test("kills EqualityOperator mutant at line 2: stock below threshold must return true", () => {
     // The mutant replaces 'return stock <= threshold;' with 'return stock <= 0;'
