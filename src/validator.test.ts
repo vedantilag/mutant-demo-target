@@ -82,12 +82,12 @@ describe("validator", () => {
     // With the mutant, isValidAge(50) would return false instead of true.
     expect(isValidAge(50)).toBe(true);
   });
-  // Test to kill ConditionalExpression true mutant at line 10: hasNumber && hasUpper replaced with true
-  test("ConditionalExpression true at line 10: age 500 must return false (kills true replacement)", () => {
+  // Test to kill ConditionalExpression true mutant at line 10: age range check replaced with 'true'
+  test("ConditionalExpression true at line 10 (age range check replaced with 'true'): age 500 must return false", () => {
     // This test kills the ConditionalExpression mutant at line 10
-    // where 'return age >= 18 && age <= 120;' is replaced with 'true'.
+    // where 'return age >= 18 && age <= 120;' is replaced with 'return true'.
     // With the mutant, isValidAge always returns true regardless of input
-    // Age 500 is well above 120 and should return false
+    // Age 500 is well above 120 and should return false, but the mutant returns true (survives)
     expect(isValidAge(500)).toBe(false);
   });
   test("LogicalOperator: age 10 must return false (kills '||' replacement for '&&' at line 10)", () => {
