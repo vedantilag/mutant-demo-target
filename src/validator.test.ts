@@ -76,11 +76,11 @@ describe("validator", () => {
     // but the original correctly returns true since 120 is a valid upper boundary.
     expect(isValidAge(120)).toBe(true);
   });
-  test("kill ConditionalExpression false at line 9: age 50 must return true", () => {
+  test("kill ConditionalExpression false at line 9: age 100 must return true (age 100 is valid)", () => {
     // This test kills the ConditionalExpression mutant at line 9
     // where 'return age >= 18 && age <= 120;' is replaced with 'false'.
-    // With the mutant, isValidAge(50) would return false instead of true.
-    expect(isValidAge(50)).toBe(true);
+    // With the mutant, isValidAge(100) would return false instead of true.
+    expect(isValidAge(100)).toBe(true);
   });
   // Test to kill ConditionalExpression true mutant at line 10: age range check replaced with 'true'
   test("ConditionalExpression true at line 10 (age range check replaced with 'true'): age 500 must return false", () => {
