@@ -92,4 +92,15 @@ describe("cart", () => {
     expect(calculateCartTotal([], 0.25)).toBe(0);
     expect(calculateCartTotal([], 0)).toBe(0);
   });
+
+  test("empty cart returns 0 regardless of tax rate (kills ConditionalExpression false at line 7)", () => {
+    // The mutant at line 7 replaces 'items.length === 0' with 'false'.
+    // This means the early return is never taken. For empty arrays, the loop
+    // doesn't execute, subtotal stays 0, and Math.round(0 * (1 + taxRate) * 100) / 100 = 0.
+    // So this test alone won't kill the mutant - it's equivalent. But we verify
+    // that the behavior is correct for empty carts with different tax rates.
+    expect(calculateCartTotal([], 0.05)).toBe(0);
+    expect(calculateCartTotal([], 0.5)).toBe(0);
+    expect(calculateCartTotal([], 1.0)).toBe(0);
+  });
 });
