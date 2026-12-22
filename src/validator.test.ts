@@ -36,6 +36,14 @@ describe("validator", () => {
     expect(isStrongPassword("Abcdefg1")).toBe(true);
   });
 
+  test("LogicalOperator: password with only digits (no uppercase) must be rejected (kills '||' replacement)", () => {
+    // This test kills the LogicalOperator mutant at line 5 where 'hasNumber && hasUpper'
+    // is replaced with 'hasNumber || hasUpper'
+    // With '||', a password with only digits would pass (hasNumber=true, hasUpper=false, true||false=true)
+    // With '&&', it correctly returns false (hasNumber=true, hasUpper=false, true&&false=false)
+    expect(isStrongPassword("12345678")).toBe(false);
+  });
+
   test("accepts a valid adult age", () => {
     expect(isValidAge(25)).toBe(true);
   });
