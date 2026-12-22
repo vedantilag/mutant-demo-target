@@ -116,4 +116,13 @@ describe("cart", () => {
     expect(calculateCartTotal([], 0.5)).toBe(0);
     expect(calculateCartTotal([], 1.0)).toBe(0);
   });
+
+  test("kills ConditionalExpression false mutant at line 11 (validation check replaced with false)", () => {
+    // The mutant replaces 'if (item.price < 0 || item.qty <= 0)' with 'false',
+    // meaning the validation is completely disabled and no error is thrown.
+    // This test verifies that negative price still throws an error, killing the mutant.
+    expect(() => calculateCartTotal([{ price: -1, qty: 1 }])).toThrow("Invalid cart item");
+    // This test also verifies that zero quantity still throws an error.
+    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
 });
