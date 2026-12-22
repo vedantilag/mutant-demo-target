@@ -97,4 +97,11 @@ describe("validator", () => {
     // With '&&', it correctly returns false (10 >= 18 is false, false && true = false)
     expect(isValidAge(10)).toBe(false);
   });
+  test("EqualityOperator: replaced with 'age > 18' at line 10: age 18 must return true to kill mutant", () => {
+    // This test specifically kills the EqualityOperator mutant where the entire expression
+    // 'age >= 18 && age <= 120' is replaced with 'age > 18'.
+    // With the mutant, isValidAge(18) would return false (18 > 18 = false),
+    // but the original correctly returns true (18 >= 18 && 18 <= 120 = true).
+    expect(isValidAge(18)).toBe(true);
+  });
 });
