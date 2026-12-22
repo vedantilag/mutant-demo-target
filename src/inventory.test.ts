@@ -43,13 +43,13 @@ describe("inventory", () => {
     expect(needsReorder(10, 10)).toBe(true);
   });
 
-  // Test that kills ConditionalExpression mutant at line 8: return stock <= threshold replaced with return false
-  test("kills ConditionalExpression mutant at line 8: stock below threshold must return true", () => {
-    // The mutant replaces 'return stock <= threshold;' with 'return false;'
-    // When stock=5 and threshold=10, the correct return is true (5 <= 10),
-    // but the mutant would always return false.
-    // This test ensures the function correctly returns true for stock below threshold.
-    expect(needsReorder(5, 10)).toBe(true);
+  // Test that kills ConditionalExpression mutant at line 8: return available - requested replaced with return false
+  test("kills ConditionalExpression mutant at line 8: reserveStock must return correct remaining stock", () => {
+    // The mutant replaces 'return available - requested;' with 'return false;'
+    // When available=20 and requested=5, the correct return is 15 (20 - 5),
+    // but the mutant would return false.
+    // This test ensures the function correctly returns the remaining stock.
+    expect(reserveStock(20, 5)).toBe(15);
   });
 
   test("rejects zero requested quantity", () => {
