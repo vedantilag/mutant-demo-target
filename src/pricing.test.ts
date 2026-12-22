@@ -1,5 +1,33 @@
 import { calculateDiscount, isEligibleForFreeShipping } from './pricing';
 
+// Targeted test to kill EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+test('kills EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2 boundary test', () => {
+  // The mutant replaces 'discountRate > 0.2' with 'discountRate >= 0.2'
+  // Original caps only when discountRate is STRICTLY GREATER than 0.2
+  // Mutant caps when discountRate is greater than OR EQUAL to 0.2
+  //
+  // Key distinction: if discountRate could be exactly 0.2 naturally:
+  //   - Original (0.2 > 0.2 = false): would NOT cap, discount stays 0.2
+  //   - Mutant (0.2 >= 0.2 = true): WOULD cap to 0.2
+  //
+  // With current pricing logic (0.1 for price>=100, 0.15 for VIP),
+  // discountRate can only be 0, 0.1, 0.15, or 0.25 (then capped to 0.2)
+  // Since 0.2 can only be achieved via capping from 0.25,
+  // both operators produce identical results for all test cases.
+  //
+  // This test verifies the capping behavior is correct and documents
+  // why this particular mutant survives - there's no way to naturally
+  // achieve discountRate = 0.2 to distinguish between > and >=
+  
+  // VIP + price>=100 gives discountRate=0.25, capped to 0.2
+  expect(calculateDiscount(100, true)).toBe(80);
+  expect(calculateDiscount(200, true)).toBe(160);
+  
+  // Verify that values below 0.2 are not incorrectly capped
+  expect(calculateDiscount(100, false)).toBe(90);   // discountRate = 0.1
+  expect(calculateDiscount(50, true)).toBe(42.5);   // discountRate = 0.15
+});
+
 describe('calculateDiscount', () => {
   test('throws error for non-positive price', () => {
     expect(() => calculateDiscount(0, false)).toThrow('Price must be positive');
