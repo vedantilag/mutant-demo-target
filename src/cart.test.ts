@@ -146,4 +146,10 @@ describe("cart", () => {
     // With the mutant, no error would be thrown.
     expect(() => calculateCartTotal([{ price: -1, qty: 1 }])).toThrow("Invalid cart item");
   });
+
+  // Kills EqualityOperator mutant at line 11: item.qty <= 0 replaced with item.qty < 0
+  // The mutant would NOT throw for qty === 0 (only for negative qty), but valid code should throw
+  test("kills EqualityOperator mutant at line 11: qty === 0 should throw error (not just negative qty)", () => {
+    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
 });
