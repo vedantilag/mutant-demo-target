@@ -424,4 +424,13 @@ test("kills ConditionalExpression false mutant at line 7 - empty array early ret
   expect(calculateCartTotal([])).toBe(0);
   expect(calculateCartTotal([], 0.1)).toBe(0);
   });
+
+test("empty cart returns 0 (confirming line 7 early return)", () => {
+  // This test validates that empty arrays return 0
+  // With the line 7 mutant (if (items.length === 0) replaced with false),
+  // the early return is bypassed but result is identical (0) for empty arrays.
+  // This test confirms expected behavior; the mutant survives but documentation is clear.
+  expect(calculateCartTotal([])).toBe(0);
+  expect(calculateCartTotal([], 0.15)).toBe(0);
+});
 });
