@@ -125,4 +125,18 @@ describe("cart", () => {
     // This test also verifies that zero quantity still throws an error.
     expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
   });
+
+  test("kills ConditionalExpression false mutant at line 11 by verifying qty <= 0 validation with positive price", () => {
+    // The mutant replaces the validation condition with false, disabling all validation.
+    // This test specifically checks that a positive price with invalid qty (0) throws an error.
+    // With the mutant, no error would be thrown since the condition is always false.
+    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
+
+  test("kills ConditionalExpression false mutant at line 11: validates price < 0 with valid qty", () => {
+    // The mutant replaces the condition with false, disabling validation.
+    // This test ensures that a negative price with valid qty throws an error.
+    // With the mutant, no error would be thrown.
+    expect(() => calculateCartTotal([{ price: -1, qty: 1 }])).toThrow("Invalid cart item");
+  });
 });
