@@ -1145,3 +1145,14 @@ test('kills EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2 bou
 test('kills ConditionalExpression true mutant at line 21: isEligibleForFreeShipping with both conditions false', () => {
   expect(isEligibleForFreeShipping(10, 2)).toBe(false);
 });
+
+// Targeted test to kill ConditionalExpression true mutant at line 7
+// The mutant replaces "price >= 100" with "true"
+// Original function: discountRate = 0.1 only when price >= 100
+// Mutant function: discountRate = 0.1 regardless of price (even for price < 100)
+// Test: price < 100 (e.g., 75) with isVip=false should NOT get the 10% base discount
+// With the mutant, discountRate is always set to 0.1, so 75 * 0.9 = 67.5
+// With the original, discountRate stays 0, so 75 * 1.0 = 75
+test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced with true', () => {
+  expect(calculateDiscount(75, false)).toBe(75);
+});
