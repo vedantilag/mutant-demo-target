@@ -777,6 +777,15 @@ test('kills ConditionalExpression false mutant at line 21: isEligibleForFreeShip
   expect(isEligibleForFreeShipping(100, 10)).toBe(true);
 });
 
+// Targeted test to kill ConditionalExpression true mutant at line 21
+// The mutant replaces "total >= 50 || itemCount >= 5" with "true"
+// We need test cases where the function should return FALSE to detect this mutant
+test('kills ConditionalExpression true mutant at line 21: both conditions clearly false', () => {
+  // Test case: both conditions are clearly false - total far below 50, itemCount far below 5
+  expect(isEligibleForFreeShipping(0, 0)).toBe(false);
+  expect(isEligibleForFreeShipping(1, 2)).toBe(false);
+});
+
 // Targeted test to kill EqualityOperator mutant at line 21: total >= 50 replaced with total > 50
 test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total > 50 (boundary case)', () => {
   // The mutant replaces "total >= 50" with "total > 50"
