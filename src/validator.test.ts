@@ -245,6 +245,17 @@ describe("validator", () => {
   	expect(isStrongPassword("12345678")).toBe(false);
   });
 
+  test("kills line 4 Regex mutant /[^A-Z]/: password with digits but no uppercase must be rejected", () => {
+    // This test specifically kills the Regex mutant at line 4 where /[A-Z]/ is replaced with /[^A-Z]/
+    // /[A-Z]/ looks for at least one uppercase letter
+    // /[^A-Z]/ looks for any non-uppercase character (lowercase letters match)
+    // "password123" has lowercase letters and digits, but NO uppercase letters
+    // Original: hasUpper=false (no uppercase), returns false
+    // Mutant: hasUpper=true (lowercase characters match /[^A-Z]/), hasNumber=true, returns true
+    // The test must return false to kill the mutant
+    expect(isStrongPassword("password123")).toBe(false);
+  });
+
   test("EqualityOperator mutant at line 2: password.length < 8 replaced with <= 8 is killed by 8-char valid password", () => {
     // This test kills the EqualityOperator mutant at line 2
     // Original: if (password.length < 8) return false; - accepts 8+ char passwords
