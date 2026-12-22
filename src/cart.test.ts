@@ -243,6 +243,14 @@ describe("cart", () => {
     expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
   });
 
+  test("kills ConditionalExpression false mutant at line 17 (subtotal >= 500 replaced with false): validates bulk discount threshold", () => {
+    // The mutant replaces 'subtotal >= 500' with 'false', disabling the discount.
+    // subtotal = 499.99 should NOT get discount (499.99 * 1.1 = 549.989 -> 549.99)
+    // subtotal = 500 should get 10% discount (500 * 0.9 * 1.1 = 495)
+    // With the mutant, both would return without discount applied.
+    expect(calculateCartTotal([{ price: 499.99, qty: 1 }])).toBe(549.99);
+  });
+
   test("kills ConditionalExpression false mutant at line 11: negative price with valid qty should throw (not return 0)", () => {
     // The mutant replaces 'if (item.price < 0 || item.qty <= 0)' with 'false',
     // disabling validation. This test verifies that a negative price throws an error.
