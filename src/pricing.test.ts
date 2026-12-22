@@ -1247,3 +1247,13 @@ test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total 
   // This test specifically kills the mutant by testing the exact boundary where total is 50
   expect(isEligibleForFreeShipping(50, 4)).toBe(true);
 });
+
+// Test to kill ConditionalExpression false mutant at line 21: condition replaced with false
+// The mutant replaces "if (total >= 50 || itemCount >= 5)" with "if (false)"
+// This always returns false instead of the correct true/false based on the condition
+// We need a case where the original function returns true but the mutant returns false
+test('kills ConditionalExpression false mutant at line 21: condition replaced with false - total=100, itemCount=1', () => {
+  // total=100 (>=50), itemCount=1 (<5) -> original: true, mutant: false
+  expect(isEligibleForFreeShipping(100, 1)).toBe(true);
+});
+
