@@ -104,6 +104,14 @@ describe("validator", () => {
     expect(isValidAge(120)).toBe(true);
   });
 
+  test("ConditionalExpression true at line 5 (hasNumber && hasUpper replaced with 'true'): password with only uppercase must be rejected", () => {
+    // This test kills the ConditionalExpression mutant at line 5
+    // where 'hasNumber && hasUpper' is replaced with 'true'
+    // With the mutant, isStrongPassword always returns true
+    // Testing a password with uppercase but NO digit - original returns false, mutant returns true
+    expect(isStrongPassword("ABCDEFGH")).toBe(false);
+  });
+
   test("EqualityOperator: replaced with 'age > 18' at line 10: age 18 must return true to kill mutant", () => {
     // This test specifically kills the EqualityOperator mutant where the entire expression
     // 'age >= 18 && age <= 120' is replaced with 'age > 18'.
