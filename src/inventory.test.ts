@@ -71,4 +71,13 @@ describe("inventory", () => {
     // This test ensures the function correctly rejects zero requested quantity.
     expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
   });
+
+  // Test that kills EqualityOperator mutant at line 8: requested > available replaced with requested >= available
+  test("rejects equal requested when equal to available to kill EqualityOperator mutant at line 8", () => {
+    // The mutant replaces 'if (requested > available)' with 'if (requested >= available)'
+    // When requested=10 and available=10, the correct behavior is to succeed (10 > 10 is false),
+    // but the mutant would throw (10 >= 10 is true).
+    // This test ensures the function correctly accepts requested equal to available.
+    expect(reserveStock(10, 10)).toBe(0);
+  });
 });
