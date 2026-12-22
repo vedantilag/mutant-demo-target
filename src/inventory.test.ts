@@ -61,6 +61,15 @@ describe("inventory", () => {
     expect(reserveStock(30, 10)).toBe(20);
   });
 
+  // Test that kills ConditionalExpression mutant at line 8: return false
+  // Uses values where result cannot be confused with boolean (avoiding 0, 1, 20)
+  test("kills ConditionalExpression mutant at line 8: reserveStock with available=50 requested=15", () => {
+    // The mutant replaces 'return available - requested;' with 'return false;'
+    // When available=50 and requested=15, the correct return is 35 (50 - 15),
+    // but the mutant would return false.
+    expect(reserveStock(50, 15)).toBe(35);
+  });
+
   test("rejects zero requested quantity", () => {
     expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
   });
