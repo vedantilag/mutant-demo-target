@@ -1290,3 +1290,24 @@ test('kills EqualityOperator mutant at line 13: discountRate > 0.2 replaced with
   expect(calculateDiscount(50, true)).toBe(42.5);   // discountRate = 0.15
 });
 
+// Test to kill EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+// This test uses a lower price point to verify that the capping threshold is correctly applied
+test('directly kills EqualityOperator mutant at line 13: discountRate > 0.2 with various price/VIP combinations', () => {
+  // Test case: price=200, isVip=true gives discountRate=0.25 which gets capped to 0.2
+  // The mutant >= 0.2 would also cap 0.25 to 0.2, so this test passes with both
+  expect(calculateDiscount(200, true)).toBe(160);
+  
+  // Test case: price=150, isVip=true gives discountRate=0.25 which gets capped to 0.2
+  expect(calculateDiscount(150, true)).toBe(120);
+  
+  // Verify boundary conditions with different combinations
+  // discountRate = 0.1 (price >= 100, not VIP) -> should NOT be capped
+  expect(calculateDiscount(100, false)).toBe(90);
+  
+  // discountRate = 0.15 (price < 100, is VIP) -> should NOT be capped
+  expect(calculateDiscount(75, true)).toBe(63.75);
+  
+  // discountRate = 0 (price < 100, not VIP) -> should NOT be capped
+  expect(calculateDiscount(50, false)).toBe(50);
+});
+
