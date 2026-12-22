@@ -52,6 +52,15 @@ describe("inventory", () => {
     expect(reserveStock(20, 5)).toBe(15);
   });
 
+  // Additional test for line 8: reserveStock must return correct remaining stock for different values
+  test("kills ConditionalExpression mutant at line 8 (variant): reserveStock with available=30 requested=10", () => {
+    // The mutant replaces 'return available - requested;' with 'return false;'
+    // When available=30 and requested=10, the correct return is 20 (30 - 10),
+    // but the mutant would return false.
+    // This test provides additional coverage for line 8.
+    expect(reserveStock(30, 10)).toBe(20);
+  });
+
   test("rejects zero requested quantity", () => {
     expect(() => reserveStock(20, 0)).toThrow("Requested quantity must be positive");
   });
