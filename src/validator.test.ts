@@ -90,4 +90,11 @@ describe("validator", () => {
     // Age 500 is well above 120 and should return false
     expect(isValidAge(500)).toBe(false);
   });
+  test("LogicalOperator: age 10 must return false (kills '||' replacement for '&&' at line 10)", () => {
+    // This test kills the LogicalOperator mutant at line 10 where 'age >= 18 && age <= 120'
+    // is replaced with 'age >= 18 || age <= 120'
+    // With '||', age 10 would pass (10 >= 18 is false, but 10 <= 120 is true, false || true = true)
+    // With '&&', it correctly returns false (10 >= 18 is false, false && true = false)
+    expect(isValidAge(10)).toBe(false);
+  });
 });
