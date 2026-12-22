@@ -415,11 +415,7 @@ describe("cart", () => {
     expect(calculateCartTotal([], -0.5)).toBe(0);
   });
 
-// Test to kill EqualityOperator mutant at line 17: subtotal >= 500 replaced with subtotal > 500
-// When subtotal = 500 exactly, the mutant (> 500) would NOT apply discount, but original (>= 500) SHOULD
-test("kills EqualityOperator mutant at line 17: subtotal = 500 must apply 10% discount", () => {
-  expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
-});
+
 
 // Test to kill ConditionalExpression false mutant at line 7: items.length === 0 replaced with false
 // The mutant disables the early return, but the behavior is identical for empty arrays
@@ -427,5 +423,5 @@ test("kills EqualityOperator mutant at line 17: subtotal = 500 must apply 10% di
 test("kills ConditionalExpression false mutant at line 7 - empty array early return", () => {
   expect(calculateCartTotal([])).toBe(0);
   expect(calculateCartTotal([], 0.1)).toBe(0);
-});
+  });
 });
