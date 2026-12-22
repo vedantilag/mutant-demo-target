@@ -406,6 +406,15 @@ describe("cart", () => {
     expect(calculateCartTotal([], 1.0)).toBe(0);
   });
 
+  // Test to verify empty cart with any tax rate returns 0
+  // This tests the early return at line 7 (if items.length === 0) return 0
+  test("empty cart returns 0 regardless of tax rate", () => {
+    expect(calculateCartTotal([], 0)).toBe(0);
+    expect(calculateCartTotal([], 0.1)).toBe(0);
+    expect(calculateCartTotal([], 1)).toBe(0);
+    expect(calculateCartTotal([], -0.5)).toBe(0);
+  });
+
 // Test to kill EqualityOperator mutant at line 17: subtotal >= 500 replaced with subtotal > 500
 // When subtotal = 500 exactly, the mutant (> 500) would NOT apply discount, but original (>= 500) SHOULD
 test("kills EqualityOperator mutant at line 17: subtotal = 500 must apply 10% discount", () => {
