@@ -517,4 +517,14 @@ describe("validator", () => {
     // Test with exactly 8 characters that has digit AND uppercase: should pass with original, fail with mutant
     expect(isStrongPassword("Abcd1234")).toBe(true);
   });
+
+  test("kills ConditionalExpression false at line 2 (password.length < 8 replaced with false): 2-char password with digit+uppercase must be rejected", () => {
+    // This test specifically kills the ConditionalExpression mutant at line 2
+    // where 'password.length < 8' is replaced with 'false'
+    // With the mutant, the length check is bypassed and hasNumber && hasUpper is evaluated
+    // 'Ab1' has 3 chars (short), uppercase 'A', and digit '1'
+    // Original: 3 < 8 = true, returns false (fails length check)
+    // Mutant: 3 < 8 = false (condition replaced with false), if skipped, returns true (hasNumber && hasUpper)
+    expect(isStrongPassword("Ab1")).toBe(false);
+  });
 });
