@@ -60,6 +60,13 @@ describe("cart", () => {
     expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
   });
 
+  // Tests the EqualityOperator mutant at line 11 (item.price <= 0 replacing item.price < 0)
+  // The mutant would incorrectly throw an error for price === 0, but valid price=0 should not throw
+  test("kills EqualityOperator mutant at line 11: price === 0 with valid qty should NOT throw", () => {
+    expect(calculateCartTotal([{ price: 0, qty: 1 }])).toBe(0);
+    expect(calculateCartTotal([{ price: 0, qty: 5 }])).toBe(0);
+  });
+
   test("price=0 with bulk quantity calculates correctly without throwing", () => {
     expect(calculateCartTotal([{ price: 0, qty: 5 }])).toBe(0);
   });
