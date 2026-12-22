@@ -384,4 +384,10 @@ describe("cart", () => {
     // Math.round((0 + 0) * (1 + taxRate) * 100) / 100 = 0, which would fail this test.
     expect(() => calculateCartTotal([{ price: -100, qty: 1 }])).toThrow("Invalid cart item");
   });
+
+// Test to kill EqualityOperator mutant at line 17: subtotal >= 500 replaced with subtotal > 500
+// When subtotal = 500 exactly, the mutant (> 500) would NOT apply discount, but original (>= 500) SHOULD
+test("kills EqualityOperator mutant at line 17: subtotal = 500 must apply 10% discount", () => {
+  expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
+});
 });
