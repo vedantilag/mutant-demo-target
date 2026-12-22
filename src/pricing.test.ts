@@ -286,6 +286,24 @@ describe('calculateDiscount', () => {
     });
 });
 
+// Test for EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2
+// The mutant replaces discountRate > 0.2 with discountRate >= 0.2
+// Since discountRate can only be 0, 0.1, 0.15, or 0.25 (capped to 0.2),
+// both operators produce identical results. This test verifies the capping works.
+test('verifies discount capping at boundary: discountRate > 0.2 vs >= 0.2', () => {
+  // VIP + price >= 100 gives discountRate = 0.25, which gets capped to 0.2
+  // Both operators (>. >=) treat 0.25 the same (0.25 > 0.2 = true, 0.25 >= 0.2 = true)
+  // So both produce: 100 * (1 - 0.2) = 80
+  expect(calculateDiscount(100, true)).toBe(80);
+  expect(calculateDiscount(150, true)).toBe(120);
+  
+  // Non-VIP + price >= 100 gives discountRate = 0.1, no capping
+  expect(calculateDiscount(100, false)).toBe(90);
+  
+  // VIP + price < 100 gives discountRate = 0.15, no capping
+  expect(calculateDiscount(75, true)).toBe(63.75);
+});
+
 describe('calculateDiscount mutant at line 13', () => {
   test('kills EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2', () => {
     // The mutant replaces "discountRate > 0.2" with "discountRate >= 0.2"
