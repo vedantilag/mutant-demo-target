@@ -546,4 +546,14 @@ describe("validator", () => {
     // Mutant: 3 < 8 = false (condition replaced with false), if skipped, returns true (hasNumber && hasUpper)
     expect(isStrongPassword("Ab1")).toBe(false);
   });
+
+  // Targeted test to kill ConditionalExpression false mutant at line 9
+  // where 'return age >= 18 && age <= 120;' is replaced with 'false'
+  test("ConditionalExpression false at line 9: age 50 must return true (targeted kill)", () => {
+    // This test specifically kills the ConditionalExpression mutant at line 9
+    // where 'return age >= 18 && age <= 120;' is replaced with 'false'
+    // With the mutant, isValidAge always returns false regardless of input
+    // Age 50 is a clearly valid adult age that must return true
+    expect(isValidAge(50)).toBe(true);
+  });
 });
