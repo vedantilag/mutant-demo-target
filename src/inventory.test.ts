@@ -116,4 +116,13 @@ describe("inventory", () => {
     // This test ensures the function correctly accepts requested equal to available.
     expect(reserveStock(10, 10)).toBe(0);
   });
+
+  // Test that kills ConditionalExpression mutant at line 8: return available - requested replaced with return false
+  // Uses very clear numeric values where result cannot be confused with boolean
+  test("kills ConditionalExpression mutant at line 8: reserveStock with large discrepancy", () => {
+    // The mutant replaces 'return available - requested;' with 'return false;'
+    // When available=1000 and requested=1, the correct return is 999 (1000 - 1),
+    // but the mutant would return false.
+    expect(reserveStock(1000, 1)).toBe(999);
+  });
 });
