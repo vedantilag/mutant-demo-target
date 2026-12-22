@@ -84,6 +84,19 @@ describe("cart", () => {
     expect(calculateCartTotal([{ price: 500, qty: 1 }])).toBe(495);
   });
 
+  test("kills LogicalOperator mutant at line 11 (|| replaced with &&): throws error when price < 0 but qty > 0", () => {
+    // This test specifically targets the LogicalOperator mutant.
+    // With ||: item.price < 0 || item.qty <= 0 - throws if EITHER condition is true
+    // With &&: item.price < 0 && item.qty <= 0 - throws ONLY if BOTH conditions are true
+    // This test has negative price but valid qty - should throw with ||, but NOT with &&
+    expect(() => calculateCartTotal([{ price: -1, qty: 1 }])).toThrow("Invalid cart item");
+  });
+
+  test("kills LogicalOperator mutant at line 11 (|| replaced with &&): throws error when qty <= 0 but price >= 0", () => {
+    // This test has invalid qty but valid price - should throw with ||, but NOT with &&
+    expect(() => calculateCartTotal([{ price: 100, qty: 0 }])).toThrow("Invalid cart item");
+  });
+
   test("empty cart with any tax rate returns 0 (kill line 7 ConditionalExpression false mutant)", () => {
     // Tests the early return for empty array at line 7: if (items.length === 0) return 0;
     // Even with the mutant (false instead of items.length === 0), empty array returns 0
