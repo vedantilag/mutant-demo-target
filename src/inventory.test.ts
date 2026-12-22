@@ -69,7 +69,7 @@ describe("inventory", () => {
   test("rejects negative stock with error to kill ConditionalExpression mutant at line 2", () => {
     // The mutant replaces 'if (stock < 0)' with 'if (false)' which disables the validation
     // This test ensures the function correctly throws an error for negative stock
-    expect(() => needsReorder(-5)).toThrow("Stock cannot be negative");
+    expect(() => needsReorder(-1)).toThrow("Stock cannot be negative");
   });
 
   // Test that kills EqualityOperator mutant at line 7: requested <= 0 replaced with requested < 0
