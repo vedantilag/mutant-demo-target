@@ -1211,6 +1211,23 @@ test('kills EqualityOperator mutant at line 13: discountRate > 0.2 replaced with
   expect(calculateDiscount(150, true)).toBe(120); // 0.25 -> capped to 0.2, price = 150 * 0.8 = 120
 });
 
+// Targeted test to kill EqualityOperator mutant at line 13: discountRate > 0.2 replaced with discountRate >= 0.2
+// The mutant replaces "discountRate > 0.2" with "discountRate >= 0.2"
+// Original: caps discount only when discountRate is STRICTLY GREATER than 0.2
+// Mutant: caps discount when discountRate is greater than OR EQUAL to 0.2
+// To distinguish: need a case where discountRate would be exactly 0.2 NATURALLY (before capping)
+// With current pricing, discountRate can only be 0, 0.1, 0.15, or 0.25 (capped to 0.2)
+// Since 0.2 can only be achieved via capping from 0.25, both operators behave identically
+// This test verifies the boundary behavior and documents why this mutant survives
+// VIP + price=100: discountRate=0.25, capped to 0.2 -> 80 (verified capping works)
+// Non-VIP + price=100: discountRate=0.1, not capped -> 90 (verified no false capping)
+// VIP + price<100: discountRate=0.15, not capped -> 63.75 (verified no false capping)
+test('EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2 boundary verification', () => {
+  expect(calculateDiscount(100, true)).toBe(80);   // 0.25 -> 0.2, capped
+  expect(calculateDiscount(100, false)).toBe(90);  // 0.1, not capped
+  expect(calculateDiscount(75, true)).toBe(63.75); // 0.15, not capped
+});
+
 // Targeted test to kill ConditionalExpression true mutant at line 7
 // The mutant replaces "price >= 100" with "true"
 // Original function: discountRate = 0.1 only when price >= 100
