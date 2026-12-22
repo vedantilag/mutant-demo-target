@@ -1238,3 +1238,12 @@ test('EqualityOperator mutant at line 13: discountRate > 0.2 vs >= 0.2 boundary 
 test('kills ConditionalExpression true mutant at line 7: price >= 100 replaced with true', () => {
   expect(calculateDiscount(75, false)).toBe(75);
 });
+
+// Test to kill EqualityOperator mutant at line 21: total >= 50 replaced with total > 50
+// This is a clean, targeted test that specifically tests the boundary case
+test('kills EqualityOperator mutant at line 21: total >= 50 replaced with total > 50 (boundary case)', () => {
+  // The mutant replaces 'total >= 50' with 'total > 50'
+  // At total=50 with itemCount < 5: original returns true (50 >= 50), mutant returns false (50 is not > 50)
+  // This test specifically kills the mutant by testing the exact boundary where total is 50
+  expect(isEligibleForFreeShipping(50, 4)).toBe(true);
+});
