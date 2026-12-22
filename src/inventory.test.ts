@@ -46,4 +46,11 @@ describe("inventory", () => {
     // This test ensures the function correctly returns true for stock below threshold.
     expect(needsReorder(5, 10)).toBe(true);
   });
+
+  // Test that kills ConditionalExpression mutant at line 2: if (stock < 0) replaced with false
+  test("rejects negative stock with error to kill ConditionalExpression mutant at line 2", () => {
+    // The mutant replaces 'if (stock < 0)' with 'if (false)' which disables the validation
+    // This test ensures the function correctly throws an error for negative stock
+    expect(() => needsReorder(-5)).toThrow("Stock cannot be negative");
+  });
 });
