@@ -513,4 +513,12 @@ describe("validator", () => {
   test("EqualityOperator: age 120 must be valid (<= 120 replacement)", () => {
     expect(isValidAge(120)).toBe(true);
   });
+
+  test("EqualityOperator at line 2: password.length < 8 replaced with <= 8 (8-char valid password must pass)", () => {
+    // This test kills the EqualityOperator mutant at line 2
+    // Original: if (password.length < 8) return false; - accepts 8+ character passwords
+    // Mutant: if (password.length <= 8) return false; - rejects exactly 8-character passwords
+    // Test with exactly 8 characters that has digit AND uppercase: should pass with original, fail with mutant
+    expect(isStrongPassword("Abcd1234")).toBe(true);
+  });
 });
